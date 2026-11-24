@@ -2873,7 +2873,7 @@
           "Recipes"
         ],
         "summary": "GitHubRunner",
-        "description": "Runs one GitHub Actions job on a GPU worker. Its input hands over the job and its secrets, so it is restricted to managers and must be in an ephemeral workflow.",
+        "description": "Runs one GitHub Actions job on a worker. Its input hands over the job and its secrets, so it is restricted to managers and the config must be encrypted for the fleet.",
         "operationId": "InvokeGitHubRunnerStepTemplate",
         "parameters": [
           {
@@ -3184,6 +3184,124 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ImageBackgroundRemovalOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/consumer/recipes/imageFaceFix": {
+      "post": {
+        "tags": [
+          "Recipes"
+        ],
+        "summary": "Detects the faces in an image and regenerates them with an SD1 or SDXL-family checkpoint.",
+        "operationId": "InvokeImageFaceFixStepTemplate",
+        "parameters": [
+          {
+            "name": "experimental",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "allowMatureContent",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "whatif",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "ephemeral",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "tier",
+            "in": "query",
+            "description": "How a workflow is paid for.",
+            "schema": {
+              "$ref": "#/components/schemas/WorkflowTier"
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageFaceFixInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageFaceFixInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ImageFaceFixInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ImageFaceFixOutput"
                 }
               }
             }
@@ -8576,6 +8694,124 @@
         }
       }
     },
+    "/v2/consumer/recipes/wasm": {
+      "post": {
+        "tags": [
+          "Recipes"
+        ],
+        "description": "Runs a WebAssembly module as a WASI command with its arguments, environment, stdin and read-only files under /input, and no network.",
+        "operationId": "InvokeWasmStepTemplate",
+        "parameters": [
+          {
+            "name": "experimental",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "allowMatureContent",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "whatif",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "ephemeral",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "tier",
+            "in": "query",
+            "description": "How a workflow is paid for.",
+            "schema": {
+              "$ref": "#/components/schemas/WorkflowTier"
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WasmInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WasmInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/WasmInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WasmOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v2/consumer/recipes/wdTagging": {
       "post": {
         "tags": [
@@ -9757,7 +9993,6 @@
                           "enableBucket": true,
                           "shuffleCaption": false,
                           "keepTokens": 0,
-                          "clipSkip": 1,
                           "flipAugmentation": false,
                           "unetLR": 0.00005,
                           "textEncoderLR": 0.00005,
@@ -9981,7 +10216,6 @@
                           "enableBucket": true,
                           "shuffleCaption": false,
                           "keepTokens": 0,
-                          "clipSkip": 1,
                           "flipAugmentation": false,
                           "unetLR": 0.00005,
                           "textEncoderLR": 0.00005,
@@ -10205,7 +10439,6 @@
                           "enableBucket": true,
                           "shuffleCaption": false,
                           "keepTokens": 0,
-                          "clipSkip": 1,
                           "flipAugmentation": false,
                           "unetLR": 0.00005,
                           "textEncoderLR": 0.00005,
@@ -30716,7 +30949,7 @@
         "properties": {
           "jitConfig": {
             "type": "string",
-            "description": "The single-use runner config from GitHub's generate-jitconfig endpoint."
+            "description": "The single-use runner config from GitHub's generate-jitconfig endpoint, as a base64 CMS envelope encrypted to the fleet certificate."
           },
           "gpu": {
             "type": "boolean",
@@ -33916,6 +34149,200 @@
           }
         ]
       },
+      "ImageFaceFixInput": {
+        "required": [
+          "checkpointModel",
+          "image",
+          "prompt"
+        ],
+        "type": "object",
+        "properties": {
+          "image": {
+            "type": "string",
+            "description": "Either A URL, A DataURL or a Base64 string",
+            "format": "source-image"
+          },
+          "checkpointModel": {
+            "pattern": "^(?:urn:)?(?:air:)?(?:(?<ecosystem>[a-zA-Z0-9_\\-\\/]+):)?(?:(?<type>[a-zA-Z0-9_\\-\\/]+):)?(?<source>[a-zA-Z0-9_\\-\\/]+):(?<id>[a-zA-Z0-9_\\-\\/\\.]+)(?:@(?<version>[a-zA-Z0-9_\\-\\/.=,%+:]+))?(?:\\.(?<format>[a-zA-Z0-9_\\-]+))?$",
+            "type": "string",
+            "description": "The SD1 or SDXL-family checkpoint that regenerates the faces, usually the one that made the image."
+          },
+          "vaeModel": {
+            "pattern": "^(?:urn:)?(?:air:)?(?:(?<ecosystem>[a-zA-Z0-9_\\-\\/]+):)?(?:(?<type>[a-zA-Z0-9_\\-\\/]+):)?(?<source>[a-zA-Z0-9_\\-\\/]+):(?<id>[a-zA-Z0-9_\\-\\/\\.]+)(?:@(?<version>[a-zA-Z0-9_\\-\\/.=,%+:]+))?(?:\\.(?<format>[a-zA-Z0-9_\\-]+))?$",
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "loras": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number",
+              "format": "double"
+            }
+          },
+          "embeddings": {
+            "type": "array",
+            "items": {
+              "pattern": "^(?:urn:)?(?:air:)?(?:(?<ecosystem>[a-zA-Z0-9_\\-\\/]+):)?(?:(?<type>[a-zA-Z0-9_\\-\\/]+):)?(?<source>[a-zA-Z0-9_\\-\\/]+):(?<id>[a-zA-Z0-9_\\-\\/\\.]+)(?:@(?<version>[a-zA-Z0-9_\\-\\/.=,%+:]+))?(?:\\.(?<format>[a-zA-Z0-9_\\-]+))?$",
+              "type": "string"
+            }
+          },
+          "clipSkip": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "prompt": {
+            "maxLength": 10000,
+            "minLength": 0,
+            "type": "string"
+          },
+          "negativePrompt": {
+            "maxLength": 10000,
+            "minLength": 0,
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "sampler": {
+            "default": "euler_ancestral",
+            "$ref": "#/components/schemas/ComfySampler"
+          },
+          "scheduler": {
+            "default": "normal",
+            "$ref": "#/components/schemas/ComfyScheduler"
+          },
+          "steps": {
+            "maximum": 150,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32",
+            "default": 30
+          },
+          "cfgScale": {
+            "maximum": 30,
+            "minimum": 0,
+            "type": "number",
+            "format": "double",
+            "default": 7
+          },
+          "seed": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int64"
+          },
+          "strength": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number",
+            "description": "How much of each detected face is regenerated.",
+            "format": "double",
+            "default": 0.4
+          },
+          "quantity": {
+            "maximum": 12,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32",
+            "default": 1
+          },
+          "outputFormat": {
+            "default": "jpeg",
+            "$ref": "#/components/schemas/ImageGenOutputFormat"
+          },
+          "imageMetadata": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "External metadata that will be stored with the image"
+          }
+        },
+        "additionalProperties": false,
+        "x-service": {
+          "category": "image",
+          "hosting": "internal"
+        }
+      },
+      "ImageFaceFixOutput": {
+        "required": [
+          "images"
+        ],
+        "type": "object",
+        "properties": {
+          "images": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ImageBlob"
+            }
+          }
+        },
+        "additionalProperties": false
+      },
+      "ImageFaceFixStep": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WorkflowStep"
+          },
+          {
+            "required": [
+              "$type",
+              "input"
+            ],
+            "type": "object",
+            "properties": {
+              "input": {
+                "$ref": "#/components/schemas/ImageFaceFixInput"
+              },
+              "output": {
+                "$ref": "#/components/schemas/ImageFaceFixOutput"
+              },
+              "$type": {
+                "enum": [
+                  "imageFaceFix"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "Detects the faces in an image and regenerates them with an SD1 or SDXL-family checkpoint."
+      },
+      "ImageFaceFixStepTemplate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WorkflowStepTemplate"
+          },
+          {
+            "required": [
+              "$type",
+              "input"
+            ],
+            "type": "object",
+            "properties": {
+              "input": {
+                "description": "Input for the ImageFaceFixStep step.",
+                "$ref": "#/components/schemas/ImageFaceFixInput"
+              },
+              "$type": {
+                "enum": [
+                  "imageFaceFix"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "Detects the faces in an image and regenerates them with an SD1 or SDXL-family checkpoint."
+      },
       "ImageGenInput": {
         "required": [
           "engine"
@@ -35223,6 +35650,29 @@
             "description": "Number of times to repeat the upscale operation (1-3). Each repeat doubles the resolution.",
             "format": "int32",
             "default": 1
+          },
+          "engine": {
+            "enum": [
+              "sdcpp",
+              "comfy"
+            ],
+            "type": "string",
+            "description": "`comfy` runs the upscale on ComfyUI and enables `scale` and `outputFormat`.",
+            "default": "sdcpp"
+          },
+          "scale": {
+            "maximum": 8,
+            "minimum": 1,
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Exact resize factor, replacing `numberOfRepeats`. Comfy engine only.",
+            "format": "double"
+          },
+          "outputFormat": {
+            "description": "Comfy engine only; sd.cpp always outputs jpeg.",
+            "$ref": "#/components/schemas/ImageGenOutputFormat"
           }
         },
         "additionalProperties": false,
@@ -36165,7 +36615,6 @@
           },
           {
             "required": [
-              "clipSkip",
               "enableBucket",
               "engine",
               "flipAugmentation",
@@ -36243,8 +36692,11 @@
               "clipSkip": {
                 "maximum": 4,
                 "minimum": 1,
-                "type": "integer",
-                "description": "CLIP layer skip for SD1.5; other families use 1.",
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "description": "CLIP layer skip for SD1.5 and SDXL-family models, also applied to previews. Defaults to 1 for SD1.5 and 2 for SDXL, which conditions on the penultimate layer at the least, so 1 is treated as 2 there; flow models use 1.",
                 "format": "int32"
               },
               "flipAugmentation": {
@@ -48855,13 +49307,21 @@
               "integer"
             ],
             "format": "int32"
+          },
+          "markup": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "format": "double"
           }
         },
         "additionalProperties": false
       },
       "ResourceFeeType": {
         "enum": [
-          "perImageBuzz"
+          "perImageBuzz",
+          "percentOfCompute"
         ],
         "type": "string"
       },
@@ -57626,6 +58086,326 @@
           }
         ]
       },
+      "WasmInput": {
+        "required": [
+          "engine"
+        ],
+        "type": "object",
+        "properties": {
+          "engine": {
+            "type": "string"
+          },
+          "stream": {
+            "type": "boolean",
+            "description": "Streams stdout while the module runs, readable at `output.stdoutUrl`; the full stdout is still in the output once it exits."
+          }
+        },
+        "additionalProperties": false,
+        "discriminator": {
+          "propertyName": "engine",
+          "mapping": {
+            "wasmtime": "#/components/schemas/WasmtimeWasmInput"
+          }
+        }
+      },
+      "WasmOutput": {
+        "type": "object",
+        "properties": {
+          "exitCode": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "Set once the module exits, as are Civitai.Orchestration.Grains.Workflows.Steps.Wasm.WasmOutput.Stdout and Civitai.Orchestration.Grains.Workflows.Steps.Wasm.WasmOutput.Stderr.",
+            "format": "int32"
+          },
+          "stdout": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "stderr": {
+            "type": [
+              "null",
+              "string"
+            ]
+          },
+          "stdoutUrl": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "Stdout as it is written, when the input asked to stream it.",
+            "format": "uri"
+          },
+          "parsed": {
+            "description": "Stdout as JSON, when it parses as JSON; later steps reach it via `$ref` paths like `output.parsed.<field>`."
+          }
+        },
+        "additionalProperties": false
+      },
+      "WasmStep": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WorkflowStep"
+          },
+          {
+            "required": [
+              "$type",
+              "input"
+            ],
+            "type": "object",
+            "properties": {
+              "input": {
+                "$ref": "#/components/schemas/WasmInput"
+              },
+              "output": {
+                "$ref": "#/components/schemas/WasmOutput"
+              },
+              "$type": {
+                "enum": [
+                  "wasm"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "WasmStepTemplate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WorkflowStepTemplate"
+          },
+          {
+            "required": [
+              "$type",
+              "input"
+            ],
+            "type": "object",
+            "properties": {
+              "input": {
+                "description": "Input for the WasmStep step.",
+                "$ref": "#/components/schemas/WasmInput"
+              },
+              "$type": {
+                "enum": [
+                  "wasm"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "WasmtimeAudioFile": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WasmtimeFile"
+          },
+          {
+            "required": [
+              "type",
+              "url"
+            ],
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "type": {
+                "enum": [
+                  "audio"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "WasmtimeFile": {
+        "required": [
+          "type"
+        ],
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "One media file handed to the module, imported through the path its kind takes in every other step.",
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "image": "#/components/schemas/WasmtimeImageFile",
+            "video": "#/components/schemas/WasmtimeVideoFile",
+            "audio": "#/components/schemas/WasmtimeAudioFile"
+          }
+        }
+      },
+      "WasmtimeImageFile": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WasmtimeFile"
+          },
+          {
+            "required": [
+              "type",
+              "url"
+            ],
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "description": "Either A URL, A DataURL or a Base64 string",
+                "format": "source-image"
+              },
+              "type": {
+                "enum": [
+                  "image"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "Imported and scanned as any source image is."
+      },
+      "WasmtimeLimits": {
+        "type": "object",
+        "properties": {
+          "timeout": {
+            "type": "string",
+            "description": "How long the module may run before it is interrupted.",
+            "format": "date-span",
+            "default": "00:00:10"
+          },
+          "maxMemoryMb": {
+            "type": "integer",
+            "description": "In MiB, how far the module's memory may grow.",
+            "format": "int32",
+            "default": 128
+          },
+          "cpus": {
+            "maximum": 1,
+            "minimum": 0.1,
+            "type": "number",
+            "description": "Cores reserved, not enforced. A module runs on one thread, so less than 1 shares a core with other runs.",
+            "format": "double",
+            "default": 1
+          }
+        },
+        "additionalProperties": false,
+        "description": "What the run may use, which is also what it reserves on its worker. The timeout is named after `wasmtime run -W`."
+      },
+      "WasmtimeVideoFile": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WasmtimeFile"
+          },
+          {
+            "required": [
+              "type",
+              "url"
+            ],
+            "type": "object",
+            "properties": {
+              "url": {
+                "type": "string",
+                "format": "uri"
+              },
+              "type": {
+                "enum": [
+                  "video"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "WasmtimeWasmInput": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WasmInput"
+          },
+          {
+            "required": [
+              "engine",
+              "module"
+            ],
+            "type": "object",
+            "properties": {
+              "module": {
+                "type": "string",
+                "description": "The module, compiled for `wasm32-wasip1`. A URL is imported into blob storage when the step is submitted.",
+                "format": "uri"
+              },
+              "sha256": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "When set, a module whose bytes don't match is refused."
+              },
+              "args": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "The arguments after the program name."
+              },
+              "env": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "string"
+                }
+              },
+              "stdin": {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "dirs": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "description": "One media file handed to the module, imported through the path its kind takes in every other step.",
+                    "$ref": "#/components/schemas/WasmtimeFile"
+                  }
+                },
+                "description": "Read-only directories by guest path, as `wasmtime run --dir` preopens them, each listing its media files by name."
+              },
+              "limits": {
+                "description": "What the run may use, which is also what it reserves on its worker. The timeout is named after `wasmtime run -W`.",
+                "$ref": "#/components/schemas/WasmtimeLimits"
+              },
+              "engine": {
+                "enum": [
+                  "wasmtime"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "Runs the module in Wasmtime as a WASI command, as `wasmtime run` would.",
+        "x-service": {
+          "category": "utility",
+          "hosting": "internal"
+        }
+      },
       "Watermark": {
         "required": [
           "image"
@@ -58552,6 +59332,7 @@
             "echo": "#/components/schemas/EchoStep",
             "gitHubRunner": "#/components/schemas/GitHubRunnerStep",
             "imageBackgroundRemoval": "#/components/schemas/ImageBackgroundRemovalStep",
+            "imageFaceFix": "#/components/schemas/ImageFaceFixStep",
             "imageGen": "#/components/schemas/ImageGenStep",
             "imageResourceTraining": "#/components/schemas/ImageResourceTrainingStep",
             "imageScanning": "#/components/schemas/ImageScanningStep",
@@ -58594,6 +59375,7 @@
             "videoInterpolation": "#/components/schemas/VideoInterpolationStep",
             "videoMetadata": "#/components/schemas/VideoMetadataStep",
             "videoUpscaler": "#/components/schemas/VideoUpscalerStep",
+            "wasm": "#/components/schemas/WasmStep",
             "wdTagging": "#/components/schemas/WDTaggingStep",
             "webScrape": "#/components/schemas/WebScrapeStep",
             "webSearch": "#/components/schemas/WebSearchStep",
@@ -58912,6 +59694,7 @@
             "echo": "#/components/schemas/EchoStepTemplate",
             "gitHubRunner": "#/components/schemas/GitHubRunnerStepTemplate",
             "imageBackgroundRemoval": "#/components/schemas/ImageBackgroundRemovalStepTemplate",
+            "imageFaceFix": "#/components/schemas/ImageFaceFixStepTemplate",
             "imageGen": "#/components/schemas/ImageGenStepTemplate",
             "imageResourceTraining": "#/components/schemas/ImageResourceTrainingStepTemplate",
             "imageScanning": "#/components/schemas/ImageScanningStepTemplate",
@@ -58954,6 +59737,7 @@
             "videoInterpolation": "#/components/schemas/VideoInterpolationStepTemplate",
             "videoMetadata": "#/components/schemas/VideoMetadataStepTemplate",
             "videoUpscaler": "#/components/schemas/VideoUpscalerStepTemplate",
+            "wasm": "#/components/schemas/WasmStepTemplate",
             "wdTagging": "#/components/schemas/WDTaggingStepTemplate",
             "webScrape": "#/components/schemas/WebScrapeStepTemplate",
             "webSearch": "#/components/schemas/WebSearchStepTemplate",
@@ -59023,7 +59807,7 @@
             "additionalProperties": {}
           },
           "tags": {
-            "maxItems": 10,
+            "maxItems": 20,
             "uniqueItems": true,
             "type": [
               "null",
@@ -59032,7 +59816,7 @@
             "items": {
               "type": "string"
             },
-            "description": "Indexed for searching. At most 10 tags, each at most 200 characters."
+            "description": "Indexed for searching. At most 20 tags, each at most 200 characters."
           },
           "steps": {
             "minItems": 1,

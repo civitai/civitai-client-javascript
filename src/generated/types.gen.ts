@@ -5219,7 +5219,7 @@ export type GifOutputFormat = Omit<ImageOutputFormat, 'format'> & {
 
 export type GitHubRunnerInput = {
   /**
-   * The single-use runner config from GitHub's generate-jitconfig endpoint.
+   * The single-use runner config from GitHub's generate-jitconfig endpoint, as a base64 CMS envelope encrypted to the fleet certificate.
    */
   jitConfig: string;
   /**
@@ -6084,6 +6084,64 @@ export type ImageBlob = Omit<Blob, 'type'> & {
   type: 'image';
 };
 
+export type ImageFaceFixInput = {
+  /**
+   * Either A URL, A DataURL or a Base64 string
+   */
+  image: string;
+  /**
+   * The SD1 or SDXL-family checkpoint that regenerates the faces, usually the one that made the image.
+   */
+  checkpointModel: string;
+  vaeModel?: null | string;
+  loras?: {
+    [key: string]: number;
+  };
+  embeddings?: Array<string>;
+  clipSkip?: null | number;
+  prompt: string;
+  negativePrompt?: null | string;
+  sampler?: ComfySampler;
+  scheduler?: ComfyScheduler;
+  steps?: number;
+  cfgScale?: number;
+  seed?: null | number;
+  /**
+   * How much of each detected face is regenerated.
+   */
+  strength?: number;
+  quantity?: number;
+  outputFormat?: ImageGenOutputFormat;
+  /**
+   * External metadata that will be stored with the image
+   */
+  imageMetadata?: null | string;
+};
+
+export type ImageFaceFixOutput = {
+  images: Array<ImageBlob>;
+};
+
+/**
+ * Detects the faces in an image and regenerates them with an SD1 or SDXL-family checkpoint.
+ */
+export type ImageFaceFixStep = Omit<WorkflowStep, '$type'> & {
+  input: ImageFaceFixInput;
+  output?: ImageFaceFixOutput;
+  $type: 'imageFaceFix';
+};
+
+/**
+ * Detects the faces in an image and regenerates them with an SD1 or SDXL-family checkpoint.
+ */
+export type ImageFaceFixStepTemplate = Omit<WorkflowStepTemplate, '$type'> & {
+  /**
+   * Input for the ImageFaceFixStep step.
+   */
+  input: ImageFaceFixInput;
+  $type: 'imageFaceFix';
+};
+
 export type ImageGenInput = {
   engine: string;
   outputFormat?: ImageGenOutputFormat;
@@ -6513,6 +6571,18 @@ export type ImageUpscalerInput = {
    * Number of times to repeat the upscale operation (1-3). Each repeat doubles the resolution.
    */
   numberOfRepeats?: number;
+  /**
+   * `comfy` runs the upscale on ComfyUI and enables `scale` and `outputFormat`.
+   */
+  engine?: 'sdcpp' | 'comfy';
+  /**
+   * Exact resize factor, replacing `numberOfRepeats`. Comfy engine only.
+   */
+  scale?: null | number;
+  /**
+   * Comfy engine only; sd.cpp always outputs jpeg.
+   */
+  outputFormat?: ImageGenOutputFormat;
 };
 
 export type ImageUpscalerOutput = {
@@ -6844,9 +6914,9 @@ export type KohyaTrainingInput = Omit<TrainingInput, 'engine'> & {
    */
   keepTokens: number;
   /**
-   * CLIP layer skip for SD1.5; other families use 1.
+   * CLIP layer skip for SD1.5 and SDXL-family models, also applied to previews. Defaults to 1 for SD1.5 and 2 for SDXL, which conditions on the penultimate layer at the least, so 1 is treated as 2 there; flow models use 1.
    */
-  clipSkip: number;
+  clipSkip?: null | number;
   /**
    * Random horizontal image flips.
    */
@@ -10376,9 +10446,13 @@ export type ResourceFee = {
   type: ResourceFeeType;
   settlementCurrency: SettlementCurrency;
   recipientModelVersionId?: null | number;
+  markup?: null | number;
 };
 
-export const ResourceFeeType = { PER_IMAGE_BUZZ: 'perImageBuzz' } as const;
+export const ResourceFeeType = {
+  PER_IMAGE_BUZZ: 'perImageBuzz',
+  PERCENT_OF_COMPUTE: 'percentOfCompute',
+} as const;
 
 export type ResourceFeeType = (typeof ResourceFeeType)[keyof typeof ResourceFeeType];
 
@@ -12770,6 +12844,126 @@ export type WanVideoGenInput = Omit<VideoGenInput, 'engine'> & {
   loras?: Array<VideoGenInputLora>;
 };
 
+export type WasmInput = {
+  engine: string;
+  /**
+   * Streams stdout while the module runs, readable at `output.stdoutUrl`; the full stdout is still in the output once it exits.
+   */
+  stream?: boolean;
+};
+
+export type WasmOutput = {
+  /**
+   * Set once the module exits, as are Civitai.Orchestration.Grains.Workflows.Steps.Wasm.WasmOutput.Stdout and Civitai.Orchestration.Grains.Workflows.Steps.Wasm.WasmOutput.Stderr.
+   */
+  exitCode?: null | number;
+  stdout?: null | string;
+  stderr?: null | string;
+  /**
+   * Stdout as it is written, when the input asked to stream it.
+   */
+  stdoutUrl?: null | string;
+  /**
+   * Stdout as JSON, when it parses as JSON; later steps reach it via `$ref` paths like `output.parsed.<field>`.
+   */
+  parsed?: unknown;
+};
+
+export type WasmStep = Omit<WorkflowStep, '$type'> & {
+  input: WasmInput;
+  output?: WasmOutput;
+  $type: 'wasm';
+};
+
+export type WasmStepTemplate = Omit<WorkflowStepTemplate, '$type'> & {
+  /**
+   * Input for the WasmStep step.
+   */
+  input: WasmInput;
+  $type: 'wasm';
+};
+
+export type WasmtimeAudioFile = Omit<WasmtimeFile, 'type'> & {
+  url: string;
+  type: 'audio';
+};
+
+/**
+ * One media file handed to the module, imported through the path its kind takes in every other step.
+ */
+export type WasmtimeFile = {
+  type: string;
+};
+
+/**
+ * Imported and scanned as any source image is.
+ */
+export type WasmtimeImageFile = Omit<WasmtimeFile, 'type'> & {
+  /**
+   * Either A URL, A DataURL or a Base64 string
+   */
+  url: string;
+  type: 'image';
+};
+
+/**
+ * What the run may use, which is also what it reserves on its worker. The timeout is named after `wasmtime run -W`.
+ */
+export type WasmtimeLimits = {
+  /**
+   * How long the module may run before it is interrupted.
+   */
+  timeout?: string;
+  /**
+   * In MiB, how far the module's memory may grow.
+   */
+  maxMemoryMb?: number;
+  /**
+   * Cores reserved, not enforced. A module runs on one thread, so less than 1 shares a core with other runs.
+   */
+  cpus?: number;
+};
+
+export type WasmtimeVideoFile = Omit<WasmtimeFile, 'type'> & {
+  url: string;
+  type: 'video';
+};
+
+/**
+ * Runs the module in Wasmtime as a WASI command, as `wasmtime run` would.
+ */
+export type WasmtimeWasmInput = Omit<WasmInput, 'engine'> & {
+  /**
+   * The module, compiled for `wasm32-wasip1`. A URL is imported into blob storage when the step is submitted.
+   */
+  module: string;
+  /**
+   * When set, a module whose bytes don't match is refused.
+   */
+  sha256?: null | string;
+  /**
+   * The arguments after the program name.
+   */
+  args?: Array<string>;
+  env?: {
+    [key: string]: string;
+  };
+  stdin?: null | string;
+  /**
+   * Read-only directories by guest path, as `wasmtime run --dir` preopens them, each listing its media files by name.
+   */
+  dirs?: {
+    [key: string]: {
+      [key: string]: WasmtimeFile;
+    };
+  };
+  /**
+   * What the run may use, which is also what it reserves on its worker. The timeout is named after `wasmtime run -W`.
+   */
+  limits?: WasmtimeLimits;
+  engine: 'wasmtime';
+};
+
 /**
  * An image repeated across the whole output, burned into every frame.
  */
@@ -13274,7 +13468,7 @@ export type WorkflowTemplate = {
     [key: string]: unknown;
   };
   /**
-   * Indexed for searching. At most 10 tags, each at most 200 characters.
+   * Indexed for searching. At most 20 tags, each at most 200 characters.
    */
   tags?: null | Array<string>;
   steps: Array<WorkflowStepTemplate>;
@@ -14493,9 +14687,9 @@ export type KohyaTrainingInputWritable = Omit<TrainingInputWritable2, 'engine'> 
    */
   keepTokens: number;
   /**
-   * CLIP layer skip for SD1.5; other families use 1.
+   * CLIP layer skip for SD1.5 and SDXL-family models, also applied to previews. Defaults to 1 for SD1.5 and 2 for SDXL, which conditions on the penultimate layer at the least, so 1 is treated as 2 there; flow models use 1.
    */
-  clipSkip: number;
+  clipSkip?: null | number;
   /**
    * Random horizontal image flips.
    */
@@ -17040,6 +17234,51 @@ export type InvokeImageBackgroundRemovalStepTemplateResponses = {
 export type InvokeImageBackgroundRemovalStepTemplateResponse =
   InvokeImageBackgroundRemovalStepTemplateResponses[keyof InvokeImageBackgroundRemovalStepTemplateResponses];
 
+export type InvokeImageFaceFixStepTemplateData = {
+  body?: ImageFaceFixInput;
+  path?: never;
+  query?: {
+    experimental?: boolean;
+    allowMatureContent?: boolean;
+    whatif?: boolean;
+    ephemeral?: boolean;
+    /**
+     * How a workflow is paid for.
+     */
+    tier?: WorkflowTier;
+    tags?: Array<string>;
+  };
+  url: '/v2/consumer/recipes/imageFaceFix';
+};
+
+export type InvokeImageFaceFixStepTemplateErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Forbidden
+   */
+  403: ProblemDetails;
+};
+
+export type InvokeImageFaceFixStepTemplateError =
+  InvokeImageFaceFixStepTemplateErrors[keyof InvokeImageFaceFixStepTemplateErrors];
+
+export type InvokeImageFaceFixStepTemplateResponses = {
+  /**
+   * OK
+   */
+  200: ImageFaceFixOutput;
+};
+
+export type InvokeImageFaceFixStepTemplateResponse =
+  InvokeImageFaceFixStepTemplateResponses[keyof InvokeImageFaceFixStepTemplateResponses];
+
 export type InvokeImageGenStepTemplateData = {
   body?: ImageGenInput;
   path?: never;
@@ -19073,6 +19312,51 @@ export type InvokeVideoUpscalerStepTemplateResponses = {
 
 export type InvokeVideoUpscalerStepTemplateResponse =
   InvokeVideoUpscalerStepTemplateResponses[keyof InvokeVideoUpscalerStepTemplateResponses];
+
+export type InvokeWasmStepTemplateData = {
+  body?: WasmInput;
+  path?: never;
+  query?: {
+    experimental?: boolean;
+    allowMatureContent?: boolean;
+    whatif?: boolean;
+    ephemeral?: boolean;
+    /**
+     * How a workflow is paid for.
+     */
+    tier?: WorkflowTier;
+    tags?: Array<string>;
+  };
+  url: '/v2/consumer/recipes/wasm';
+};
+
+export type InvokeWasmStepTemplateErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Forbidden
+   */
+  403: ProblemDetails;
+};
+
+export type InvokeWasmStepTemplateError =
+  InvokeWasmStepTemplateErrors[keyof InvokeWasmStepTemplateErrors];
+
+export type InvokeWasmStepTemplateResponses = {
+  /**
+   * OK
+   */
+  200: WasmOutput;
+};
+
+export type InvokeWasmStepTemplateResponse =
+  InvokeWasmStepTemplateResponses[keyof InvokeWasmStepTemplateResponses];
 
 export type InvokeWdTaggingStepTemplateData = {
   body?: WdTaggingInput;

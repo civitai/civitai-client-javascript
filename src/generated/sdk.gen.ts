@@ -121,6 +121,9 @@ import type {
   InvokeImageBackgroundRemovalStepTemplateData,
   InvokeImageBackgroundRemovalStepTemplateErrors,
   InvokeImageBackgroundRemovalStepTemplateResponses,
+  InvokeImageFaceFixStepTemplateData,
+  InvokeImageFaceFixStepTemplateErrors,
+  InvokeImageFaceFixStepTemplateResponses,
   InvokeImageGenStepTemplateData,
   InvokeImageGenStepTemplateErrors,
   InvokeImageGenStepTemplateResponses,
@@ -256,6 +259,9 @@ import type {
   InvokeVideoUpscalerStepTemplateData,
   InvokeVideoUpscalerStepTemplateErrors,
   InvokeVideoUpscalerStepTemplateResponses,
+  InvokeWasmStepTemplateData,
+  InvokeWasmStepTemplateErrors,
+  InvokeWasmStepTemplateResponses,
   InvokeWdTaggingStepTemplateData,
   InvokeWdTaggingStepTemplateErrors,
   InvokeWdTaggingStepTemplateResponses,
@@ -851,7 +857,7 @@ export const invokeEchoStepTemplate = <ThrowOnError extends boolean = false>(
 /**
  * GitHubRunner
  *
- * Runs one GitHub Actions job on a GPU worker. Its input hands over the job and its secrets, so it is restricted to managers and must be in an ephemeral workflow.
+ * Runs one GitHub Actions job on a worker. Its input hands over the job and its secrets, so it is restricted to managers and the config must be encrypted for the fleet.
  */
 export const invokeGitHubRunnerStepTemplate = <ThrowOnError extends boolean = false>(
   options?: Options<InvokeGitHubRunnerStepTemplateData, ThrowOnError>
@@ -897,6 +903,25 @@ export const invokeImageBackgroundRemovalStepTemplate = <ThrowOnError extends bo
     ThrowOnError
   >({
     url: '/v2/consumer/recipes/imageBackgroundRemoval',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
+  });
+
+/**
+ * Detects the faces in an image and regenerates them with an SD1 or SDXL-family checkpoint.
+ */
+export const invokeImageFaceFixStepTemplate = <ThrowOnError extends boolean = false>(
+  options?: Options<InvokeImageFaceFixStepTemplateData, ThrowOnError>
+) =>
+  (options?.client ?? client).post<
+    InvokeImageFaceFixStepTemplateResponses,
+    InvokeImageFaceFixStepTemplateErrors,
+    ThrowOnError
+  >({
+    url: '/v2/consumer/recipes/imageFaceFix',
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -1799,6 +1824,25 @@ export const invokeVideoUpscalerStepTemplate = <ThrowOnError extends boolean = f
     ThrowOnError
   >({
     url: '/v2/consumer/recipes/videoUpscaler',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
+  });
+
+/**
+ * Runs a WebAssembly module as a WASI command with its arguments, environment, stdin and read-only files under /input, and no network.
+ */
+export const invokeWasmStepTemplate = <ThrowOnError extends boolean = false>(
+  options?: Options<InvokeWasmStepTemplateData, ThrowOnError>
+) =>
+  (options?.client ?? client).post<
+    InvokeWasmStepTemplateResponses,
+    InvokeWasmStepTemplateErrors,
+    ThrowOnError
+  >({
+    url: '/v2/consumer/recipes/wasm',
     ...options,
     headers: {
       'Content-Type': 'application/json',
