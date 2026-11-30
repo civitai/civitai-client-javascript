@@ -214,12 +214,18 @@ import type {
   InvokeRepeatStepTemplateData,
   InvokeRepeatStepTemplateErrors,
   InvokeRepeatStepTemplateResponses,
+  InvokeSeedAudioGenStepTemplateData,
+  InvokeSeedAudioGenStepTemplateErrors,
+  InvokeSeedAudioGenStepTemplateResponses,
   InvokeShieldstralModerationStepTemplateData,
   InvokeShieldstralModerationStepTemplateErrors,
   InvokeShieldstralModerationStepTemplateResponses,
   InvokeSoniloAudioGenStepTemplateData,
   InvokeSoniloAudioGenStepTemplateErrors,
   InvokeSoniloAudioGenStepTemplateResponses,
+  InvokeStickerTrackStepTemplateData,
+  InvokeStickerTrackStepTemplateErrors,
+  InvokeStickerTrackStepTemplateResponses,
   InvokeTextToImageStepTemplateData,
   InvokeTextToImageStepTemplateErrors,
   InvokeTextToImageStepTemplateResponses,
@@ -262,6 +268,9 @@ import type {
   InvokeWasmStepTemplateData,
   InvokeWasmStepTemplateErrors,
   InvokeWasmStepTemplateResponses,
+  InvokeWatermarkDetectionStepTemplateData,
+  InvokeWatermarkDetectionStepTemplateErrors,
+  InvokeWatermarkDetectionStepTemplateResponses,
   InvokeWdTaggingStepTemplateData,
   InvokeWdTaggingStepTemplateErrors,
   InvokeWdTaggingStepTemplateResponses,
@@ -1535,6 +1544,25 @@ export const invokeRepeatStepTemplate = <ThrowOnError extends boolean = false>(
   });
 
 /**
+ * Generate speech, music and ambience, dub a video into another language, or separate audio into tracks with BytePlus Seed Audio.
+ */
+export const invokeSeedAudioGenStepTemplate = <ThrowOnError extends boolean = false>(
+  options?: Options<InvokeSeedAudioGenStepTemplateData, ThrowOnError>
+) =>
+  (options?.client ?? client).post<
+    InvokeSeedAudioGenStepTemplateResponses,
+    InvokeSeedAudioGenStepTemplateErrors,
+    ThrowOnError
+  >({
+    url: '/v2/consumer/recipes/seedAudioGen',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
+  });
+
+/**
  * ShieldstralModeration
  *
  * Evaluate text or generation prompts against configurable natural-language Shieldstral policies.
@@ -1568,6 +1596,25 @@ export const invokeSoniloAudioGenStepTemplate = <ThrowOnError extends boolean = 
     ThrowOnError
   >({
     url: '/v2/consumer/recipes/soniloAudioGen',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
+  });
+
+/**
+ * Keeps a sticker placed on the first tracked frame of a video on the character's head or eyes, returning a per-frame JSON track.
+ */
+export const invokeStickerTrackStepTemplate = <ThrowOnError extends boolean = false>(
+  options?: Options<InvokeStickerTrackStepTemplateData, ThrowOnError>
+) =>
+  (options?.client ?? client).post<
+    InvokeStickerTrackStepTemplateResponses,
+    InvokeStickerTrackStepTemplateErrors,
+    ThrowOnError
+  >({
+    url: '/v2/consumer/recipes/stickerTrack',
     ...options,
     headers: {
       'Content-Type': 'application/json',
@@ -1843,6 +1890,25 @@ export const invokeWasmStepTemplate = <ThrowOnError extends boolean = false>(
     ThrowOnError
   >({
     url: '/v2/consumer/recipes/wasm',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
+  });
+
+/**
+ * Checks an image, a video or an audio file for the invisible watermark Civitai puts on what it generates.
+ */
+export const invokeWatermarkDetectionStepTemplate = <ThrowOnError extends boolean = false>(
+  options?: Options<InvokeWatermarkDetectionStepTemplateData, ThrowOnError>
+) =>
+  (options?.client ?? client).post<
+    InvokeWatermarkDetectionStepTemplateResponses,
+    InvokeWatermarkDetectionStepTemplateErrors,
+    ThrowOnError
+  >({
+    url: '/v2/consumer/recipes/watermarkDetection',
     ...options,
     headers: {
       'Content-Type': 'application/json',

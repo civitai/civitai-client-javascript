@@ -6915,6 +6915,127 @@
         }
       }
     },
+    "/v2/consumer/recipes/seedAudioGen": {
+      "post": {
+        "tags": [
+          "Recipes"
+        ],
+        "summary": "Generate speech, music and ambience, dub a video into another language, or separate audio into tracks with BytePlus Seed Audio.",
+        "operationId": "InvokeSeedAudioGenStepTemplate",
+        "parameters": [
+          {
+            "name": "experimental",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "allowMatureContent",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "whatif",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "ephemeral",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "tier",
+            "in": "query",
+            "description": "How a workflow is paid for.",
+            "schema": {
+              "$ref": "#/components/schemas/WorkflowTier"
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "description": "BytePlus Seed Audio; `operation` picks generation, dubbing a video, or separating audio into tracks.",
+                "$ref": "#/components/schemas/SeedAudioGenInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "description": "BytePlus Seed Audio; `operation` picks generation, dubbing a video, or separating audio into tracks.",
+                "$ref": "#/components/schemas/SeedAudioGenInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "description": "BytePlus Seed Audio; `operation` picks generation, dubbing a video, or separating audio into tracks.",
+                "$ref": "#/components/schemas/SeedAudioGenInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SeedAudioGenOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v2/consumer/recipes/shieldstralModeration": {
       "post": {
         "tags": [
@@ -7118,6 +7239,124 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/SoniloAudioGenOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/consumer/recipes/stickerTrack": {
+      "post": {
+        "tags": [
+          "Recipes"
+        ],
+        "summary": "Keeps a sticker placed on the first tracked frame of a video on the character's head or eyes, returning a per-frame JSON track.",
+        "operationId": "InvokeStickerTrackStepTemplate",
+        "parameters": [
+          {
+            "name": "experimental",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "allowMatureContent",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "whatif",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "ephemeral",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "tier",
+            "in": "query",
+            "description": "How a workflow is paid for.",
+            "schema": {
+              "$ref": "#/components/schemas/WorkflowTier"
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StickerTrackInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StickerTrackInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/StickerTrackInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StickerTrackOutput"
                 }
               }
             }
@@ -8775,6 +9014,124 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/WasmOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v2/consumer/recipes/watermarkDetection": {
+      "post": {
+        "tags": [
+          "Recipes"
+        ],
+        "description": "Checks an image, a video or an audio file for the invisible watermark Civitai puts on what it generates.",
+        "operationId": "InvokeWatermarkDetectionStepTemplate",
+        "parameters": [
+          {
+            "name": "experimental",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "allowMatureContent",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "whatif",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "ephemeral",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "tier",
+            "in": "query",
+            "description": "How a workflow is paid for.",
+            "schema": {
+              "$ref": "#/components/schemas/WorkflowTier"
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WatermarkDetectionInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WatermarkDetectionInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/WatermarkDetectionInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WatermarkDetectionOutput"
                 }
               }
             }
@@ -23449,7 +23806,6 @@
             "discriminator": {
               "propertyName": "model",
               "mapping": {
-                "hunyuan3D": "#/components/schemas/Hunyuan3DComfyPolyGenInput",
                 "trellis2": "#/components/schemas/Trellis2ComfyPolyGenInput",
                 "idol": "#/components/schemas/IdolComfyPolyGenInput"
               }
@@ -26936,7 +27292,6 @@
                 "krea2": "#/components/schemas/Krea2FalImageGenInput",
                 "maiImage": "#/components/schemas/MaiImageFalImageGenInput",
                 "maiImage27": "#/components/schemas/MaiImage27FalImageGenInput",
-                "reve": "#/components/schemas/ReveFalImageGenInput",
                 "museImage": "#/components/schemas/MuseImageFalImageGenInput",
                 "ideogram45": "#/components/schemas/Ideogram45FalImageGenInput",
                 "ideogram46": "#/components/schemas/Ideogram46FalImageGenInput",
@@ -30693,57 +31048,6 @@
           "hosting": "partner"
         }
       },
-      "Gemini25FlashEditImageGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/Gemini25FlashImageGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "images",
-              "model",
-              "operation"
-            ],
-            "type": "object",
-            "properties": {
-              "images": {
-                "maxItems": 4,
-                "minItems": 1,
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "description": "Either A URL, A DataURL or a Base64 string",
-                  "format": "source-image"
-                }
-              },
-              "operation": {
-                "enum": [
-                  "editImage"
-                ],
-                "type": "string"
-              },
-              "model": {
-                "enum": [
-                  "2.5-flash"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "gemini"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "x-service": {
-          "category": "image",
-          "hosting": "partner"
-        }
-      },
       "Gemini25FlashImageGenInput": {
         "allOf": [
           {
@@ -30784,8 +31088,7 @@
             "discriminator": {
               "propertyName": "operation",
               "mapping": {
-                "createImage": "#/components/schemas/Gemini25FlashCreateImageGenInput",
-                "editImage": "#/components/schemas/Gemini25FlashEditImageGenInput"
+                "createImage": "#/components/schemas/Gemini25FlashCreateImageGenInput"
               }
             }
           }
@@ -31054,7 +31357,6 @@
             "discriminator": {
               "propertyName": "model",
               "mapping": {
-                "imagen4": "#/components/schemas/Imagen4ImageGenInput",
                 "nano-banana-pro": "#/components/schemas/NanoBananaProImageGenInput",
                 "nano-banana-2": "#/components/schemas/NanoBanana2ImageGenInput",
                 "nano-banana-2.1": "#/components/schemas/NanoBanana21ImageGenInput",
@@ -32920,338 +33222,6 @@
         },
         "additionalProperties": false
       },
-      "Hunyuan3DComfyPolyGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ComfyPolyGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "model",
-              "operation"
-            ],
-            "type": "object",
-            "properties": {
-              "operation": {
-                "type": [
-                  "null",
-                  "string"
-                ],
-                "default": "imageTo3D"
-              },
-              "modelVersion": {
-                "enum": [
-                  "v2",
-                  "v2.1",
-                  "v2-mini"
-                ],
-                "type": "string",
-                "default": "v2"
-              },
-              "modelAir": {
-                "pattern": "^(?:urn:)?(?:air:)?(?:(?<ecosystem>[a-zA-Z0-9_\\-\\/]+):)?(?:(?<type>[a-zA-Z0-9_\\-\\/]+):)?(?<source>[a-zA-Z0-9_\\-\\/]+):(?<id>[a-zA-Z0-9_\\-\\/\\.]+)(?:@(?<version>[a-zA-Z0-9_\\-\\/.=,%+:]+))?(?:\\.(?<format>[a-zA-Z0-9_\\-]+))?$",
-                "type": [
-                  "null",
-                  "string"
-                ]
-              },
-              "steps": {
-                "maximum": 150,
-                "minimum": 1,
-                "type": [
-                  "null",
-                  "integer"
-                ],
-                "format": "int32"
-              },
-              "cfgScale": {
-                "maximum": 30,
-                "minimum": 0,
-                "type": [
-                  "null",
-                  "number"
-                ],
-                "format": "double"
-              },
-              "sampler": {
-                "enum": [
-                  "euler",
-                  "euler_ancestral",
-                  "heun",
-                  "heunpp2",
-                  "dpm_2",
-                  "dpm_2_ancestral",
-                  "lms",
-                  "dpm_fast",
-                  "dpm_adaptive",
-                  "dpmpp_2s_ancestral",
-                  "dpmpp_sde",
-                  "dpmpp_2m",
-                  "dpmpp_2m_sde",
-                  "dpmpp_3m_sde",
-                  "ddpm",
-                  "lcm",
-                  "uni_pc",
-                  "uni_pc_bh2"
-                ],
-                "type": "string",
-                "default": "euler"
-              },
-              "scheduler": {
-                "enum": [
-                  "normal",
-                  "karras",
-                  "exponential",
-                  "sgm_uniform",
-                  "simple",
-                  "ddim_uniform",
-                  "beta"
-                ],
-                "type": "string",
-                "default": "normal"
-              },
-              "resolution": {
-                "maximum": 8192,
-                "minimum": 1,
-                "type": [
-                  "null",
-                  "integer"
-                ],
-                "format": "int32"
-              },
-              "vaeNumChunks": {
-                "maximum": 500000,
-                "minimum": 1000,
-                "type": "integer",
-                "format": "int32",
-                "default": 8000
-              },
-              "octreeResolution": {
-                "maximum": 512,
-                "minimum": 16,
-                "type": "integer",
-                "format": "int32",
-                "default": 256
-              },
-              "meshThreshold": {
-                "maximum": 1,
-                "minimum": 0,
-                "type": "number",
-                "format": "double",
-                "default": 0.6
-              },
-              "seed": {
-                "type": [
-                  "null",
-                  "integer"
-                ],
-                "format": "int64"
-              },
-              "shift": {
-                "type": "number",
-                "format": "double",
-                "default": 1
-              },
-              "model": {
-                "enum": [
-                  "hunyuan3D"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "comfy"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false,
-            "discriminator": {
-              "propertyName": "operation",
-              "mapping": {
-                "imageTo3D": "#/components/schemas/Hunyuan3DImageTo3DComfyPolyGenInput",
-                "shapeGen": "#/components/schemas/Hunyuan3DShapeGenComfyPolyGenInput",
-                "texGen": "#/components/schemas/Hunyuan3DTexGenComfyPolyGenInput"
-              }
-            }
-          }
-        ]
-      },
-      "Hunyuan3DImageTo3DComfyPolyGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/Hunyuan3DComfyPolyGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "imageUrl",
-              "model",
-              "operation"
-            ],
-            "type": "object",
-            "properties": {
-              "imageUrl": {
-                "type": "string",
-                "format": "uri"
-              },
-              "prompt": {
-                "maxLength": 600,
-                "type": [
-                  "null",
-                  "string"
-                ]
-              },
-              "shouldTexture": {
-                "type": "boolean",
-                "default": true
-              },
-              "shouldRemesh": {
-                "type": "boolean",
-                "default": false
-              },
-              "enablePbr": {
-                "type": "boolean",
-                "default": true
-              },
-              "operation": {
-                "enum": [
-                  "imageTo3D"
-                ],
-                "type": "string"
-              },
-              "model": {
-                "enum": [
-                  "hunyuan3D"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "comfy"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "x-service": {
-          "category": "3d",
-          "hosting": "internal"
-        }
-      },
-      "Hunyuan3DShapeGenComfyPolyGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/Hunyuan3DComfyPolyGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "imageUrl",
-              "model",
-              "operation"
-            ],
-            "type": "object",
-            "properties": {
-              "imageUrl": {
-                "type": "string",
-                "format": "uri"
-              },
-              "prompt": {
-                "maxLength": 600,
-                "type": [
-                  "null",
-                  "string"
-                ]
-              },
-              "operation": {
-                "enum": [
-                  "shapeGen"
-                ],
-                "type": "string"
-              },
-              "model": {
-                "enum": [
-                  "hunyuan3D"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "comfy"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "x-service": {
-          "category": "3d",
-          "hosting": "internal"
-        }
-      },
-      "Hunyuan3DTexGenComfyPolyGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/Hunyuan3DComfyPolyGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "imageUrl",
-              "mesh",
-              "model",
-              "operation"
-            ],
-            "type": "object",
-            "properties": {
-              "imageUrl": {
-                "type": "string",
-                "format": "uri"
-              },
-              "mesh": {
-                "pattern": "^(?:urn:)?(?:air:)?(?:(?<ecosystem>[a-zA-Z0-9_\\-\\/]+):)?(?:(?<type>[a-zA-Z0-9_\\-\\/]+):)?(?<source>[a-zA-Z0-9_\\-\\/]+):(?<id>[a-zA-Z0-9_\\-\\/\\.]+)(?:@(?<version>[a-zA-Z0-9_\\-\\/.=,%+:]+))?(?:\\.(?<format>[a-zA-Z0-9_\\-]+))?$",
-                "type": "string"
-              },
-              "shouldRemesh": {
-                "type": "boolean",
-                "default": false
-              },
-              "enablePbr": {
-                "type": "boolean",
-                "default": true
-              },
-              "operation": {
-                "enum": [
-                  "texGen"
-                ],
-                "type": "string"
-              },
-              "model": {
-                "enum": [
-                  "hunyuan3D"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "comfy"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "x-service": {
-          "category": "3d",
-          "hosting": "internal"
-        }
-      },
       "HunyuanVdeoGenInput": {
         "allOf": [
           {
@@ -35073,7 +35043,7 @@
         "type": "object",
         "properties": {
           "nsfwLevel": {
-            "description": "Legacy PG–XXX rating. NA for RADIO; use RatingV2 instead.",
+            "description": "PG–XXX rating. For RADIO it is mapped from RatingV2's sexual label.",
             "$ref": "#/components/schemas/NSFWLevel"
           },
           "score": {
@@ -35115,7 +35085,7 @@
             "description": "Why the image would be refused as input to other workflows; null when it passes."
           },
           "ratingV2": {
-            "description": "Experimental RADIO axes and routing decision; independent of the legacy NSFW scale.",
+            "description": "RADIO axes and the scanner's own routing decision.",
             "$ref": "#/components/schemas/ImageScanningRatingV2"
           }
         },
@@ -35673,6 +35643,13 @@
           "outputFormat": {
             "description": "Comfy engine only; sd.cpp always outputs jpeg.",
             "$ref": "#/components/schemas/ImageGenOutputFormat"
+          },
+          "imageMetadata": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "External metadata that will be stored with the image"
           }
         },
         "additionalProperties": false,
@@ -35748,76 +35725,6 @@
             "additionalProperties": false
           }
         ]
-      },
-      "Imagen4ImageGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/GoogleImageGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "model",
-              "prompt"
-            ],
-            "type": "object",
-            "properties": {
-              "prompt": {
-                "maxLength": 1000,
-                "minLength": 0,
-                "type": "string"
-              },
-              "negativePrompt": {
-                "maxLength": 1000,
-                "minLength": 0,
-                "type": "string",
-                "default": ""
-              },
-              "aspectRatio": {
-                "enum": [
-                  "1:1",
-                  "16:9",
-                  "9:16",
-                  "3:4",
-                  "4:3"
-                ],
-                "type": "string",
-                "default": "1:1"
-              },
-              "quantity": {
-                "maximum": 4,
-                "minimum": 1,
-                "type": "integer",
-                "format": "int32",
-                "default": 1
-              },
-              "model": {
-                "enum": [
-                  "imagen4"
-                ],
-                "type": "string"
-              },
-              "seed": {
-                "type": [
-                  "null",
-                  "integer"
-                ],
-                "format": "int64"
-              },
-              "engine": {
-                "enum": [
-                  "google"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "x-service": {
-          "category": "image",
-          "hosting": "partner"
-        }
       },
       "JobSupport": {
         "enum": [
@@ -41303,90 +41210,6 @@
         ],
         "description": "Generate a complete song from a structured caption and lyrics with MiniMax Music 3."
       },
-      "MiniMaxVideoGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/VideoGenInput"
-          },
-          {
-            "required": [
-              "engine"
-            ],
-            "type": "object",
-            "properties": {
-              "model": {
-                "default": "hailou",
-                "$ref": "#/components/schemas/MiniMaxVideoGenModel"
-              },
-              "enhancePrompt": {
-                "type": "boolean",
-                "default": true
-              },
-              "engine": {
-                "enum": [
-                  "minimax"
-                ],
-                "type": "string"
-              },
-              "sourceImage": {
-                "type": [
-                  "null",
-                  "string"
-                ],
-                "description": "Either A URL, A DataURL or a Base64 string",
-                "format": "source-image"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "x-service": {
-          "category": "video",
-          "hosting": "partner"
-        }
-      },
-      "MiniMaxVideoGenModel": {
-        "enum": [
-          "hailou"
-        ],
-        "type": "string"
-      },
-      "MochiVideoGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/VideoGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "seed"
-            ],
-            "type": "object",
-            "properties": {
-              "seed": {
-                "maximum": 2147483647,
-                "minimum": -1,
-                "type": "integer",
-                "format": "int64"
-              },
-              "enhancePrompt": {
-                "type": "boolean",
-                "default": true
-              },
-              "engine": {
-                "enum": [
-                  "mochi"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "x-service": {
-          "category": "video"
-        }
-      },
       "ModalitiesResponse": {
         "required": [
           "input",
@@ -43398,291 +43221,6 @@
           "hosting": "internal"
         }
       },
-      "OpenAIDallE2CreateImageGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/OpenAIDallE2ImageGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "model",
-              "operation"
-            ],
-            "type": "object",
-            "properties": {
-              "background": {
-                "enum": [
-                  "auto",
-                  "transparent",
-                  "opaque"
-                ],
-                "type": "string",
-                "default": "auto"
-              },
-              "operation": {
-                "enum": [
-                  "createImage"
-                ],
-                "type": "string"
-              },
-              "model": {
-                "enum": [
-                  "dall-e-2"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "openai"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "x-service": {
-          "category": "image",
-          "hosting": "partner"
-        }
-      },
-      "OpenAIDallE2EditImageInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/OpenAIDallE2ImageGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "image",
-              "model",
-              "operation"
-            ],
-            "type": "object",
-            "properties": {
-              "image": {
-                "type": "string",
-                "description": "Either A URL, A DataURL or a Base64 string",
-                "format": "source-image"
-              },
-              "mask": {
-                "type": [
-                  "null",
-                  "string"
-                ],
-                "description": "Either A URL, A DataURL or a Base64 string",
-                "format": "source-image"
-              },
-              "operation": {
-                "enum": [
-                  "editImage"
-                ],
-                "type": "string"
-              },
-              "model": {
-                "enum": [
-                  "dall-e-2"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "openai"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "x-service": {
-          "category": "image",
-          "hosting": "partner"
-        }
-      },
-      "OpenAIDallE2ImageGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/OpenApiImageGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "model",
-              "operation",
-              "prompt",
-              "size"
-            ],
-            "type": "object",
-            "properties": {
-              "operation": {
-                "type": "string"
-              },
-              "prompt": {
-                "maxLength": 1000,
-                "minLength": 0,
-                "type": "string"
-              },
-              "size": {
-                "enum": [
-                  "256x256",
-                  "512x512",
-                  "1024x1024"
-                ],
-                "type": "string"
-              },
-              "quantity": {
-                "maximum": 10,
-                "minimum": 1,
-                "type": "integer",
-                "format": "int32",
-                "default": 1
-              },
-              "model": {
-                "enum": [
-                  "dall-e-2"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "openai"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false,
-            "discriminator": {
-              "propertyName": "operation",
-              "mapping": {
-                "createImage": "#/components/schemas/OpenAIDallE2CreateImageGenInput",
-                "editImage": "#/components/schemas/OpenAIDallE2EditImageInput"
-              }
-            }
-          }
-        ]
-      },
-      "OpenAIDallE3CreateImageGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/OpenAIDallE3ImageGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "model",
-              "operation"
-            ],
-            "type": "object",
-            "properties": {
-              "background": {
-                "enum": [
-                  "auto",
-                  "transparent",
-                  "opaque"
-                ],
-                "type": "string",
-                "default": "auto"
-              },
-              "operation": {
-                "enum": [
-                  "createImage"
-                ],
-                "type": "string"
-              },
-              "model": {
-                "enum": [
-                  "dall-e-3"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "openai"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "x-service": {
-          "category": "image",
-          "hosting": "partner"
-        }
-      },
-      "OpenAIDallE3ImageGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/OpenApiImageGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "model",
-              "operation",
-              "prompt",
-              "size"
-            ],
-            "type": "object",
-            "properties": {
-              "operation": {
-                "type": "string"
-              },
-              "prompt": {
-                "maxLength": 4000,
-                "minLength": 0,
-                "type": "string"
-              },
-              "size": {
-                "enum": [
-                  "1024x1024",
-                  "1792x1024",
-                  "1024x1792"
-                ],
-                "type": "string"
-              },
-              "style": {
-                "enum": [
-                  "natural",
-                  "vivid"
-                ],
-                "type": "string",
-                "default": "vivid"
-              },
-              "quality": {
-                "enum": [
-                  "auto",
-                  "hd",
-                  "standard"
-                ],
-                "type": "string",
-                "default": "auto"
-              },
-              "model": {
-                "enum": [
-                  "dall-e-3"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "openai"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false,
-            "discriminator": {
-              "propertyName": "operation",
-              "mapping": {
-                "createImage": "#/components/schemas/OpenAIDallE3CreateImageGenInput"
-              }
-            }
-          }
-        ]
-      },
       "OpenAIGpt15CreateImageInput": {
         "allOf": [
           {
@@ -43865,187 +43403,6 @@
               "mapping": {
                 "createImage": "#/components/schemas/OpenAIGpt15CreateImageInput",
                 "editImage": "#/components/schemas/OpenAIGpt15EditImageInput"
-              }
-            }
-          }
-        ]
-      },
-      "OpenAIGpt1CreateImageInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/OpenAIGpt1ImageGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "model",
-              "operation"
-            ],
-            "type": "object",
-            "properties": {
-              "operation": {
-                "enum": [
-                  "createImage"
-                ],
-                "type": "string"
-              },
-              "model": {
-                "enum": [
-                  "gpt-image-1"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "openai"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "x-service": {
-          "category": "image",
-          "hosting": "partner"
-        }
-      },
-      "OpenAIGpt1EditImageInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/OpenAIGpt1ImageGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "images",
-              "model",
-              "operation"
-            ],
-            "type": "object",
-            "properties": {
-              "images": {
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "description": "Either A URL, A DataURL or a Base64 string",
-                  "format": "source-image"
-                }
-              },
-              "mask": {
-                "type": [
-                  "null",
-                  "string"
-                ],
-                "description": "Either A URL, A DataURL or a Base64 string",
-                "format": "source-image"
-              },
-              "operation": {
-                "enum": [
-                  "editImage"
-                ],
-                "type": "string"
-              },
-              "model": {
-                "enum": [
-                  "gpt-image-1"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "openai"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "x-service": {
-          "category": "image",
-          "hosting": "partner"
-        }
-      },
-      "OpenAIGpt1ImageGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/OpenApiImageGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "model",
-              "operation",
-              "prompt"
-            ],
-            "type": "object",
-            "properties": {
-              "operation": {
-                "type": "string"
-              },
-              "prompt": {
-                "maxLength": 32000,
-                "minLength": 0,
-                "type": "string"
-              },
-              "size": {
-                "enum": [
-                  "1024x1024",
-                  "1536x1024",
-                  "1024x1536"
-                ],
-                "type": "string",
-                "default": "1024x1024"
-              },
-              "quantity": {
-                "maximum": 10,
-                "minimum": 1,
-                "type": "integer",
-                "format": "int32",
-                "default": 1
-              },
-              "background": {
-                "enum": [
-                  "auto",
-                  "transparent",
-                  "opaque"
-                ],
-                "type": "string",
-                "default": "opaque"
-              },
-              "quality": {
-                "enum": [
-                  "auto",
-                  "high",
-                  "medium",
-                  "low"
-                ],
-                "type": [
-                  "null",
-                  "string"
-                ],
-                "default": "auto"
-              },
-              "model": {
-                "enum": [
-                  "gpt-image-1"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "openai"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false,
-            "discriminator": {
-              "propertyName": "operation",
-              "mapping": {
-                "createImage": "#/components/schemas/OpenAIGpt1CreateImageInput",
-                "editImage": "#/components/schemas/OpenAIGpt1EditImageInput"
               }
             }
           }
@@ -44247,7 +43604,7 @@
             }
           }
         ],
-        "description": "GPT-Image-2.5 \"flare\": the faster of the two variants.\nFAL endpoints: openai/gpt-image-2.5/flare/text-to-image[/edit]"
+        "description": "GPT-Image-2.5 \"flare\": the faster of the two variants."
       },
       "OpenAIGpt25SunburstCreateImageInput": {
         "allOf": [
@@ -44445,7 +43802,7 @@
             }
           }
         ],
-        "description": "GPT-Image-2.5 \"sunburst\": higher fidelity on intricate detail, slower.\nFAL endpoints: openai/gpt-image-2.5/sunburst/text-to-image[/edit]"
+        "description": "GPT-Image-2.5 \"sunburst\": higher fidelity on intricate detail, slower."
       },
       "OpenAIGpt26FlareCreateImageInput": {
         "allOf": [
@@ -45206,15 +44563,12 @@
             "discriminator": {
               "propertyName": "model",
               "mapping": {
-                "gpt-image-1": "#/components/schemas/OpenAIGpt1ImageGenInput",
                 "gpt-image-1.5": "#/components/schemas/OpenAIGpt15ImageGenInput",
                 "gpt-image-2": "#/components/schemas/OpenAIGpt2ImageGenInput",
                 "gpt-image-2.5-flare": "#/components/schemas/OpenAIGpt25FlareImageGenInput",
                 "gpt-image-2.5-sunburst": "#/components/schemas/OpenAIGpt25SunburstImageGenInput",
                 "gpt-image-2.6-flare": "#/components/schemas/OpenAIGpt26FlareImageGenInput",
-                "gpt-image-2.6-sunburst": "#/components/schemas/OpenAIGpt26SunburstImageGenInput",
-                "dall-e-2": "#/components/schemas/OpenAIDallE2ImageGenInput",
-                "dall-e-3": "#/components/schemas/OpenAIDallE3ImageGenInput"
+                "gpt-image-2.6-sunburst": "#/components/schemas/OpenAIGpt26SunburstImageGenInput"
               }
             }
           }
@@ -49505,175 +48859,6 @@
         "type": "string",
         "description": "A projection of the resource collection. There is no view that lists every known resource — resources\nare addressed by AIR and only materialise once something asks for them."
       },
-      "ReveCreateFalImageGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ReveFalImageGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "model",
-              "operation"
-            ],
-            "type": "object",
-            "properties": {
-              "operation": {
-                "enum": [
-                  "createImage"
-                ],
-                "type": "string"
-              },
-              "model": {
-                "enum": [
-                  "reve"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "fal"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "x-service": {
-          "category": "image",
-          "hosting": "partner"
-        }
-      },
-      "ReveEditFalImageGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/ReveFalImageGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "images",
-              "model",
-              "operation"
-            ],
-            "type": "object",
-            "properties": {
-              "images": {
-                "maxItems": 8,
-                "minItems": 1,
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "description": "Either A URL, A DataURL or a Base64 string",
-                  "format": "source-image"
-                },
-                "description": "Address these from the prompt as <frame>N</frame>, 0-based."
-              },
-              "operation": {
-                "enum": [
-                  "editImage"
-                ],
-                "type": "string"
-              },
-              "model": {
-                "enum": [
-                  "reve"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "fal"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "x-service": {
-          "category": "image",
-          "hosting": "partner"
-        }
-      },
-      "ReveFalImageGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/FalImageGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "model",
-              "operation",
-              "prompt"
-            ],
-            "type": "object",
-            "properties": {
-              "operation": {
-                "type": "string"
-              },
-              "prompt": {
-                "maxLength": 4000,
-                "minLength": 1,
-                "type": "string"
-              },
-              "aspectRatio": {
-                "enum": [
-                  "auto",
-                  "4:1",
-                  "3:1",
-                  "21:9",
-                  "2:1",
-                  "17:9",
-                  "16:9",
-                  "3:2",
-                  "4:3",
-                  "5:4",
-                  "1:1",
-                  "4:5",
-                  "3:4",
-                  "2:3",
-                  "9:16",
-                  "1:2",
-                  "1:3",
-                  "1:4"
-                ],
-                "type": "string",
-                "default": "auto"
-              },
-              "quantity": {
-                "maximum": 10,
-                "minimum": 1,
-                "type": "integer",
-                "format": "int32",
-                "default": 1
-              },
-              "model": {
-                "enum": [
-                  "reve"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "fal"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false,
-            "discriminator": {
-              "propertyName": "operation",
-              "mapping": {
-                "createImage": "#/components/schemas/ReveCreateFalImageGenInput",
-                "editImage": "#/components/schemas/ReveEditFalImageGenInput"
-              }
-            }
-          }
-        ]
-      },
       "SD1AIToolkitTrainingInput": {
         "allOf": [
           {
@@ -50413,6 +49598,287 @@
           "hosting": "internal"
         }
       },
+      "SeedAudioDubbingInput": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SeedAudioGenInput"
+          },
+          {
+            "required": [
+              "operation",
+              "targetLanguage",
+              "video"
+            ],
+            "type": "object",
+            "properties": {
+              "video": {
+                "type": "string",
+                "description": "The video to dub (mp4 or mov, 4–360 s, 480p–1080p). Its speech must be Chinese or English; the source language is detected.",
+                "format": "uri"
+              },
+              "targetLanguage": {
+                "enum": [
+                  "zh",
+                  "en",
+                  "ja",
+                  "ko",
+                  "de",
+                  "fr",
+                  "pt-BR",
+                  "th",
+                  "id",
+                  "vi",
+                  "ms",
+                  "fil",
+                  "it",
+                  "ru",
+                  "nl",
+                  "pl",
+                  "tr",
+                  "sv",
+                  "es-ES",
+                  "es-MX",
+                  "ar",
+                  "pt-PT",
+                  "fi",
+                  "da",
+                  "no",
+                  "cs",
+                  "hu",
+                  "el",
+                  "ro",
+                  "hi"
+                ],
+                "type": "string"
+              },
+              "operation": {
+                "enum": [
+                  "dubbing"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "Translate a video's speech into another language and return the dubbed soundtrack, matching the video's length.",
+        "x-service": {
+          "category": "audio",
+          "hosting": "partner"
+        }
+      },
+      "SeedAudioGenInput": {
+        "required": [
+          "operation"
+        ],
+        "type": "object",
+        "properties": {
+          "operation": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "default": "generate"
+          },
+          "outputFormat": {
+            "enum": [
+              "mp3",
+              "wav"
+            ],
+            "type": "string",
+            "default": "mp3"
+          }
+        },
+        "additionalProperties": false,
+        "description": "BytePlus Seed Audio; `operation` picks generation, dubbing a video, or separating audio into tracks.",
+        "discriminator": {
+          "propertyName": "operation",
+          "mapping": {
+            "generate": "#/components/schemas/SeedAudioGenerateInput",
+            "dubbing": "#/components/schemas/SeedAudioDubbingInput",
+            "separation": "#/components/schemas/SeedAudioSeparationInput"
+          }
+        }
+      },
+      "SeedAudioGenOutput": {
+        "required": [
+          "blobs"
+        ],
+        "type": "object",
+        "properties": {
+          "blobs": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AudioBlob"
+            },
+            "description": "The generated tracks, in the order Seed Audio returned them."
+          },
+          "errors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Why Seed Audio refused the request, when it did."
+          }
+        },
+        "additionalProperties": false
+      },
+      "SeedAudioGenStep": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WorkflowStep"
+          },
+          {
+            "required": [
+              "$type",
+              "input"
+            ],
+            "type": "object",
+            "properties": {
+              "input": {
+                "description": "BytePlus Seed Audio; `operation` picks generation, dubbing a video, or separating audio into tracks.",
+                "$ref": "#/components/schemas/SeedAudioGenInput"
+              },
+              "output": {
+                "$ref": "#/components/schemas/SeedAudioGenOutput"
+              },
+              "$type": {
+                "enum": [
+                  "seedAudioGen"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "Generate speech, music and ambience, dub a video into another language, or separate audio into tracks with BytePlus Seed Audio."
+      },
+      "SeedAudioGenStepTemplate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WorkflowStepTemplate"
+          },
+          {
+            "required": [
+              "$type",
+              "input"
+            ],
+            "type": "object",
+            "properties": {
+              "input": {
+                "description": "Input for the SeedAudioGenStep step.",
+                "$ref": "#/components/schemas/SeedAudioGenInput"
+              },
+              "$type": {
+                "enum": [
+                  "seedAudioGen"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "Generate speech, music and ambience, dub a video into another language, or separate audio into tracks with BytePlus Seed Audio."
+      },
+      "SeedAudioGenerateInput": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SeedAudioGenInput"
+          },
+          {
+            "required": [
+              "operation",
+              "prompt"
+            ],
+            "type": "object",
+            "properties": {
+              "prompt": {
+                "type": "string",
+                "description": "What to generate: the spoken lines in quotes, with language, speaker, emotion and pace, plus any music or ambience.\nSeed Audio rejects prompts without a spoken line."
+              },
+              "referenceAudios": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                },
+                "description": "Up to 6 voice references (wav or mp3, 2–30 s each, 180 s in total)."
+              },
+              "referenceVideo": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "A video (mp4 or mov, 4–360 s) for the audio to follow.",
+                "format": "uri"
+              },
+              "referenceImage": {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "description": "An image to set the scene. Can't be combined with reference audio or video.",
+                "format": "uri"
+              },
+              "operation": {
+                "enum": [
+                  "generate"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "Generate speech with music and ambience from a prompt, optionally guided by reference voices, a video or an image.",
+        "x-service": {
+          "category": "audio",
+          "hosting": "partner"
+        }
+      },
+      "SeedAudioSeparationInput": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/SeedAudioGenInput"
+          },
+          {
+            "required": [
+              "audio",
+              "operation",
+              "prompt"
+            ],
+            "type": "object",
+            "properties": {
+              "prompt": {
+                "type": "string",
+                "description": "The tracks to split into, each with a name and a description, e.g. \"1. 'speech': all spoken voices. 2. 'background': music and ambience.\""
+              },
+              "audio": {
+                "type": "string",
+                "description": "The audio to separate (wav or mp3, 2–360 s).",
+                "format": "uri"
+              },
+              "operation": {
+                "enum": [
+                  "separation"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "Split an audio file into up to 6 tracks described in the prompt, such as each speaker, the music and the ambience.",
+        "x-service": {
+          "category": "audio",
+          "hosting": "partner"
+        }
+      },
       "SeedanceModel": {
         "enum": [
           "v2",
@@ -50658,6 +50124,14 @@
         },
         "additionalProperties": false
       },
+      "ServiceHosting": {
+        "enum": [
+          "partner",
+          "internal",
+          "perRequest"
+        ],
+        "type": "string"
+      },
       "ServiceResponse": {
         "required": [
           "category",
@@ -50689,6 +50163,10 @@
               "string"
             ],
             "description": "The workflow step $type this service is reached through."
+          },
+          "hosting": {
+            "description": "Who runs it: internal on Civitai's own workers, partner at an external provider, or perRequest when the request\ndecides. Null for a service the API doesn't declare.",
+            "$ref": "#/components/schemas/ServiceHosting"
           },
           "submit": {
             "type": [
@@ -51255,155 +50733,6 @@
           "hosting": "partner"
         }
       },
-      "Sora2ImageToVideoInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/SoraVideoGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "operation"
-            ],
-            "type": "object",
-            "properties": {
-              "images": {
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "description": "Either A URL, A DataURL or a Base64 string",
-                  "format": "source-image"
-                }
-              },
-              "operation": {
-                "enum": [
-                  "image-to-video"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "sora"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "description": "FAL endpoints fal-ai/sora-2/image-to-video and fal-ai/sora-2/image-to-video/pro",
-        "x-service": {
-          "category": "video",
-          "hosting": "partner"
-        }
-      },
-      "Sora2TextToVideoInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/SoraVideoGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "operation"
-            ],
-            "type": "object",
-            "properties": {
-              "operation": {
-                "enum": [
-                  "text-to-video"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "sora"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "description": "FAL endpoints fal-ai/sora-2/text-to-video and fal-ai/sora-2/text-to-video/pro",
-        "x-service": {
-          "category": "video",
-          "hosting": "partner"
-        }
-      },
-      "SoraVideoGenInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/VideoGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "operation"
-            ],
-            "type": "object",
-            "properties": {
-              "operation": {
-                "type": [
-                  "null",
-                  "string"
-                ],
-                "default": "text-to-video"
-              },
-              "duration": {
-                "maximum": 12,
-                "minimum": 4,
-                "type": "integer",
-                "format": "int32",
-                "default": 4
-              },
-              "seed": {
-                "type": [
-                  "null",
-                  "integer"
-                ],
-                "format": "int32"
-              },
-              "resolution": {
-                "enum": [
-                  "720p",
-                  "1080p"
-                ],
-                "type": "string",
-                "default": "720p"
-              },
-              "aspectRatio": {
-                "enum": [
-                  "auto",
-                  "16:9",
-                  "9:16"
-                ],
-                "type": "string",
-                "default": "auto"
-              },
-              "usePro": {
-                "type": "boolean",
-                "default": false
-              },
-              "engine": {
-                "enum": [
-                  "sora"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false,
-            "discriminator": {
-              "propertyName": "operation",
-              "mapping": {
-                "text-to-video": "#/components/schemas/Sora2TextToVideoInput",
-                "image-to-video": "#/components/schemas/Sora2ImageToVideoInput"
-              }
-            }
-          }
-        ],
-        "description": "Retired: OpenAI shut down the Sora 2 API on 2026-09-24 and new requests are rejected."
-      },
       "StarVectorImageToSvgInput": {
         "allOf": [
           {
@@ -51459,6 +50788,154 @@
           "category": "image",
           "hosting": "internal"
         }
+      },
+      "StickerPlacement": {
+        "required": [
+          "rotation",
+          "scale",
+          "x",
+          "y"
+        ],
+        "type": "object",
+        "properties": {
+          "x": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          },
+          "y": {
+            "maximum": 1,
+            "minimum": 0,
+            "type": "number",
+            "format": "double"
+          },
+          "scale": {
+            "maximum": 1,
+            "minimum": 0.01,
+            "type": "number",
+            "format": "double"
+          },
+          "rotation": {
+            "maximum": 360,
+            "minimum": -360,
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false,
+        "description": "A sticker on the first tracked frame: centre and width as fractions of the frame, rotation in degrees clockwise."
+      },
+      "StickerTrackInput": {
+        "required": [
+          "placement",
+          "video"
+        ],
+        "type": "object",
+        "properties": {
+          "video": {
+            "type": "string",
+            "format": "uri"
+          },
+          "placement": {
+            "description": "A sticker on the first tracked frame: centre and width as fractions of the frame, rotation in degrees clockwise.",
+            "$ref": "#/components/schemas/StickerPlacement"
+          },
+          "startMs": {
+            "maximum": 2147483647,
+            "minimum": 0,
+            "type": "integer",
+            "description": "Where tracking starts in the video, in milliseconds; `placement` is the sticker on this frame.",
+            "format": "int32",
+            "default": 0
+          },
+          "maxMs": {
+            "maximum": 60000,
+            "minimum": 1,
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "How many milliseconds to track from `startMs`; the rest of the video, up to 60 seconds, when unset.",
+            "format": "int32"
+          }
+        },
+        "additionalProperties": false,
+        "x-service": {
+          "category": "video",
+          "hosting": "internal"
+        }
+      },
+      "StickerTrackOutput": {
+        "required": [
+          "track"
+        ],
+        "type": "object",
+        "properties": {
+          "track": {
+            "description": "The track JSON: `{\"v\":1,\"ms\":250,\"show\":[[tick,0|1]],\"x\":[[tick,value]],\"y\":…,\"s\":…,\"r\":…}`, see civitai/civitai-sticker-track.",
+            "$ref": "#/components/schemas/Blob"
+          }
+        },
+        "additionalProperties": false
+      },
+      "StickerTrackStep": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WorkflowStep"
+          },
+          {
+            "required": [
+              "$type",
+              "input"
+            ],
+            "type": "object",
+            "properties": {
+              "input": {
+                "$ref": "#/components/schemas/StickerTrackInput"
+              },
+              "output": {
+                "$ref": "#/components/schemas/StickerTrackOutput"
+              },
+              "$type": {
+                "enum": [
+                  "stickerTrack"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "Keeps a sticker placed on the first tracked frame of a video on the character's head or eyes, returning a per-frame JSON track."
+      },
+      "StickerTrackStepTemplate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WorkflowStepTemplate"
+          },
+          {
+            "required": [
+              "$type",
+              "input"
+            ],
+            "type": "object",
+            "properties": {
+              "input": {
+                "description": "Input for the StickerTrackStep step.",
+                "$ref": "#/components/schemas/StickerTrackInput"
+              },
+              "$type": {
+                "enum": [
+                  "stickerTrack"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "description": "Keeps a sticker placed on the first tracked frame of a video on the character's head or eyes, returning a per-frame JSON track."
       },
       "StreamingBlobAppendResponse": {
         "required": [
@@ -54313,9 +53790,7 @@
           "propertyName": "engine",
           "mapping": {
             "haiper": "#/components/schemas/HaiperVideoGenInput",
-            "mochi": "#/components/schemas/MochiVideoGenInput",
             "kling": "#/components/schemas/KlingVideoGenInput",
-            "minimax": "#/components/schemas/MiniMaxVideoGenInput",
             "lightricks": "#/components/schemas/LightricksVideoGenInput",
             "ltx2": "#/components/schemas/ComfyLtx2VideoGenInput",
             "ltx2.3": "#/components/schemas/ComfyLtx23VideoGenInput",
@@ -54327,7 +53802,6 @@
             "vidu-q4": "#/components/schemas/ViduQ4VideoGenInput",
             "veo3": "#/components/schemas/Veo3VideoGenInput",
             "gemini-omni": "#/components/schemas/GeminiOmniVideoGenInput",
-            "sora": "#/components/schemas/SoraVideoGenInput",
             "kling-v3": "#/components/schemas/KlingV3VideoGenInput",
             "kling-v4": "#/components/schemas/KlingV4VideoGenInput",
             "grok": "#/components/schemas/GrokVideoGenInput",
@@ -56409,67 +55883,11 @@
             "discriminator": {
               "propertyName": "operation",
               "mapping": {
-                "text-to-image": "#/components/schemas/Wan25FalTextToImageInput",
-                "image-to-image": "#/components/schemas/Wan25FalImageToImageInput"
+                "text-to-image": "#/components/schemas/Wan25FalTextToImageInput"
               }
             }
           }
         ]
-      },
-      "Wan25FalImageToImageInput": {
-        "allOf": [
-          {
-            "$ref": "#/components/schemas/Wan25FalImageGenInput"
-          },
-          {
-            "required": [
-              "engine",
-              "operation",
-              "provider",
-              "version"
-            ],
-            "type": "object",
-            "properties": {
-              "images": {
-                "type": "array",
-                "items": {
-                  "type": "string",
-                  "description": "Either A URL, A DataURL or a Base64 string",
-                  "format": "source-image"
-                }
-              },
-              "operation": {
-                "enum": [
-                  "image-to-image"
-                ],
-                "type": "string"
-              },
-              "provider": {
-                "enum": [
-                  "fal"
-                ],
-                "type": "string"
-              },
-              "version": {
-                "enum": [
-                  "v2.5"
-                ],
-                "type": "string"
-              },
-              "engine": {
-                "enum": [
-                  "wan"
-                ],
-                "type": "string"
-              }
-            },
-            "additionalProperties": false
-          }
-        ],
-        "x-service": {
-          "category": "image",
-          "hosting": "partner"
-        }
       },
       "Wan25FalImageToVideoInput": {
         "allOf": [
@@ -58444,6 +57862,145 @@
         "additionalProperties": false,
         "description": "An image repeated across the whole output, burned into every frame."
       },
+      "WatermarkDetectionAudio": {
+        "required": [
+          "detected",
+          "score"
+        ],
+        "type": "object",
+        "properties": {
+          "detected": {
+            "type": "boolean"
+          },
+          "score": {
+            "type": "number",
+            "description": "The share of the audio that reads as watermarked, from 0 to 1; from 0.5 the watermark counts as found.",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WatermarkDetectionInput": {
+        "required": [
+          "mediaUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "mediaUrl": {
+            "type": "string",
+            "description": "The image, video or audio file to check. URLs are imported into orchestrator blob storage before the job is queued.",
+            "format": "uri"
+          }
+        },
+        "additionalProperties": false,
+        "x-service": {
+          "category": "utility",
+          "hosting": "internal"
+        }
+      },
+      "WatermarkDetectionOutput": {
+        "required": [
+          "detected"
+        ],
+        "type": "object",
+        "properties": {
+          "detected": {
+            "type": "boolean",
+            "description": "Whether the picture or the audio carries Civitai's watermark."
+          },
+          "visual": {
+            "description": "The watermark of the image or of the video's frames; null when the media has no picture.",
+            "$ref": "#/components/schemas/WatermarkDetectionVisual"
+          },
+          "audio": {
+            "description": "The watermark of the audio; null when the media has no audio.",
+            "$ref": "#/components/schemas/WatermarkDetectionAudio"
+          }
+        },
+        "additionalProperties": false
+      },
+      "WatermarkDetectionStep": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WorkflowStep"
+          },
+          {
+            "required": [
+              "$type",
+              "input"
+            ],
+            "type": "object",
+            "properties": {
+              "input": {
+                "$ref": "#/components/schemas/WatermarkDetectionInput"
+              },
+              "output": {
+                "$ref": "#/components/schemas/WatermarkDetectionOutput"
+              },
+              "$type": {
+                "enum": [
+                  "watermarkDetection"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "WatermarkDetectionStepTemplate": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/WorkflowStepTemplate"
+          },
+          {
+            "required": [
+              "$type",
+              "input"
+            ],
+            "type": "object",
+            "properties": {
+              "input": {
+                "description": "Input for the WatermarkDetectionStep step.",
+                "$ref": "#/components/schemas/WatermarkDetectionInput"
+              },
+              "$type": {
+                "enum": [
+                  "watermarkDetection"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
+      },
+      "WatermarkDetectionVisual": {
+        "required": [
+          "detected",
+          "score"
+        ],
+        "type": "object",
+        "properties": {
+          "detected": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "description": "The version of the watermark that was found.",
+            "format": "int32"
+          },
+          "score": {
+            "type": "number",
+            "description": "How strongly the picture matches the watermark, as a z-score: unmarked pictures score around 0, and above 4.75 the watermark counts as found.",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
       "WatermarkTransform": {
         "allOf": [
           {
@@ -59361,8 +58918,10 @@
             "promptEnhancement": "#/components/schemas/PromptEnhancementStep",
             "promptModeration": "#/components/schemas/PromptModerationStep",
             "qwenImageBench": "#/components/schemas/QwenImageBenchStep",
+            "seedAudioGen": "#/components/schemas/SeedAudioGenStep",
             "shieldstralModeration": "#/components/schemas/ShieldstralModerationStep",
             "soniloAudioGen": "#/components/schemas/SoniloAudioGenStep",
+            "stickerTrack": "#/components/schemas/StickerTrackStep",
             "textToImage": "#/components/schemas/TextToImageStep",
             "textToSpeech": "#/components/schemas/TextToSpeechStep",
             "training": "#/components/schemas/TrainingStep",
@@ -59376,6 +58935,7 @@
             "videoMetadata": "#/components/schemas/VideoMetadataStep",
             "videoUpscaler": "#/components/schemas/VideoUpscalerStep",
             "wasm": "#/components/schemas/WasmStep",
+            "watermarkDetection": "#/components/schemas/WatermarkDetectionStep",
             "wdTagging": "#/components/schemas/WDTaggingStep",
             "webScrape": "#/components/schemas/WebScrapeStep",
             "webSearch": "#/components/schemas/WebSearchStep",
@@ -59723,8 +59283,10 @@
             "promptEnhancement": "#/components/schemas/PromptEnhancementStepTemplate",
             "promptModeration": "#/components/schemas/PromptModerationStepTemplate",
             "qwenImageBench": "#/components/schemas/QwenImageBenchStepTemplate",
+            "seedAudioGen": "#/components/schemas/SeedAudioGenStepTemplate",
             "shieldstralModeration": "#/components/schemas/ShieldstralModerationStepTemplate",
             "soniloAudioGen": "#/components/schemas/SoniloAudioGenStepTemplate",
+            "stickerTrack": "#/components/schemas/StickerTrackStepTemplate",
             "textToImage": "#/components/schemas/TextToImageStepTemplate",
             "textToSpeech": "#/components/schemas/TextToSpeechStepTemplate",
             "training": "#/components/schemas/TrainingStepTemplate",
@@ -59738,6 +59300,7 @@
             "videoMetadata": "#/components/schemas/VideoMetadataStepTemplate",
             "videoUpscaler": "#/components/schemas/VideoUpscalerStepTemplate",
             "wasm": "#/components/schemas/WasmStepTemplate",
+            "watermarkDetection": "#/components/schemas/WatermarkDetectionStepTemplate",
             "wdTagging": "#/components/schemas/WDTaggingStepTemplate",
             "webScrape": "#/components/schemas/WebScrapeStepTemplate",
             "webSearch": "#/components/schemas/WebSearchStepTemplate",

@@ -5159,16 +5159,6 @@ export type Gemini25FlashCreateImageGenInput = Omit<
   engine: 'gemini';
 };
 
-export type Gemini25FlashEditImageGenInput = Omit<
-  Gemini25FlashImageGenInput,
-  'engine' | 'model' | 'operation'
-> & {
-  images: Array<string>;
-  operation: 'editImage';
-  model: '2.5-flash';
-  engine: 'gemini';
-};
-
 export type Gemini25FlashImageGenInput = Omit<GeminiImageGenInput, 'engine' | 'model'> & {
   operation: string;
   quantity?: number;
@@ -5766,87 +5756,6 @@ export type HumanoidImageMaskOutput = {
   blob: Blob;
 };
 
-export type Hunyuan3dComfyPolyGenInput = Omit<ComfyPolyGenInput, 'engine' | 'model'> & {
-  operation: null | string;
-  modelVersion?: 'v2' | 'v2.1' | 'v2-mini';
-  modelAir?: null | string;
-  steps?: null | number;
-  cfgScale?: null | number;
-  sampler?:
-    | 'euler'
-    | 'euler_ancestral'
-    | 'heun'
-    | 'heunpp2'
-    | 'dpm_2'
-    | 'dpm_2_ancestral'
-    | 'lms'
-    | 'dpm_fast'
-    | 'dpm_adaptive'
-    | 'dpmpp_2s_ancestral'
-    | 'dpmpp_sde'
-    | 'dpmpp_2m'
-    | 'dpmpp_2m_sde'
-    | 'dpmpp_3m_sde'
-    | 'ddpm'
-    | 'lcm'
-    | 'uni_pc'
-    | 'uni_pc_bh2';
-  scheduler?:
-    | 'normal'
-    | 'karras'
-    | 'exponential'
-    | 'sgm_uniform'
-    | 'simple'
-    | 'ddim_uniform'
-    | 'beta';
-  resolution?: null | number;
-  vaeNumChunks?: number;
-  octreeResolution?: number;
-  meshThreshold?: number;
-  seed?: null | number;
-  shift?: number;
-  model: 'hunyuan3D';
-  engine: 'comfy';
-};
-
-export type Hunyuan3dImageTo3dComfyPolyGenInput = Omit<
-  Hunyuan3dComfyPolyGenInput,
-  'engine' | 'model' | 'operation'
-> & {
-  imageUrl: string;
-  prompt?: null | string;
-  shouldTexture?: boolean;
-  shouldRemesh?: boolean;
-  enablePbr?: boolean;
-  operation: 'imageTo3D';
-  model: 'hunyuan3D';
-  engine: 'comfy';
-};
-
-export type Hunyuan3dShapeGenComfyPolyGenInput = Omit<
-  Hunyuan3dComfyPolyGenInput,
-  'engine' | 'model' | 'operation'
-> & {
-  imageUrl: string;
-  prompt?: null | string;
-  operation: 'shapeGen';
-  model: 'hunyuan3D';
-  engine: 'comfy';
-};
-
-export type Hunyuan3dTexGenComfyPolyGenInput = Omit<
-  Hunyuan3dComfyPolyGenInput,
-  'engine' | 'model' | 'operation'
-> & {
-  imageUrl: string;
-  mesh: string;
-  shouldRemesh?: boolean;
-  enablePbr?: boolean;
-  operation: 'texGen';
-  model: 'hunyuan3D';
-  engine: 'comfy';
-};
-
 export type HunyuanVdeoGenInput = Omit<VideoGenInput, 'engine'> & {
   cfgScale: number;
   fps?: number;
@@ -6366,7 +6275,7 @@ export type ImageScanningLabelScore = {
 
 export type ImageScanningOutput = {
   /**
-   * Legacy PG–XXX rating. NA for RADIO; use RatingV2 instead.
+   * PG–XXX rating. For RADIO it is mapped from RatingV2's sexual label.
    */
   nsfwLevel: NsfwLevel;
   score: number;
@@ -6382,7 +6291,7 @@ export type ImageScanningOutput = {
    */
   blockedReason?: null | string;
   /**
-   * Experimental RADIO axes and routing decision; independent of the legacy NSFW scale.
+   * RADIO axes and the scanner's own routing decision.
    */
   ratingV2?: ImageScanningRatingV2;
 };
@@ -6583,6 +6492,10 @@ export type ImageUpscalerInput = {
    * Comfy engine only; sd.cpp always outputs jpeg.
    */
   outputFormat?: ImageGenOutputFormat;
+  /**
+   * External metadata that will be stored with the image
+   */
+  imageMetadata?: null | string;
 };
 
 export type ImageUpscalerOutput = {
@@ -6601,16 +6514,6 @@ export type ImageUpscalerStepTemplate = Omit<WorkflowStepTemplate, '$type'> & {
    */
   input: ImageUpscalerInput;
   $type: 'imageUpscaler';
-};
-
-export type Imagen4ImageGenInput = Omit<GoogleImageGenInput, 'engine' | 'model'> & {
-  prompt: string;
-  negativePrompt?: string;
-  aspectRatio?: '1:1' | '16:9' | '9:16' | '3:4' | '4:3';
-  quantity?: number;
-  model: 'imagen4';
-  seed?: null | number;
-  engine: 'google';
 };
 
 export const JobSupport = {
@@ -8502,26 +8405,6 @@ export type MiniMaxMusic3StepTemplate = Omit<WorkflowStepTemplate, '$type'> & {
   $type: 'miniMaxMusic3';
 };
 
-export type MiniMaxVideoGenInput = Omit<VideoGenInput, 'engine'> & {
-  model?: MiniMaxVideoGenModel;
-  enhancePrompt?: boolean;
-  engine: 'minimax';
-  /**
-   * Either A URL, A DataURL or a Base64 string
-   */
-  sourceImage?: null | string;
-};
-
-export const MiniMaxVideoGenModel = { HAILOU: 'hailou' } as const;
-
-export type MiniMaxVideoGenModel = (typeof MiniMaxVideoGenModel)[keyof typeof MiniMaxVideoGenModel];
-
-export type MochiVideoGenInput = Omit<VideoGenInput, 'engine'> & {
-  seed: number;
-  enhancePrompt?: boolean;
-  engine: 'mochi';
-};
-
 export type ModalitiesResponse = {
   input: Array<string>;
   output: Array<string>;
@@ -9097,62 +8980,6 @@ export type OmniVoiceTextToSpeechInput = Omit<VllmOmniTextToSpeechInput, 'engine
   engine: 'vllm-omni';
 };
 
-export type OpenAiDallE2CreateImageGenInput = Omit<
-  OpenAiDallE2ImageGenInput,
-  'engine' | 'model' | 'operation'
-> & {
-  background?: 'auto' | 'transparent' | 'opaque';
-  operation: 'createImage';
-  model: 'dall-e-2';
-  engine: 'openai';
-};
-
-export type OpenAiDallE2EditImageInput = Omit<
-  OpenAiDallE2ImageGenInput,
-  'engine' | 'model' | 'operation'
-> & {
-  /**
-   * Either A URL, A DataURL or a Base64 string
-   */
-  image: string;
-  /**
-   * Either A URL, A DataURL or a Base64 string
-   */
-  mask?: null | string;
-  operation: 'editImage';
-  model: 'dall-e-2';
-  engine: 'openai';
-};
-
-export type OpenAiDallE2ImageGenInput = Omit<OpenApiImageGenInput, 'engine' | 'model'> & {
-  operation: string;
-  prompt: string;
-  size: '256x256' | '512x512' | '1024x1024';
-  quantity?: number;
-  model: 'dall-e-2';
-  engine: 'openai';
-};
-
-export type OpenAiDallE3CreateImageGenInput = Omit<
-  OpenAiDallE3ImageGenInput,
-  'engine' | 'model' | 'operation'
-> & {
-  background?: 'auto' | 'transparent' | 'opaque';
-  operation: 'createImage';
-  model: 'dall-e-3';
-  engine: 'openai';
-};
-
-export type OpenAiDallE3ImageGenInput = Omit<OpenApiImageGenInput, 'engine' | 'model'> & {
-  operation: string;
-  prompt: string;
-  size: '1024x1024' | '1792x1024' | '1024x1792';
-  style?: 'natural' | 'vivid';
-  quality?: 'auto' | 'hd' | 'standard';
-  model: 'dall-e-3';
-  engine: 'openai';
-};
-
 export type OpenAiGpt15CreateImageInput = Omit<
   OpenAiGpt15ImageGenInput,
   'engine' | 'model' | 'operation'
@@ -9182,40 +9009,6 @@ export type OpenAiGpt15ImageGenInput = Omit<OpenApiImageGenInput, 'engine' | 'mo
   background?: 'auto' | 'transparent' | 'opaque';
   quality?: 'low' | 'medium' | 'high';
   model: 'gpt-image-1.5';
-  engine: 'openai';
-};
-
-export type OpenAiGpt1CreateImageInput = Omit<
-  OpenAiGpt1ImageGenInput,
-  'engine' | 'model' | 'operation'
-> & {
-  operation: 'createImage';
-  model: 'gpt-image-1';
-  engine: 'openai';
-};
-
-export type OpenAiGpt1EditImageInput = Omit<
-  OpenAiGpt1ImageGenInput,
-  'engine' | 'model' | 'operation'
-> & {
-  images: Array<string>;
-  /**
-   * Either A URL, A DataURL or a Base64 string
-   */
-  mask?: null | string;
-  operation: 'editImage';
-  model: 'gpt-image-1';
-  engine: 'openai';
-};
-
-export type OpenAiGpt1ImageGenInput = Omit<OpenApiImageGenInput, 'engine' | 'model'> & {
-  operation: string;
-  prompt: string;
-  size?: '1024x1024' | '1536x1024' | '1024x1536';
-  quantity?: number;
-  background?: 'auto' | 'transparent' | 'opaque';
-  quality?: 'auto' | 'high' | 'medium' | 'low';
-  model: 'gpt-image-1';
   engine: 'openai';
 };
 
@@ -9254,7 +9047,6 @@ export type OpenAiGpt25FlareEditImageInput = Omit<
 
 /**
  * GPT-Image-2.5 "flare": the faster of the two variants.
- * FAL endpoints: openai/gpt-image-2.5/flare/text-to-image[/edit]
  */
 export type OpenAiGpt25FlareImageGenInput = Omit<OpenApiImageGenInput, 'engine' | 'model'> & {
   operation: string;
@@ -9302,7 +9094,6 @@ export type OpenAiGpt25SunburstEditImageInput = Omit<
 
 /**
  * GPT-Image-2.5 "sunburst": higher fidelity on intricate detail, slower.
- * FAL endpoints: openai/gpt-image-2.5/sunburst/text-to-image[/edit]
  */
 export type OpenAiGpt25SunburstImageGenInput = Omit<OpenApiImageGenInput, 'engine' | 'model'> & {
   operation: string;
@@ -10542,55 +10333,6 @@ export const ResourceView = { QUEUE: 'queue', LOADED: 'loaded' } as const;
  */
 export type ResourceView = (typeof ResourceView)[keyof typeof ResourceView];
 
-export type ReveCreateFalImageGenInput = Omit<
-  ReveFalImageGenInput,
-  'engine' | 'model' | 'operation'
-> & {
-  operation: 'createImage';
-  model: 'reve';
-  engine: 'fal';
-};
-
-export type ReveEditFalImageGenInput = Omit<
-  ReveFalImageGenInput,
-  'engine' | 'model' | 'operation'
-> & {
-  /**
-   * Address these from the prompt as <frame>N</frame>, 0-based.
-   */
-  images: Array<string>;
-  operation: 'editImage';
-  model: 'reve';
-  engine: 'fal';
-};
-
-export type ReveFalImageGenInput = Omit<FalImageGenInput, 'engine' | 'model'> & {
-  operation: string;
-  prompt: string;
-  aspectRatio?:
-    | 'auto'
-    | '4:1'
-    | '3:1'
-    | '21:9'
-    | '2:1'
-    | '17:9'
-    | '16:9'
-    | '3:2'
-    | '4:3'
-    | '5:4'
-    | '1:1'
-    | '4:5'
-    | '3:4'
-    | '2:3'
-    | '9:16'
-    | '1:2'
-    | '1:3'
-    | '1:4';
-  quantity?: number;
-  model: 'reve';
-  engine: 'fal';
-};
-
 export type Sd1AiToolkitTrainingInput = Omit<AiToolkitTrainingInput, 'engine' | 'ecosystem'> & {
   /**
    * Compensates for the varying noise strength applied to training images, suppressing large jumps when images have little noise.
@@ -10798,6 +10540,129 @@ export type SdxlVariantImageGenInput = Omit<
   engine: 'sdcpp';
 };
 
+/**
+ * Translate a video's speech into another language and return the dubbed soundtrack, matching the video's length.
+ */
+export type SeedAudioDubbingInput = Omit<SeedAudioGenInput, 'operation'> & {
+  /**
+   * The video to dub (mp4 or mov, 4–360 s, 480p–1080p). Its speech must be Chinese or English; the source language is detected.
+   */
+  video: string;
+  targetLanguage:
+    | 'zh'
+    | 'en'
+    | 'ja'
+    | 'ko'
+    | 'de'
+    | 'fr'
+    | 'pt-BR'
+    | 'th'
+    | 'id'
+    | 'vi'
+    | 'ms'
+    | 'fil'
+    | 'it'
+    | 'ru'
+    | 'nl'
+    | 'pl'
+    | 'tr'
+    | 'sv'
+    | 'es-ES'
+    | 'es-MX'
+    | 'ar'
+    | 'pt-PT'
+    | 'fi'
+    | 'da'
+    | 'no'
+    | 'cs'
+    | 'hu'
+    | 'el'
+    | 'ro'
+    | 'hi';
+  operation: 'dubbing';
+};
+
+/**
+ * BytePlus Seed Audio; `operation` picks generation, dubbing a video, or separating audio into tracks.
+ */
+export type SeedAudioGenInput = {
+  operation: null | string;
+  outputFormat?: 'mp3' | 'wav';
+};
+
+export type SeedAudioGenOutput = {
+  /**
+   * The generated tracks, in the order Seed Audio returned them.
+   */
+  blobs: Array<AudioBlob>;
+  /**
+   * Why Seed Audio refused the request, when it did.
+   */
+  errors?: null | Array<string>;
+};
+
+/**
+ * Generate speech, music and ambience, dub a video into another language, or separate audio into tracks with BytePlus Seed Audio.
+ */
+export type SeedAudioGenStep = Omit<WorkflowStep, '$type'> & {
+  /**
+   * BytePlus Seed Audio; `operation` picks generation, dubbing a video, or separating audio into tracks.
+   */
+  input: SeedAudioGenInput;
+  output?: SeedAudioGenOutput;
+  $type: 'seedAudioGen';
+};
+
+/**
+ * Generate speech, music and ambience, dub a video into another language, or separate audio into tracks with BytePlus Seed Audio.
+ */
+export type SeedAudioGenStepTemplate = Omit<WorkflowStepTemplate, '$type'> & {
+  /**
+   * Input for the SeedAudioGenStep step.
+   */
+  input: SeedAudioGenInput;
+  $type: 'seedAudioGen';
+};
+
+/**
+ * Generate speech with music and ambience from a prompt, optionally guided by reference voices, a video or an image.
+ */
+export type SeedAudioGenerateInput = Omit<SeedAudioGenInput, 'operation'> & {
+  /**
+   * What to generate: the spoken lines in quotes, with language, speaker, emotion and pace, plus any music or ambience.
+   * Seed Audio rejects prompts without a spoken line.
+   */
+  prompt: string;
+  /**
+   * Up to 6 voice references (wav or mp3, 2–30 s each, 180 s in total).
+   */
+  referenceAudios?: Array<string>;
+  /**
+   * A video (mp4 or mov, 4–360 s) for the audio to follow.
+   */
+  referenceVideo?: null | string;
+  /**
+   * An image to set the scene. Can't be combined with reference audio or video.
+   */
+  referenceImage?: null | string;
+  operation: 'generate';
+};
+
+/**
+ * Split an audio file into up to 6 tracks described in the prompt, such as each speaker, the music and the ambience.
+ */
+export type SeedAudioSeparationInput = Omit<SeedAudioGenInput, 'operation'> & {
+  /**
+   * The tracks to split into, each with a name and a description, e.g. "1. 'speech': all spoken voices. 2. 'background': music and ambience."
+   */
+  prompt: string;
+  /**
+   * The audio to separate (wav or mp3, 2–360 s).
+   */
+  audio: string;
+  operation: 'separation';
+};
+
 export const SeedanceModel = {
   V2: 'v2',
   V2_FAST: 'v2-fast',
@@ -10886,6 +10751,14 @@ export type ServiceHistory = {
   buckets: Array<BucketResponse>;
 };
 
+export const ServiceHosting = {
+  PARTNER: 'partner',
+  INTERNAL: 'internal',
+  PER_REQUEST: 'perRequest',
+} as const;
+
+export type ServiceHosting = (typeof ServiceHosting)[keyof typeof ServiceHosting];
+
 /**
  * A service we offer.
  */
@@ -10910,6 +10783,11 @@ export type ServiceResponse = {
    * The workflow step $type this service is reached through.
    */
   step?: null | string;
+  /**
+   * Who runs it: internal on Civitai's own workers, partner at an external provider, or perRequest when the request
+   * decides. Null for a service the API doesn't declare.
+   */
+  hosting?: ServiceHosting;
   /**
    * Where to submit this service.
    */
@@ -11109,42 +10987,65 @@ export type SoniloSoundEffectInput = Omit<SoniloAudioGenInput, 'operation'> & {
   operation: 'soundEffect';
 };
 
-/**
- * FAL endpoints fal-ai/sora-2/image-to-video and fal-ai/sora-2/image-to-video/pro
- */
-export type Sora2ImageToVideoInput = Omit<SoraVideoGenInput, 'engine' | 'operation'> & {
-  images?: Array<string>;
-  operation: 'image-to-video';
-  engine: 'sora';
-};
-
-/**
- * FAL endpoints fal-ai/sora-2/text-to-video and fal-ai/sora-2/text-to-video/pro
- */
-export type Sora2TextToVideoInput = Omit<SoraVideoGenInput, 'engine' | 'operation'> & {
-  operation: 'text-to-video';
-  engine: 'sora';
-};
-
-/**
- * Retired: OpenAI shut down the Sora 2 API on 2026-09-24 and new requests are rejected.
- */
-export type SoraVideoGenInput = Omit<VideoGenInput, 'engine'> & {
-  operation: null | string;
-  duration?: number;
-  seed?: null | number;
-  resolution?: '720p' | '1080p';
-  aspectRatio?: 'auto' | '16:9' | '9:16';
-  usePro?: boolean;
-  engine: 'sora';
-};
-
 export type StarVectorImageToSvgInput = Omit<ComfyImageToSvgInput, 'engine' | 'ecosystem'> & {
   model?: 'starvector-1b' | 'starvector-8b';
   precision?: 'fp16' | 'bf16';
   maxLength?: number;
   ecosystem: 'starvector';
   engine: 'comfy';
+};
+
+/**
+ * A sticker on the first tracked frame: centre and width as fractions of the frame, rotation in degrees clockwise.
+ */
+export type StickerPlacement = {
+  x: number;
+  y: number;
+  scale: number;
+  rotation: number;
+};
+
+export type StickerTrackInput = {
+  video: string;
+  /**
+   * A sticker on the first tracked frame: centre and width as fractions of the frame, rotation in degrees clockwise.
+   */
+  placement: StickerPlacement;
+  /**
+   * Where tracking starts in the video, in milliseconds; `placement` is the sticker on this frame.
+   */
+  startMs?: number;
+  /**
+   * How many milliseconds to track from `startMs`; the rest of the video, up to 60 seconds, when unset.
+   */
+  maxMs?: null | number;
+};
+
+export type StickerTrackOutput = {
+  /**
+   * The track JSON: `{"v":1,"ms":250,"show":[[tick,0|1]],"x":[[tick,value]],"y":…,"s":…,"r":…}`, see civitai/civitai-sticker-track.
+   */
+  track: Blob;
+};
+
+/**
+ * Keeps a sticker placed on the first tracked frame of a video on the character's head or eyes, returning a per-frame JSON track.
+ */
+export type StickerTrackStep = Omit<WorkflowStep, '$type'> & {
+  input: StickerTrackInput;
+  output?: StickerTrackOutput;
+  $type: 'stickerTrack';
+};
+
+/**
+ * Keeps a sticker placed on the first tracked frame of a video on the character's head or eyes, returning a per-frame JSON track.
+ */
+export type StickerTrackStepTemplate = Omit<WorkflowStepTemplate, '$type'> & {
+  /**
+   * Input for the StickerTrackStep step.
+   */
+  input: StickerTrackInput;
+  $type: 'stickerTrack';
 };
 
 export type StreamingBlobAppendResponse = {
@@ -12502,17 +12403,6 @@ export type Wan25FalImageGenInput = Omit<Wan25ImageGenInput, 'engine' | 'version
   engine: 'wan';
 };
 
-export type Wan25FalImageToImageInput = Omit<
-  Wan25FalImageGenInput,
-  'engine' | 'version' | 'provider' | 'operation'
-> & {
-  images?: Array<string>;
-  operation: 'image-to-image';
-  provider: 'fal';
-  version: 'v2.5';
-  engine: 'wan';
-};
-
 export type Wan25FalImageToVideoInput = Omit<
   Wan25FalVideoGenInput,
   'engine' | 'version' | 'provider' | 'operation'
@@ -12981,6 +12871,62 @@ export type Watermark = {
    * Counter-clockwise rotation of the tiled pattern, in degrees.
    */
   angle?: number;
+};
+
+export type WatermarkDetectionAudio = {
+  detected: boolean;
+  /**
+   * The share of the audio that reads as watermarked, from 0 to 1; from 0.5 the watermark counts as found.
+   */
+  score: number;
+};
+
+export type WatermarkDetectionInput = {
+  /**
+   * The image, video or audio file to check. URLs are imported into orchestrator blob storage before the job is queued.
+   */
+  mediaUrl: string;
+};
+
+export type WatermarkDetectionOutput = {
+  /**
+   * Whether the picture or the audio carries Civitai's watermark.
+   */
+  detected: boolean;
+  /**
+   * The watermark of the image or of the video's frames; null when the media has no picture.
+   */
+  visual?: WatermarkDetectionVisual;
+  /**
+   * The watermark of the audio; null when the media has no audio.
+   */
+  audio?: WatermarkDetectionAudio;
+};
+
+export type WatermarkDetectionStep = Omit<WorkflowStep, '$type'> & {
+  input: WatermarkDetectionInput;
+  output?: WatermarkDetectionOutput;
+  $type: 'watermarkDetection';
+};
+
+export type WatermarkDetectionStepTemplate = Omit<WorkflowStepTemplate, '$type'> & {
+  /**
+   * Input for the WatermarkDetectionStep step.
+   */
+  input: WatermarkDetectionInput;
+  $type: 'watermarkDetection';
+};
+
+export type WatermarkDetectionVisual = {
+  detected: boolean;
+  /**
+   * The version of the watermark that was found.
+   */
+  version?: null | number;
+  /**
+   * How strongly the picture matches the watermark, as a z-score: unmarked pictures score around 0, and above 4.75 the watermark counts as found.
+   */
+  score: number;
 };
 
 export type WatermarkTransform = Omit<ImageTransform, 'type'> & {
@@ -18635,6 +18581,54 @@ export type InvokeRepeatStepTemplateResponses = {
 export type InvokeRepeatStepTemplateResponse =
   InvokeRepeatStepTemplateResponses[keyof InvokeRepeatStepTemplateResponses];
 
+export type InvokeSeedAudioGenStepTemplateData = {
+  /**
+   * BytePlus Seed Audio; `operation` picks generation, dubbing a video, or separating audio into tracks.
+   */
+  body?: SeedAudioGenInput;
+  path?: never;
+  query?: {
+    experimental?: boolean;
+    allowMatureContent?: boolean;
+    whatif?: boolean;
+    ephemeral?: boolean;
+    /**
+     * How a workflow is paid for.
+     */
+    tier?: WorkflowTier;
+    tags?: Array<string>;
+  };
+  url: '/v2/consumer/recipes/seedAudioGen';
+};
+
+export type InvokeSeedAudioGenStepTemplateErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Forbidden
+   */
+  403: ProblemDetails;
+};
+
+export type InvokeSeedAudioGenStepTemplateError =
+  InvokeSeedAudioGenStepTemplateErrors[keyof InvokeSeedAudioGenStepTemplateErrors];
+
+export type InvokeSeedAudioGenStepTemplateResponses = {
+  /**
+   * OK
+   */
+  200: SeedAudioGenOutput;
+};
+
+export type InvokeSeedAudioGenStepTemplateResponse =
+  InvokeSeedAudioGenStepTemplateResponses[keyof InvokeSeedAudioGenStepTemplateResponses];
+
 export type InvokeShieldstralModerationStepTemplateData = {
   body?: ShieldstralModerationInput;
   path?: never;
@@ -18727,6 +18721,51 @@ export type InvokeSoniloAudioGenStepTemplateResponses = {
 
 export type InvokeSoniloAudioGenStepTemplateResponse =
   InvokeSoniloAudioGenStepTemplateResponses[keyof InvokeSoniloAudioGenStepTemplateResponses];
+
+export type InvokeStickerTrackStepTemplateData = {
+  body?: StickerTrackInput;
+  path?: never;
+  query?: {
+    experimental?: boolean;
+    allowMatureContent?: boolean;
+    whatif?: boolean;
+    ephemeral?: boolean;
+    /**
+     * How a workflow is paid for.
+     */
+    tier?: WorkflowTier;
+    tags?: Array<string>;
+  };
+  url: '/v2/consumer/recipes/stickerTrack';
+};
+
+export type InvokeStickerTrackStepTemplateErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Forbidden
+   */
+  403: ProblemDetails;
+};
+
+export type InvokeStickerTrackStepTemplateError =
+  InvokeStickerTrackStepTemplateErrors[keyof InvokeStickerTrackStepTemplateErrors];
+
+export type InvokeStickerTrackStepTemplateResponses = {
+  /**
+   * OK
+   */
+  200: StickerTrackOutput;
+};
+
+export type InvokeStickerTrackStepTemplateResponse =
+  InvokeStickerTrackStepTemplateResponses[keyof InvokeStickerTrackStepTemplateResponses];
 
 export type InvokeTextToImageStepTemplateData = {
   body?: TextToImageInput;
@@ -19357,6 +19396,51 @@ export type InvokeWasmStepTemplateResponses = {
 
 export type InvokeWasmStepTemplateResponse =
   InvokeWasmStepTemplateResponses[keyof InvokeWasmStepTemplateResponses];
+
+export type InvokeWatermarkDetectionStepTemplateData = {
+  body?: WatermarkDetectionInput;
+  path?: never;
+  query?: {
+    experimental?: boolean;
+    allowMatureContent?: boolean;
+    whatif?: boolean;
+    ephemeral?: boolean;
+    /**
+     * How a workflow is paid for.
+     */
+    tier?: WorkflowTier;
+    tags?: Array<string>;
+  };
+  url: '/v2/consumer/recipes/watermarkDetection';
+};
+
+export type InvokeWatermarkDetectionStepTemplateErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Forbidden
+   */
+  403: ProblemDetails;
+};
+
+export type InvokeWatermarkDetectionStepTemplateError =
+  InvokeWatermarkDetectionStepTemplateErrors[keyof InvokeWatermarkDetectionStepTemplateErrors];
+
+export type InvokeWatermarkDetectionStepTemplateResponses = {
+  /**
+   * OK
+   */
+  200: WatermarkDetectionOutput;
+};
+
+export type InvokeWatermarkDetectionStepTemplateResponse =
+  InvokeWatermarkDetectionStepTemplateResponses[keyof InvokeWatermarkDetectionStepTemplateResponses];
 
 export type InvokeWdTaggingStepTemplateData = {
   body?: WdTaggingInput;
