@@ -2255,3 +2255,22 @@ export const updateWorkflowStep = <ThrowOnError extends boolean = false>(
       ...options.headers,
     },
   });
+
+/**
+ * Check a checkpoint for evidence of specified merged LoRAs.
+ */
+export const invokeModelAnalysisStepTemplate = <ThrowOnError extends boolean = false>(
+  options?: Options<InvokeModelAnalysisStepTemplateData, ThrowOnError>
+) =>
+  (options?.client ?? client).post<
+    InvokeModelAnalysisStepTemplateResponses,
+    InvokeModelAnalysisStepTemplateErrors,
+    ThrowOnError
+  >({
+    url: '/v2/consumer/recipes/modelAnalysis',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
+  });
