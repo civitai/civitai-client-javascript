@@ -11,7 +11,7 @@
         "tags": [
           "Blobs"
         ],
-        "summary": "Get blob by ID. This will redirect to a cacheable content URL.",
+        "summary": "Get blob by ID. An image, video or audio blob read inline redirects to a cacheable content URL; anything else,\nand any download, redirects to a short-lived storage URL.",
         "operationId": "GetBlob",
         "parameters": [
           {
@@ -55,6 +55,9 @@
           }
         ],
         "responses": {
+          "302": {
+            "description": "Found"
+          },
           "308": {
             "description": "Permanent Redirect"
           },
@@ -25093,14 +25096,14 @@
             "type": "object",
             "properties": {
               "width": {
-                "maximum": 1024,
+                "maximum": 3840,
                 "minimum": 64,
                 "type": "integer",
                 "format": "int32",
                 "default": 512
               },
               "height": {
-                "maximum": 1024,
+                "maximum": 3840,
                 "minimum": 64,
                 "type": "integer",
                 "format": "int32",
@@ -25341,14 +25344,14 @@
             "type": "object",
             "properties": {
               "width": {
-                "maximum": 2048,
+                "maximum": 3840,
                 "minimum": 64,
                 "type": "integer",
                 "format": "int32",
                 "default": 1024
               },
               "height": {
-                "maximum": 2048,
+                "maximum": 3840,
                 "minimum": 64,
                 "type": "integer",
                 "format": "int32",
@@ -27328,7 +27331,8 @@
               "propertyName": "model",
               "mapping": {
                 "meshy": "#/components/schemas/MeshyFalPolyGenInput",
-                "tripo": "#/components/schemas/TripoVersionedFalPolyGenInput"
+                "tripo": "#/components/schemas/TripoVersionedFalPolyGenInput",
+                "hunyuan3d": "#/components/schemas/Hunyuan3DFalPolyGenInput"
               }
             }
           }
@@ -33218,6 +33222,309 @@
         "properties": {
           "blob": {
             "$ref": "#/components/schemas/Blob"
+          }
+        },
+        "additionalProperties": false
+      },
+      "Hunyuan3DFalPolyGenInput": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/FalPolyGenInput"
+          },
+          {
+            "required": [
+              "engine",
+              "model",
+              "version"
+            ],
+            "type": "object",
+            "properties": {
+              "version": {
+                "type": "string"
+              },
+              "model": {
+                "enum": [
+                  "hunyuan3d"
+                ],
+                "type": "string"
+              },
+              "engine": {
+                "enum": [
+                  "fal"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "discriminator": {
+              "propertyName": "version",
+              "mapping": {
+                "v3.6": "#/components/schemas/Hunyuan3DV36FalPolyGenInput"
+              }
+            }
+          }
+        ]
+      },
+      "Hunyuan3DV36FalPolyGenInput": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Hunyuan3DFalPolyGenInput"
+          },
+          {
+            "required": [
+              "engine",
+              "model",
+              "operation",
+              "version"
+            ],
+            "type": "object",
+            "properties": {
+              "operation": {
+                "type": "string"
+              },
+              "texture": {
+                "type": "boolean",
+                "description": "false generates an untextured mesh and ignores every texture option.",
+                "default": true
+              },
+              "faceCount": {
+                "maximum": 2000000,
+                "minimum": 1000,
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "description": "Target face count of the mesh. Defaults to 2,000,000.",
+                "format": "int32"
+              },
+              "faceStrictMode": {
+                "type": "boolean",
+                "description": "Hit faceCount exactly instead of adapting it to the geometry.",
+                "default": false
+              },
+              "pbr": {
+                "type": "boolean",
+                "default": false
+              },
+              "textureResolution": {
+                "enum": [
+                  "2k",
+                  "4k",
+                  "8k"
+                ],
+                "type": "string",
+                "default": "4k"
+              },
+              "textureFormat": {
+                "enum": [
+                  "jpeg",
+                  "png",
+                  "webp"
+                ],
+                "type": "string",
+                "default": "jpeg"
+              },
+              "seamlessTexture": {
+                "type": "boolean",
+                "description": "Fewer texture seams at the cost of some detail.",
+                "default": false
+              },
+              "version": {
+                "enum": [
+                  "v3.6"
+                ],
+                "type": "string"
+              },
+              "model": {
+                "enum": [
+                  "hunyuan3d"
+                ],
+                "type": "string"
+              },
+              "engine": {
+                "enum": [
+                  "fal"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false,
+            "discriminator": {
+              "propertyName": "operation",
+              "mapping": {
+                "textTo3D": "#/components/schemas/Hunyuan3DV36TextTo3DFalPolyGenInput",
+                "imageTo3D": "#/components/schemas/Hunyuan3DV36ImageTo3DFalPolyGenInput"
+              }
+            }
+          }
+        ]
+      },
+      "Hunyuan3DV36ImageTo3DFalPolyGenInput": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Hunyuan3DV36FalPolyGenInput"
+          },
+          {
+            "required": [
+              "engine",
+              "imageUrl",
+              "model",
+              "operation",
+              "version"
+            ],
+            "type": "object",
+            "properties": {
+              "imageUrl": {
+                "minLength": 1,
+                "type": "string",
+                "description": "Front view of the object: JPG, PNG or WebP, 128–5000 pixels per side, under 10 MB."
+              },
+              "viewImages": {
+                "maxItems": 7,
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/Hunyuan3DViewImage"
+                },
+                "description": "Additional views of the object, at most one image per view."
+              },
+              "bakeLighting": {
+                "type": "boolean",
+                "description": "Keep the image's lighting and shadows in the texture instead of an unlit albedo.",
+                "default": false
+              },
+              "aoStrength": {
+                "maximum": 1,
+                "minimum": 0,
+                "type": "number",
+                "description": "Ambient occlusion strength; applies only with viewImages.",
+                "format": "double",
+                "default": 0
+              },
+              "operation": {
+                "enum": [
+                  "imageTo3D"
+                ],
+                "type": "string"
+              },
+              "version": {
+                "enum": [
+                  "v3.6"
+                ],
+                "type": "string"
+              },
+              "model": {
+                "enum": [
+                  "hunyuan3d"
+                ],
+                "type": "string"
+              },
+              "engine": {
+                "enum": [
+                  "fal"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "x-service": {
+          "category": "3d",
+          "hosting": "partner"
+        }
+      },
+      "Hunyuan3DV36TextTo3DFalPolyGenInput": {
+        "allOf": [
+          {
+            "$ref": "#/components/schemas/Hunyuan3DV36FalPolyGenInput"
+          },
+          {
+            "required": [
+              "engine",
+              "model",
+              "operation",
+              "prompt",
+              "version"
+            ],
+            "type": "object",
+            "properties": {
+              "prompt": {
+                "maxLength": 1024,
+                "minLength": 1,
+                "type": "string"
+              },
+              "style": {
+                "enum": [
+                  null,
+                  "qinghuaci",
+                  "china_style",
+                  "sculpture",
+                  "cartoon",
+                  "cyberpunk"
+                ],
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              "operation": {
+                "enum": [
+                  "textTo3D"
+                ],
+                "type": "string"
+              },
+              "version": {
+                "enum": [
+                  "v3.6"
+                ],
+                "type": "string"
+              },
+              "model": {
+                "enum": [
+                  "hunyuan3d"
+                ],
+                "type": "string"
+              },
+              "engine": {
+                "enum": [
+                  "fal"
+                ],
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ],
+        "x-service": {
+          "category": "3d",
+          "hosting": "partner"
+        }
+      },
+      "Hunyuan3DView": {
+        "enum": [
+          "back",
+          "left",
+          "right",
+          "top",
+          "bottom",
+          "left_front",
+          "right_front"
+        ],
+        "type": "string"
+      },
+      "Hunyuan3DViewImage": {
+        "required": [
+          "imageUrl",
+          "view"
+        ],
+        "type": "object",
+        "properties": {
+          "view": {
+            "$ref": "#/components/schemas/Hunyuan3DView"
+          },
+          "imageUrl": {
+            "minLength": 1,
+            "type": "string"
           }
         },
         "additionalProperties": false

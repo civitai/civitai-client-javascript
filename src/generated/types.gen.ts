@@ -5756,6 +5756,96 @@ export type HumanoidImageMaskOutput = {
   blob: Blob;
 };
 
+export type Hunyuan3dFalPolyGenInput = Omit<FalPolyGenInput, 'engine' | 'model'> & {
+  version: string;
+  model: 'hunyuan3d';
+  engine: 'fal';
+};
+
+export type Hunyuan3Dv36FalPolyGenInput = Omit<
+  Hunyuan3dFalPolyGenInput,
+  'engine' | 'model' | 'version'
+> & {
+  operation: string;
+  /**
+   * false generates an untextured mesh and ignores every texture option.
+   */
+  texture?: boolean;
+  /**
+   * Target face count of the mesh. Defaults to 2,000,000.
+   */
+  faceCount?: null | number;
+  /**
+   * Hit faceCount exactly instead of adapting it to the geometry.
+   */
+  faceStrictMode?: boolean;
+  pbr?: boolean;
+  textureResolution?: '2k' | '4k' | '8k';
+  textureFormat?: 'jpeg' | 'png' | 'webp';
+  /**
+   * Fewer texture seams at the cost of some detail.
+   */
+  seamlessTexture?: boolean;
+  version: 'v3.6';
+  model: 'hunyuan3d';
+  engine: 'fal';
+};
+
+export type Hunyuan3Dv36ImageTo3dFalPolyGenInput = Omit<
+  Hunyuan3Dv36FalPolyGenInput,
+  'engine' | 'model' | 'version' | 'operation'
+> & {
+  /**
+   * Front view of the object: JPG, PNG or WebP, 128–5000 pixels per side, under 10 MB.
+   */
+  imageUrl: string;
+  /**
+   * Additional views of the object, at most one image per view.
+   */
+  viewImages?: Array<Hunyuan3dViewImage>;
+  /**
+   * Keep the image's lighting and shadows in the texture instead of an unlit albedo.
+   */
+  bakeLighting?: boolean;
+  /**
+   * Ambient occlusion strength; applies only with viewImages.
+   */
+  aoStrength?: number;
+  operation: 'imageTo3D';
+  version: 'v3.6';
+  model: 'hunyuan3d';
+  engine: 'fal';
+};
+
+export type Hunyuan3Dv36TextTo3dFalPolyGenInput = Omit<
+  Hunyuan3Dv36FalPolyGenInput,
+  'engine' | 'model' | 'version' | 'operation'
+> & {
+  prompt: string;
+  style?: null | 'qinghuaci' | 'china_style' | 'sculpture' | 'cartoon' | 'cyberpunk';
+  operation: 'textTo3D';
+  version: 'v3.6';
+  model: 'hunyuan3d';
+  engine: 'fal';
+};
+
+export const Hunyuan3dView = {
+  BACK: 'back',
+  LEFT: 'left',
+  RIGHT: 'right',
+  TOP: 'top',
+  BOTTOM: 'bottom',
+  LEFT_FRONT: 'left_front',
+  RIGHT_FRONT: 'right_front',
+} as const;
+
+export type Hunyuan3dView = (typeof Hunyuan3dView)[keyof typeof Hunyuan3dView];
+
+export type Hunyuan3dViewImage = {
+  view: Hunyuan3dView;
+  imageUrl: string;
+};
+
 export type HunyuanVdeoGenInput = Omit<VideoGenInput, 'engine'> & {
   cfgScale: number;
   fps?: number;

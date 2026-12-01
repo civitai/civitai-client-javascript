@@ -348,7 +348,8 @@ export type Options<
 };
 
 /**
- * Get blob by ID. This will redirect to a cacheable content URL.
+ * Get blob by ID. An image, video or audio blob read inline redirects to a cacheable content URL; anything else,
+ * and any download, redirects to a short-lived storage URL.
  */
 export const getBlob = <ThrowOnError extends boolean = false>(
   options: Options<GetBlobData, ThrowOnError>
