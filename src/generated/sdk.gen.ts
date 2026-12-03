@@ -82,6 +82,9 @@ import type {
   InvokeAudioModerationStepTemplateData,
   InvokeAudioModerationStepTemplateErrors,
   InvokeAudioModerationStepTemplateResponses,
+  InvokeAudioPeaksStepTemplateData,
+  InvokeAudioPeaksStepTemplateErrors,
+  InvokeAudioPeaksStepTemplateResponses,
   InvokeAudioTextModerationStepTemplateData,
   InvokeAudioTextModerationStepTemplateErrors,
   InvokeAudioTextModerationStepTemplateResponses,
@@ -681,6 +684,25 @@ export const invokeAudioTextModerationStepTemplate = <ThrowOnError extends boole
     },
   });
 
+/**
+ * Measures a song's waveform, so a player can draw it without downloading and decoding the audio.
+ */
+export const invokeAudioPeaksStepTemplate = <ThrowOnError extends boolean = false>(
+  options?: Options<InvokeAudioPeaksStepTemplateData, ThrowOnError>
+) =>
+  (options?.client ?? client).post<
+    InvokeAudioPeaksStepTemplateResponses,
+    InvokeAudioPeaksStepTemplateErrors,
+    ThrowOnError
+  >({
+    url: '/v2/consumer/recipes/audioPeaks',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
+  });
+
 export const invokeBatchOcrSafetyClassificationStepTemplate = <
   ThrowOnError extends boolean = false,
 >(
@@ -741,6 +763,22 @@ export const invokeChatCompletionStepTemplate = <ThrowOnError extends boolean = 
     },
   });
 
+export const invokeComfyNodepackSnapshotStepTemplate = <ThrowOnError extends boolean = false>(
+  options?: Options<InvokeComfyNodepackSnapshotStepTemplateData, ThrowOnError>
+) =>
+  (options?.client ?? client).post<
+    InvokeComfyNodepackSnapshotStepTemplateResponses,
+    InvokeComfyNodepackSnapshotStepTemplateErrors,
+    ThrowOnError
+  >({
+    url: '/v2/consumer/recipes/comfyNodepackSnapshot',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
+  });
+
 /**
  * Comfy workflows
  *
@@ -755,22 +793,6 @@ export const invokeComfyStepTemplate = <ThrowOnError extends boolean = false>(
     ThrowOnError
   >({
     url: '/v2/consumer/recipes/comfy',
-    ...options,
-    headers: {
-      'Content-Type': 'application/json',
-      ...options?.headers,
-    },
-  });
-
-export const invokeComfyNodepackSnapshotStepTemplate = <ThrowOnError extends boolean = false>(
-  options?: Options<InvokeComfyNodepackSnapshotStepTemplateData, ThrowOnError>
-) =>
-  (options?.client ?? client).post<
-    InvokeComfyNodepackSnapshotStepTemplateResponses,
-    InvokeComfyNodepackSnapshotStepTemplateErrors,
-    ThrowOnError
-  >({
-    url: '/v2/consumer/recipes/comfyNodepackSnapshot',
     ...options,
     headers: {
       'Content-Type': 'application/json',
