@@ -7975,6 +7975,10 @@ export type Flux3CreateFalImageGenInput = {
     | '1:2';
   enhancePrompt?: boolean;
   safetyTolerance?: number;
+  /**
+   * FLUX 3.1 offers 1k, 2k and 4k.
+   */
+  version?: '3' | '3.1';
 };
 
 export type Flux3EditFalImageGenInput = {
@@ -8013,6 +8017,10 @@ export type Flux3EditFalImageGenInput = {
     | '1:2';
   enhancePrompt?: boolean;
   safetyTolerance?: number;
+  /**
+   * FLUX 3.1 offers 1k, 2k and 4k.
+   */
+  version?: '3' | '3.1';
   /**
    * One to ten ordered references, each at least 256 pixels per side and at most 4 MP.
    */
@@ -22203,6 +22211,10 @@ export type Workflow = {
    */
   tier: WorkflowTier;
   fund?: null | string;
+  /**
+   * What pays for a workflow. When unset, the workflow's fund pays if it has one, and otherwise the submitting user's Buzz.
+   */
+  payment?: WorkflowPayment;
 };
 
 export type WorkflowCallback = {
@@ -22324,6 +22336,13 @@ export type WorkflowEventStepDetails = {
   cost?: null | number;
 };
 
+/**
+ * What pays for a workflow. When unset, the workflow's fund pays if it has one, and otherwise the submitting user's Buzz.
+ */
+export type WorkflowPayment = {
+  $type: 'x402';
+} & X402Payment;
+
 export const WorkflowStatus = {
   UNASSIGNED: 'unassigned',
   PREPARING: 'preparing',
@@ -22363,11 +22382,11 @@ export type WorkflowStep =
       $type: 'chatCompletion';
     } & ChatCompletionStep)
   | ({
-      $type: 'comfyNodepackSnapshot';
-    } & ComfyNodepackSnapshotStep)
-  | ({
       $type: 'comfy';
     } & ComfyStep)
+  | ({
+      $type: 'comfyNodepackSnapshot';
+    } & ComfyNodepackSnapshotStep)
   | ({
       $type: 'composeMedia';
     } & ComposeMediaStep)
@@ -22650,11 +22669,11 @@ export type WorkflowStepTemplate =
       $type: 'chatCompletion';
     } & ChatCompletionStepTemplate)
   | ({
-      $type: 'comfyNodepackSnapshot';
-    } & ComfyNodepackSnapshotStepTemplate)
-  | ({
       $type: 'comfy';
     } & ComfyStepTemplate)
+  | ({
+      $type: 'comfyNodepackSnapshot';
+    } & ComfyNodepackSnapshotStepTemplate)
   | ({
       $type: 'composeMedia';
     } & ComposeMediaStepTemplate)
@@ -22963,6 +22982,25 @@ export const WorkflowWaitUntil = { COMPLETION: 'completion', CHANGE: 'change' } 
  * What a held read of a workflow waits for before it returns.
  */
 export type WorkflowWaitUntil = (typeof WorkflowWaitUntil)[keyof typeof WorkflowWaitUntil];
+
+/**
+ * An x402 payment a workflow is paid with instead of Buzz: held when the workflow is submitted, and charged what the
+ * workflow cost, in the asset's atomic units at one per Buzz, once it ends.
+ */
+export type X402Payment = {
+  $type: 'x402';
+  network: string;
+  asset: string;
+  payer?: null | string;
+  held: number;
+  holdTransaction: string;
+  charged?: null | number;
+  chargeTransaction?: null | string;
+  /**
+   * Why the facilitator refused the charge; the hold then goes back to the payer when it expires.
+   */
+  chargeError?: null | string;
+};
 
 export type XGuardCustomSignalMetadata = {
   name: string;
@@ -30827,6 +30865,10 @@ export type Flux3CreateFalImageGenInputWritable = {
     | StepReference;
   enhancePrompt?: boolean | StepReference;
   safetyTolerance?: number | StepReference;
+  /**
+   * FLUX 3.1 offers 1k, 2k and 4k.
+   */
+  version?: '3' | '3.1' | StepReference;
 };
 
 export type Flux3EditFalImageGenInputWritable = {
@@ -30866,6 +30908,10 @@ export type Flux3EditFalImageGenInputWritable = {
     | StepReference;
   enhancePrompt?: boolean | StepReference;
   safetyTolerance?: number | StepReference;
+  /**
+   * FLUX 3.1 offers 1k, 2k and 4k.
+   */
+  version?: '3' | '3.1' | StepReference;
   /**
    * One to ten ordered references, each at least 256 pixels per side and at most 4 MP.
    */
@@ -42228,6 +42274,10 @@ export type WorkflowWritable = {
    */
   tier: WorkflowTier;
   fund?: null | string;
+  /**
+   * What pays for a workflow. When unset, the workflow's fund pays if it has one, and otherwise the submitting user's Buzz.
+   */
+  payment?: WorkflowPayment;
 };
 
 export type WorkflowCostWritable = {
@@ -42299,11 +42349,11 @@ export type WorkflowStepWritable =
       $type: 'chatCompletion';
     } & ChatCompletionStepWritable)
   | ({
-      $type: 'comfyNodepackSnapshot';
-    } & ComfyNodepackSnapshotStepWritable)
-  | ({
       $type: 'comfy';
     } & ComfyStepWritable)
+  | ({
+      $type: 'comfyNodepackSnapshot';
+    } & ComfyNodepackSnapshotStepWritable)
   | ({
       $type: 'composeMedia';
     } & ComposeMediaStepWritable)
@@ -42533,11 +42583,11 @@ export type WorkflowStepTemplateWritable =
       $type: 'chatCompletion';
     } & ChatCompletionStepTemplateWritable)
   | ({
-      $type: 'comfyNodepackSnapshot';
-    } & ComfyNodepackSnapshotStepTemplateWritable)
-  | ({
       $type: 'comfy';
     } & ComfyStepTemplateWritable)
+  | ({
+      $type: 'comfyNodepackSnapshot';
+    } & ComfyNodepackSnapshotStepTemplateWritable)
   | ({
       $type: 'composeMedia';
     } & ComposeMediaStepTemplateWritable)
@@ -44582,6 +44632,51 @@ export type InvokeChatCompletionStepTemplateResponses = {
 export type InvokeChatCompletionStepTemplateResponse =
   InvokeChatCompletionStepTemplateResponses[keyof InvokeChatCompletionStepTemplateResponses];
 
+export type InvokeComfyStepTemplateData = {
+  body?: ComfyInputWritable;
+  path?: never;
+  query?: {
+    experimental?: boolean;
+    allowMatureContent?: boolean;
+    whatif?: boolean;
+    ephemeral?: boolean;
+    /**
+     * How a workflow is paid for.
+     */
+    tier?: WorkflowTier;
+    tags?: Array<string>;
+  };
+  url: '/v2/consumer/recipes/comfy';
+};
+
+export type InvokeComfyStepTemplateErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Forbidden
+   */
+  403: ProblemDetails;
+};
+
+export type InvokeComfyStepTemplateError =
+  InvokeComfyStepTemplateErrors[keyof InvokeComfyStepTemplateErrors];
+
+export type InvokeComfyStepTemplateResponses = {
+  /**
+   * OK
+   */
+  200: ComfyOutput;
+};
+
+export type InvokeComfyStepTemplateResponse =
+  InvokeComfyStepTemplateResponses[keyof InvokeComfyStepTemplateResponses];
+
 export type InvokeComfyNodepackSnapshotStepTemplateData = {
   /**
    * Installs ComfyUI custom nodepacks on a comfy image and captures the resolved install and editor metadata as
@@ -44631,51 +44726,6 @@ export type InvokeComfyNodepackSnapshotStepTemplateResponses = {
 
 export type InvokeComfyNodepackSnapshotStepTemplateResponse =
   InvokeComfyNodepackSnapshotStepTemplateResponses[keyof InvokeComfyNodepackSnapshotStepTemplateResponses];
-
-export type InvokeComfyStepTemplateData = {
-  body?: ComfyInputWritable;
-  path?: never;
-  query?: {
-    experimental?: boolean;
-    allowMatureContent?: boolean;
-    whatif?: boolean;
-    ephemeral?: boolean;
-    /**
-     * How a workflow is paid for.
-     */
-    tier?: WorkflowTier;
-    tags?: Array<string>;
-  };
-  url: '/v2/consumer/recipes/comfy';
-};
-
-export type InvokeComfyStepTemplateErrors = {
-  /**
-   * Bad Request
-   */
-  400: ProblemDetails;
-  /**
-   * Unauthorized
-   */
-  401: ProblemDetails;
-  /**
-   * Forbidden
-   */
-  403: ProblemDetails;
-};
-
-export type InvokeComfyStepTemplateError =
-  InvokeComfyStepTemplateErrors[keyof InvokeComfyStepTemplateErrors];
-
-export type InvokeComfyStepTemplateResponses = {
-  /**
-   * OK
-   */
-  200: ComfyOutput;
-};
-
-export type InvokeComfyStepTemplateResponse =
-  InvokeComfyStepTemplateResponses[keyof InvokeComfyStepTemplateResponses];
 
 export type InvokeComposeMediaStepTemplateData = {
   body?: ComposeMediaInputWritable;
