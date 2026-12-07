@@ -187,6 +187,9 @@ import type {
   InvokeModelPickleScanStepTemplateData,
   InvokeModelPickleScanStepTemplateErrors,
   InvokeModelPickleScanStepTemplateResponses,
+  InvokeModelQuantizationStepTemplateData,
+  InvokeModelQuantizationStepTemplateErrors,
+  InvokeModelQuantizationStepTemplateResponses,
   InvokeMultimodalEmbeddingStepTemplateData,
   InvokeMultimodalEmbeddingStepTemplateErrors,
   InvokeMultimodalEmbeddingStepTemplateResponses,
@@ -1362,6 +1365,25 @@ export const invokeModelPickleScanStepTemplate = <ThrowOnError extends boolean =
     ThrowOnError
   >({
     url: '/v2/consumer/recipes/modelPickleScan',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
+  });
+
+/**
+ * Convert a diffusion model to a quantized layout that ComfyUI loads.
+ */
+export const invokeModelQuantizationStepTemplate = <ThrowOnError extends boolean = false>(
+  options?: Options<InvokeModelQuantizationStepTemplateData, ThrowOnError>
+) =>
+  (options?.client ?? client).post<
+    InvokeModelQuantizationStepTemplateResponses,
+    InvokeModelQuantizationStepTemplateErrors,
+    ThrowOnError
+  >({
+    url: '/v2/consumer/recipes/modelQuantization',
     ...options,
     headers: {
       'Content-Type': 'application/json',

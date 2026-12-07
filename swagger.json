@@ -5849,6 +5849,124 @@
         }
       }
     },
+    "/v2/consumer/recipes/modelQuantization": {
+      "post": {
+        "tags": [
+          "Recipes"
+        ],
+        "summary": "Convert a diffusion model to a quantized layout that ComfyUI loads.",
+        "operationId": "InvokeModelQuantizationStepTemplate",
+        "parameters": [
+          {
+            "name": "experimental",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "allowMatureContent",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "whatif",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "ephemeral",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "tier",
+            "in": "query",
+            "description": "How a workflow is paid for.",
+            "schema": {
+              "$ref": "#/components/schemas/WorkflowTier"
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelQuantizationInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelQuantizationInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/ModelQuantizationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ModelQuantizationOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v2/consumer/recipes/multimodalEmbedding": {
       "post": {
         "tags": [
@@ -57430,6 +57548,558 @@
           }
         }
       },
+      "HappyWanImageToVideoInput": {
+        "required": [
+          "engine",
+          "prompt",
+          "operation"
+        ],
+        "type": "object",
+        "properties": {
+          "engine": {
+            "enum": [
+              "happyWan"
+            ],
+            "type": "string"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "operation": {
+            "enum": [
+              "imageToVideo"
+            ],
+            "type": "string"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "enum": [
+                  "480p",
+                  "720p",
+                  "1080p"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "1080p"
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "maximum": 45,
+                "minimum": 2,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": 5
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "format": "int64"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "enhancePrompt": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Prompt rewriting. Disabling saves latency but may reduce generation quality.",
+            "default": true
+          },
+          "generateAudio": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": true
+          },
+          "usePrime": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Run on happywan-prime: lower latency, higher price.",
+            "default": false
+          },
+          "startImage": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "format": "source-image"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Either A URL, A DataURL or a Base64 string"
+          },
+          "endImage": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "format": "source-image"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Either A URL, A DataURL or a Base64 string"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Animate from a first frame, a last frame, or both. The video takes its aspect ratio from the frames."
+      },
+      "HappyWanReferenceToVideoInput": {
+        "required": [
+          "engine",
+          "prompt",
+          "operation",
+          "maxBillableSeconds"
+        ],
+        "type": "object",
+        "properties": {
+          "engine": {
+            "enum": [
+              "happyWan"
+            ],
+            "type": "string"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "operation": {
+            "enum": [
+              "referenceToVideo"
+            ],
+            "type": "string"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "enum": [
+                  "480p",
+                  "720p",
+                  "1080p"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "1080p"
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "maximum": 45,
+                "minimum": 2,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": 5
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "format": "int64"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "enhancePrompt": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Prompt rewriting. Disabling saves latency but may reduce generation quality.",
+            "default": true
+          },
+          "generateAudio": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": true
+          },
+          "usePrime": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Run on happywan-prime: lower latency, higher price.",
+            "default": false
+          },
+          "images": {
+            "anyOf": [
+              {
+                "maxItems": 50,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "description": "Either A URL, A DataURL or a Base64 string",
+                      "format": "source-image"
+                    },
+                    {
+                      "writeOnly": true,
+                      "$ref": "#/components/schemas/StepReference"
+                    }
+                  ]
+                }
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "referenceVideos": {
+            "anyOf": [
+              {
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    {
+                      "writeOnly": true,
+                      "$ref": "#/components/schemas/StepReference"
+                    }
+                  ]
+                }
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "referenceAudios": {
+            "anyOf": [
+              {
+                "maxItems": 10,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    {
+                      "writeOnly": true,
+                      "$ref": "#/components/schemas/StepReference"
+                    }
+                  ]
+                }
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "mode": {
+            "anyOf": [
+              {
+                "enum": [
+                  "auto",
+                  "reference",
+                  "edit",
+                  "extend"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "\"edit\" and \"extend\" work on the reference video; \"auto\" infers the task from the prompt.\nAn edit ignores Civitai.Orchestration.Grains.Workflows.Steps.VideoGen.HappyWan.HappyWanVideoGenInput.Duration: its output matches the source video's length.",
+            "default": "auto"
+          },
+          "aspectRatio": {
+            "anyOf": [
+              {
+                "enum": [
+                  "adaptive",
+                  "21:9",
+                  "16:9",
+                  "4:3",
+                  "1:1",
+                  "3:4",
+                  "9:16"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "adaptive"
+          },
+          "maxBillableSeconds": {
+            "type": "integer",
+            "format": "int32",
+            "readOnly": true
+          }
+        },
+        "additionalProperties": false,
+        "description": "Generate from reference images, videos and audio, or edit or extend a reference video.\nRefer to references in the prompt by type and position: \"Image 1\", \"Video 1\", \"Audio 1\"."
+      },
+      "HappyWanTextToVideoInput": {
+        "required": [
+          "engine",
+          "prompt",
+          "operation"
+        ],
+        "type": "object",
+        "properties": {
+          "engine": {
+            "enum": [
+              "happyWan"
+            ],
+            "type": "string"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "operation": {
+            "enum": [
+              "textToVideo"
+            ],
+            "type": "string"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "enum": [
+                  "480p",
+                  "720p",
+                  "1080p"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "1080p"
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "maximum": 45,
+                "minimum": 2,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": 5
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "format": "int64"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "enhancePrompt": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Prompt rewriting. Disabling saves latency but may reduce generation quality.",
+            "default": true
+          },
+          "generateAudio": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": true
+          },
+          "usePrime": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Run on happywan-prime: lower latency, higher price.",
+            "default": false
+          },
+          "aspectRatio": {
+            "anyOf": [
+              {
+                "enum": [
+                  "21:9",
+                  "16:9",
+                  "4:3",
+                  "1:1",
+                  "3:4",
+                  "9:16"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "16:9"
+          }
+        },
+        "additionalProperties": false
+      },
+      "HappyWanVideoGenInput": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/HappyWanTextToVideoInput"
+          },
+          {
+            "$ref": "#/components/schemas/HappyWanImageToVideoInput"
+          },
+          {
+            "$ref": "#/components/schemas/HappyWanReferenceToVideoInput"
+          }
+        ],
+        "description": "Alibaba HappyWan video generation via DashScope. SFW only: Alibaba's moderation cannot be turned off.",
+        "discriminator": {
+          "propertyName": "operation",
+          "mapping": {
+            "textToVideo": "#/components/schemas/HappyWanTextToVideoInput",
+            "imageToVideo": "#/components/schemas/HappyWanImageToVideoInput",
+            "referenceToVideo": "#/components/schemas/HappyWanReferenceToVideoInput"
+          }
+        }
+      },
       "HeyGenVideoGenInput": {
         "required": [
           "engine",
@@ -62892,7 +63562,8 @@
                 "writeOnly": true,
                 "$ref": "#/components/schemas/StepReference"
               }
-            ]
+            ],
+            "description": "AIR of an upscale model, or `relayvsr` for RelayVSR (comfy engine only, source up to 2048x2048 pixels in area)."
           },
           "numberOfRepeats": {
             "anyOf": [
@@ -77188,6 +77859,225 @@
         },
         "additionalProperties": false,
         "description": "ModelPickleScan"
+      },
+      "ModelQuantizationFormat": {
+        "enum": [
+          "int8_convrot",
+          "int4",
+          "fp8",
+          "int6",
+          "int5",
+          "int3",
+          "mxfp8",
+          "nvfp4"
+        ],
+        "type": "string"
+      },
+      "ModelQuantizationInput": {
+        "required": [
+          "format",
+          "model"
+        ],
+        "type": "object",
+        "properties": {
+          "model": {
+            "anyOf": [
+              {
+                "pattern": "^(?:urn:)?(?:air:)?(?:(?<ecosystem>[a-zA-Z0-9_\\-\\/]+):)?(?:(?<type>[a-zA-Z0-9_\\-\\/]+):)?(?<source>[a-zA-Z0-9_\\-\\/]+):(?<id>[a-zA-Z0-9_\\-\\/\\.]+)(?:@(?<version>[a-zA-Z0-9_\\-\\/.=,%+:]+))?(?:\\.(?<format>[a-zA-Z0-9_\\-]+))?$",
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "The full-precision safetensors checkpoint or diffusion model to convert."
+          },
+          "format": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ModelQuantizationFormat"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "x-service": {
+          "category": "model",
+          "hosting": "internal"
+        }
+      },
+      "ModelQuantizationOutput": {
+        "required": [
+          "model"
+        ],
+        "type": "object",
+        "properties": {
+          "model": {
+            "description": "The quantized safetensors file.",
+            "$ref": "#/components/schemas/Blob"
+          }
+        },
+        "additionalProperties": false
+      },
+      "ModelQuantizationStep": {
+        "required": [
+          "$type",
+          "metadata",
+          "name",
+          "priority",
+          "status",
+          "input"
+        ],
+        "type": "object",
+        "properties": {
+          "$type": {
+            "enum": [
+              "modelQuantization"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the workflow step. Used to allow steps to refer to one another."
+          },
+          "priority": {
+            "$ref": "#/components/schemas/Priority"
+          },
+          "timeout": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-span"
+          },
+          "retries": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "status": {
+            "$ref": "#/components/schemas/WorkflowStatus"
+          },
+          "startedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "completedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {}
+          },
+          "estimatedProgressRate": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Estimated progress of this step, or null when there is no estimate (including once the step reaches a final status).",
+            "format": "double"
+          },
+          "preparation": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "description": "One resource a step is waiting on. A queued resource reports a position and no progress; one that\nis transferring reports the reverse.",
+              "$ref": "#/components/schemas/WorkflowStepPreparationResource"
+            },
+            "description": "Every resource download this step is waiting on, the one holding it back first. Only set while\nthe step is preparing."
+          },
+          "queuePosition": {
+            "description": "The step's queue position, aggregated across its jobs (worst support, fewest preceding jobs,\nearliest estimated start, latest estimated completion). Null once the step starts processing.",
+            "$ref": "#/components/schemas/WorkflowStepQueuePosition"
+          },
+          "warnings": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "description": "A non-fatal notice about a workflow step, e.g. a requested model that is scheduled for retirement.",
+              "$ref": "#/components/schemas/WorkflowStepWarning"
+            },
+            "description": "Non-fatal warnings about this step, such as a requested model that is scheduled for retirement.\nOmitted when there are none."
+          },
+          "input": {
+            "$ref": "#/components/schemas/ModelQuantizationInput"
+          },
+          "output": {
+            "$ref": "#/components/schemas/ModelQuantizationOutput"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Convert a diffusion model to a quantized layout that ComfyUI loads."
+      },
+      "ModelQuantizationStepTemplate": {
+        "required": [
+          "$type",
+          "input"
+        ],
+        "type": "object",
+        "properties": {
+          "$type": {
+            "enum": [
+              "modelQuantization"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The name of the workflow step. Used to allow steps to refer to one another."
+          },
+          "priority": {
+            "$ref": "#/components/schemas/Priority"
+          },
+          "timeout": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-span"
+          },
+          "retries": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "metadata": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {}
+          },
+          "input": {
+            "description": "Input for the ModelQuantizationStep step.",
+            "$ref": "#/components/schemas/ModelQuantizationInput"
+          }
+        },
+        "additionalProperties": false,
+        "description": "Convert a diffusion model to a quantized layout that ComfyUI loads."
       },
       "MossImageAIToolkitTrainingInput": {
         "oneOf": [
@@ -101096,6 +101986,9 @@
             "$ref": "#/components/schemas/HappyHorseVideoGenInput"
           },
           {
+            "$ref": "#/components/schemas/HappyWanVideoGenInput"
+          },
+          {
             "$ref": "#/components/schemas/HeyGenVideoGenInput"
           },
           {
@@ -101132,6 +102025,7 @@
             "grok": "#/components/schemas/GrokVideoGenInput",
             "seedance": "#/components/schemas/SeedanceVideoGenInput",
             "happyHorse": "#/components/schemas/HappyHorseVideoGenInput",
+            "happyWan": "#/components/schemas/HappyWanVideoGenInput",
             "heygen": "#/components/schemas/HeyGenVideoGenInput",
             "minimax-h3-max": "#/components/schemas/MiniMaxH3MaxVideoGenInput",
             "minimax-h3": "#/components/schemas/MiniMaxH3VideoGenInput",
@@ -110904,6 +111798,9 @@
             "$ref": "#/components/schemas/ModelPickleScanStep"
           },
           {
+            "$ref": "#/components/schemas/ModelQuantizationStep"
+          },
+          {
             "$ref": "#/components/schemas/MultimodalEmbeddingStep"
           },
           {
@@ -111040,6 +111937,7 @@
             "modelHash": "#/components/schemas/ModelHashStep",
             "modelParseMetadata": "#/components/schemas/ModelParseMetadataStep",
             "modelPickleScan": "#/components/schemas/ModelPickleScanStep",
+            "modelQuantization": "#/components/schemas/ModelQuantizationStep",
             "multimodalEmbedding": "#/components/schemas/MultimodalEmbeddingStep",
             "ocr": "#/components/schemas/OCRStep",
             "polyGen": "#/components/schemas/PolyGenStep",
@@ -111439,6 +112337,9 @@
             "$ref": "#/components/schemas/ModelPickleScanStepTemplate"
           },
           {
+            "$ref": "#/components/schemas/ModelQuantizationStepTemplate"
+          },
+          {
             "$ref": "#/components/schemas/MultimodalEmbeddingStepTemplate"
           },
           {
@@ -111575,6 +112476,7 @@
             "modelHash": "#/components/schemas/ModelHashStepTemplate",
             "modelParseMetadata": "#/components/schemas/ModelParseMetadataStepTemplate",
             "modelPickleScan": "#/components/schemas/ModelPickleScanStepTemplate",
+            "modelQuantization": "#/components/schemas/ModelQuantizationStepTemplate",
             "multimodalEmbedding": "#/components/schemas/MultimodalEmbeddingStepTemplate",
             "ocr": "#/components/schemas/OCRStepTemplate",
             "polyGen": "#/components/schemas/PolyGenStepTemplate",

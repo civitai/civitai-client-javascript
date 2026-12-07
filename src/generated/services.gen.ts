@@ -48,6 +48,7 @@ export const services = {
   ModelHashInput: ['model', 'internal', 'modelHash'],
   ModelParseMetadataInput: ['model', 'internal', 'modelParseMetadata'],
   ModelPickleScanInput: ['model', 'internal', 'modelPickleScan'],
+  ModelQuantizationInput: ['model', 'internal', 'modelQuantization'],
   MultimodalEmbeddingStepInput: ['text', 'internal', 'multimodalEmbedding'],
   OCRInput: ['text', 'internal', 'ocr'],
   PrepareResourceInput: ['utility', 'internal', 'prepareResource'],

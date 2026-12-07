@@ -9159,6 +9159,100 @@ export type HappyHorseVideoGenInput =
     } & HappyHorseV11VideoGenInput);
 
 /**
+ * Animate from a first frame, a last frame, or both. The video takes its aspect ratio from the frames.
+ */
+export type HappyWanImageToVideoInput = {
+  engine: 'happyWan';
+  prompt: string;
+  operation: 'imageToVideo';
+  resolution?: '480p' | '720p' | '1080p';
+  duration?: number;
+  seed?: null | number;
+  /**
+   * Prompt rewriting. Disabling saves latency but may reduce generation quality.
+   */
+  enhancePrompt?: boolean;
+  generateAudio?: boolean;
+  /**
+   * Run on happywan-prime: lower latency, higher price.
+   */
+  usePrime?: boolean;
+  /**
+   * Either A URL, A DataURL or a Base64 string
+   */
+  startImage?: null | string;
+  /**
+   * Either A URL, A DataURL or a Base64 string
+   */
+  endImage?: null | string;
+};
+
+/**
+ * Generate from reference images, videos and audio, or edit or extend a reference video.
+ * Refer to references in the prompt by type and position: "Image 1", "Video 1", "Audio 1".
+ */
+export type HappyWanReferenceToVideoInput = {
+  engine: 'happyWan';
+  prompt: string;
+  operation: 'referenceToVideo';
+  resolution?: '480p' | '720p' | '1080p';
+  duration?: number;
+  seed?: null | number;
+  /**
+   * Prompt rewriting. Disabling saves latency but may reduce generation quality.
+   */
+  enhancePrompt?: boolean;
+  generateAudio?: boolean;
+  /**
+   * Run on happywan-prime: lower latency, higher price.
+   */
+  usePrime?: boolean;
+  images?: Array<string>;
+  referenceVideos?: Array<string>;
+  referenceAudios?: Array<string>;
+  /**
+   * "edit" and "extend" work on the reference video; "auto" infers the task from the prompt.
+   * An edit ignores Civitai.Orchestration.Grains.Workflows.Steps.VideoGen.HappyWan.HappyWanVideoGenInput.Duration: its output matches the source video's length.
+   */
+  mode?: 'auto' | 'reference' | 'edit' | 'extend';
+  aspectRatio?: 'adaptive' | '21:9' | '16:9' | '4:3' | '1:1' | '3:4' | '9:16';
+  readonly maxBillableSeconds: number;
+};
+
+export type HappyWanTextToVideoInput = {
+  engine: 'happyWan';
+  prompt: string;
+  operation: 'textToVideo';
+  resolution?: '480p' | '720p' | '1080p';
+  duration?: number;
+  seed?: null | number;
+  /**
+   * Prompt rewriting. Disabling saves latency but may reduce generation quality.
+   */
+  enhancePrompt?: boolean;
+  generateAudio?: boolean;
+  /**
+   * Run on happywan-prime: lower latency, higher price.
+   */
+  usePrime?: boolean;
+  aspectRatio?: '21:9' | '16:9' | '4:3' | '1:1' | '3:4' | '9:16';
+};
+
+/**
+ * Alibaba HappyWan video generation via DashScope. SFW only: Alibaba's moderation cannot be turned off.
+ */
+export type HappyWanVideoGenInput =
+  | ({
+      operation: 'textToVideo';
+    } & HappyWanTextToVideoInput)
+  | ({
+      operation: 'imageToVideo';
+    } & HappyWanImageToVideoInput)
+  | ({
+      operation: 'referenceToVideo';
+    } & HappyWanReferenceToVideoInput);
+
+/**
  * HeyGen Video 1 (based on MiniMax H3), served through OpenRouter. Audio is generated with the video.
  */
 export type HeyGenVideoGenInput = {
@@ -10698,6 +10792,9 @@ export type ImageUpscalerInput = {
    * Either A URL, A DataURL or a Base64 string
    */
   image: string;
+  /**
+   * AIR of an upscale model, or `relayvsr` for RelayVSR (comfy engine only, source up to 2048x2048 pixels in area).
+   */
   model?: null | string;
   /**
    * Number of times to repeat the upscale operation (1-3). Each repeat doubles the resolution.
@@ -14625,6 +14722,97 @@ export type ModelPickleScanStepTemplate = {
    * Input for the ModelPickleScanStep step.
    */
   input: ModelPickleScanInput;
+};
+
+export const ModelQuantizationFormat = {
+  INT8_CONVROT: 'int8_convrot',
+  INT4: 'int4',
+  FP8: 'fp8',
+  INT6: 'int6',
+  INT5: 'int5',
+  INT3: 'int3',
+  MXFP8: 'mxfp8',
+  NVFP4: 'nvfp4',
+} as const;
+
+export type ModelQuantizationFormat =
+  (typeof ModelQuantizationFormat)[keyof typeof ModelQuantizationFormat];
+
+export type ModelQuantizationInput = {
+  /**
+   * The full-precision safetensors checkpoint or diffusion model to convert.
+   */
+  model: string;
+  format: ModelQuantizationFormat;
+};
+
+export type ModelQuantizationOutput = {
+  /**
+   * The quantized safetensors file.
+   */
+  model: Blob;
+};
+
+/**
+ * Convert a diffusion model to a quantized layout that ComfyUI loads.
+ */
+export type ModelQuantizationStep = {
+  $type: 'modelQuantization';
+  /**
+   * The name of the workflow step. Used to allow steps to refer to one another.
+   */
+  name: string;
+  priority: Priority;
+  timeout?: null | string;
+  retries?: null | number;
+  status: WorkflowStatus;
+  startedAt?: null | string;
+  completedAt?: null | string;
+  metadata: {
+    [key: string]: unknown;
+  };
+  /**
+   * Estimated progress of this step, or null when there is no estimate (including once the step reaches a final status).
+   */
+  estimatedProgressRate?: null | number;
+  /**
+   * Every resource download this step is waiting on, the one holding it back first. Only set while
+   * the step is preparing.
+   */
+  preparation?: null | Array<WorkflowStepPreparationResource>;
+  /**
+   * The step's queue position, aggregated across its jobs (worst support, fewest preceding jobs,
+   * earliest estimated start, latest estimated completion). Null once the step starts processing.
+   */
+  queuePosition?: WorkflowStepQueuePosition;
+  /**
+   * Non-fatal warnings about this step, such as a requested model that is scheduled for retirement.
+   * Omitted when there are none.
+   */
+  warnings?: null | Array<WorkflowStepWarning>;
+  input: ModelQuantizationInput;
+  output?: ModelQuantizationOutput;
+};
+
+/**
+ * Convert a diffusion model to a quantized layout that ComfyUI loads.
+ */
+export type ModelQuantizationStepTemplate = {
+  $type: 'modelQuantization';
+  /**
+   * The name of the workflow step. Used to allow steps to refer to one another.
+   */
+  name?: null | string;
+  priority?: Priority;
+  timeout?: null | string;
+  retries?: null | number;
+  metadata?: null | {
+    [key: string]: unknown;
+  };
+  /**
+   * Input for the ModelQuantizationStep step.
+   */
+  input: ModelQuantizationInput;
 };
 
 export type MossImageAiToolkitTrainingInput =
@@ -20361,6 +20549,9 @@ export type VideoGenInput =
       engine: 'happyHorse';
     } & HappyHorseVideoGenInput)
   | ({
+      engine: 'happyWan';
+    } & HappyWanVideoGenInput)
+  | ({
       engine: 'heygen';
     } & HeyGenVideoGenInput)
   | ({
@@ -22469,6 +22660,9 @@ export type WorkflowStep =
       $type: 'modelPickleScan';
     } & ModelPickleScanStep)
   | ({
+      $type: 'modelQuantization';
+    } & ModelQuantizationStep)
+  | ({
       $type: 'multimodalEmbedding';
     } & MultimodalEmbeddingStep)
   | ({
@@ -22755,6 +22949,9 @@ export type WorkflowStepTemplate =
   | ({
       $type: 'modelPickleScan';
     } & ModelPickleScanStepTemplate)
+  | ({
+      $type: 'modelQuantization';
+    } & ModelQuantizationStepTemplate)
   | ({
       $type: 'multimodalEmbedding';
     } & MultimodalEmbeddingStepTemplate)
@@ -31892,6 +32089,99 @@ export type HappyHorseVideoGenInputWritable =
     } & HappyHorseV11VideoGenInputWritable);
 
 /**
+ * Animate from a first frame, a last frame, or both. The video takes its aspect ratio from the frames.
+ */
+export type HappyWanImageToVideoInputWritable = {
+  engine: 'happyWan';
+  prompt: string | StepReference;
+  operation: 'imageToVideo';
+  resolution?: '480p' | '720p' | '1080p' | StepReference;
+  duration?: number | StepReference;
+  seed?: null | number | StepReference;
+  /**
+   * Prompt rewriting. Disabling saves latency but may reduce generation quality.
+   */
+  enhancePrompt?: boolean | StepReference;
+  generateAudio?: boolean | StepReference;
+  /**
+   * Run on happywan-prime: lower latency, higher price.
+   */
+  usePrime?: boolean | StepReference;
+  /**
+   * Either A URL, A DataURL or a Base64 string
+   */
+  startImage?: null | string | StepReference;
+  /**
+   * Either A URL, A DataURL or a Base64 string
+   */
+  endImage?: null | string | StepReference;
+};
+
+/**
+ * Generate from reference images, videos and audio, or edit or extend a reference video.
+ * Refer to references in the prompt by type and position: "Image 1", "Video 1", "Audio 1".
+ */
+export type HappyWanReferenceToVideoInputWritable = {
+  engine: 'happyWan';
+  prompt: string | StepReference;
+  operation: 'referenceToVideo';
+  resolution?: '480p' | '720p' | '1080p' | StepReference;
+  duration?: number | StepReference;
+  seed?: null | number | StepReference;
+  /**
+   * Prompt rewriting. Disabling saves latency but may reduce generation quality.
+   */
+  enhancePrompt?: boolean | StepReference;
+  generateAudio?: boolean | StepReference;
+  /**
+   * Run on happywan-prime: lower latency, higher price.
+   */
+  usePrime?: boolean | StepReference;
+  images?: Array<string | StepReference> | StepReference;
+  referenceVideos?: Array<string | StepReference> | StepReference;
+  referenceAudios?: Array<string | StepReference> | StepReference;
+  /**
+   * "edit" and "extend" work on the reference video; "auto" infers the task from the prompt.
+   * An edit ignores Civitai.Orchestration.Grains.Workflows.Steps.VideoGen.HappyWan.HappyWanVideoGenInput.Duration: its output matches the source video's length.
+   */
+  mode?: 'auto' | 'reference' | 'edit' | 'extend' | StepReference;
+  aspectRatio?: 'adaptive' | '21:9' | '16:9' | '4:3' | '1:1' | '3:4' | '9:16' | StepReference;
+};
+
+export type HappyWanTextToVideoInputWritable = {
+  engine: 'happyWan';
+  prompt: string | StepReference;
+  operation: 'textToVideo';
+  resolution?: '480p' | '720p' | '1080p' | StepReference;
+  duration?: number | StepReference;
+  seed?: null | number | StepReference;
+  /**
+   * Prompt rewriting. Disabling saves latency but may reduce generation quality.
+   */
+  enhancePrompt?: boolean | StepReference;
+  generateAudio?: boolean | StepReference;
+  /**
+   * Run on happywan-prime: lower latency, higher price.
+   */
+  usePrime?: boolean | StepReference;
+  aspectRatio?: '21:9' | '16:9' | '4:3' | '1:1' | '3:4' | '9:16' | StepReference;
+};
+
+/**
+ * Alibaba HappyWan video generation via DashScope. SFW only: Alibaba's moderation cannot be turned off.
+ */
+export type HappyWanVideoGenInputWritable =
+  | ({
+      operation: 'textToVideo';
+    } & HappyWanTextToVideoInputWritable)
+  | ({
+      operation: 'imageToVideo';
+    } & HappyWanImageToVideoInputWritable)
+  | ({
+      operation: 'referenceToVideo';
+    } & HappyWanReferenceToVideoInputWritable);
+
+/**
  * HeyGen Video 1 (based on MiniMax H3), served through OpenRouter. Audio is generated with the video.
  */
 export type HeyGenVideoGenInputWritable = {
@@ -32942,6 +33232,9 @@ export type ImageUpscalerInputWritable = {
    * Either A URL, A DataURL or a Base64 string
    */
   image: string | StepReference;
+  /**
+   * AIR of an upscale model, or `relayvsr` for RelayVSR (comfy engine only, source up to 2048x2048 pixels in area).
+   */
   model?: null | string | StepReference;
   /**
    * Number of times to repeat the upscale operation (1-3). Each repeat doubles the resolution.
@@ -35988,6 +36281,76 @@ export type ModelPickleScanStepTemplateWritable = {
    * Input for the ModelPickleScanStep step.
    */
   input: ModelPickleScanInputWritable;
+};
+
+export type ModelQuantizationInputWritable = {
+  /**
+   * The full-precision safetensors checkpoint or diffusion model to convert.
+   */
+  model: string | StepReference;
+  format: ModelQuantizationFormat | StepReference;
+};
+
+/**
+ * Convert a diffusion model to a quantized layout that ComfyUI loads.
+ */
+export type ModelQuantizationStepWritable = {
+  $type: 'modelQuantization';
+  /**
+   * The name of the workflow step. Used to allow steps to refer to one another.
+   */
+  name: string;
+  priority: Priority;
+  timeout?: null | string;
+  retries?: null | number;
+  status: WorkflowStatus;
+  startedAt?: null | string;
+  completedAt?: null | string;
+  metadata: {
+    [key: string]: unknown;
+  };
+  /**
+   * Estimated progress of this step, or null when there is no estimate (including once the step reaches a final status).
+   */
+  estimatedProgressRate?: null | number;
+  /**
+   * Every resource download this step is waiting on, the one holding it back first. Only set while
+   * the step is preparing.
+   */
+  preparation?: null | Array<WorkflowStepPreparationResource>;
+  /**
+   * The step's queue position, aggregated across its jobs (worst support, fewest preceding jobs,
+   * earliest estimated start, latest estimated completion). Null once the step starts processing.
+   */
+  queuePosition?: WorkflowStepQueuePosition;
+  /**
+   * Non-fatal warnings about this step, such as a requested model that is scheduled for retirement.
+   * Omitted when there are none.
+   */
+  warnings?: null | Array<WorkflowStepWarning>;
+  input: ModelQuantizationInputWritable;
+  output?: ModelQuantizationOutput;
+};
+
+/**
+ * Convert a diffusion model to a quantized layout that ComfyUI loads.
+ */
+export type ModelQuantizationStepTemplateWritable = {
+  $type: 'modelQuantization';
+  /**
+   * The name of the workflow step. Used to allow steps to refer to one another.
+   */
+  name?: null | string;
+  priority?: Priority;
+  timeout?: null | string;
+  retries?: null | number;
+  metadata?: null | {
+    [key: string]: unknown;
+  };
+  /**
+   * Input for the ModelQuantizationStep step.
+   */
+  input: ModelQuantizationInputWritable;
 };
 
 export type MossImageAiToolkitTrainingInputWritable =
@@ -40677,6 +41040,9 @@ export type VideoGenInputWritable =
       engine: 'happyHorse';
     } & HappyHorseVideoGenInputWritable)
   | ({
+      engine: 'happyWan';
+    } & HappyWanVideoGenInputWritable)
+  | ({
       engine: 'heygen';
     } & HeyGenVideoGenInputWritable)
   | ({
@@ -42436,6 +42802,9 @@ export type WorkflowStepWritable =
       $type: 'modelPickleScan';
     } & ModelPickleScanStepWritable)
   | ({
+      $type: 'modelQuantization';
+    } & ModelQuantizationStepWritable)
+  | ({
       $type: 'multimodalEmbedding';
     } & MultimodalEmbeddingStepWritable)
   | ({
@@ -42669,6 +43038,9 @@ export type WorkflowStepTemplateWritable =
   | ({
       $type: 'modelPickleScan';
     } & ModelPickleScanStepTemplateWritable)
+  | ({
+      $type: 'modelQuantization';
+    } & ModelQuantizationStepTemplateWritable)
   | ({
       $type: 'multimodalEmbedding';
     } & MultimodalEmbeddingStepTemplateWritable)
@@ -45989,6 +46361,51 @@ export type InvokeModelPickleScanStepTemplateResponses = {
 
 export type InvokeModelPickleScanStepTemplateResponse =
   InvokeModelPickleScanStepTemplateResponses[keyof InvokeModelPickleScanStepTemplateResponses];
+
+export type InvokeModelQuantizationStepTemplateData = {
+  body?: ModelQuantizationInputWritable;
+  path?: never;
+  query?: {
+    experimental?: boolean;
+    allowMatureContent?: boolean;
+    whatif?: boolean;
+    ephemeral?: boolean;
+    /**
+     * How a workflow is paid for.
+     */
+    tier?: WorkflowTier;
+    tags?: Array<string>;
+  };
+  url: '/v2/consumer/recipes/modelQuantization';
+};
+
+export type InvokeModelQuantizationStepTemplateErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Forbidden
+   */
+  403: ProblemDetails;
+};
+
+export type InvokeModelQuantizationStepTemplateError =
+  InvokeModelQuantizationStepTemplateErrors[keyof InvokeModelQuantizationStepTemplateErrors];
+
+export type InvokeModelQuantizationStepTemplateResponses = {
+  /**
+   * OK
+   */
+  200: ModelQuantizationOutput;
+};
+
+export type InvokeModelQuantizationStepTemplateResponse =
+  InvokeModelQuantizationStepTemplateResponses[keyof InvokeModelQuantizationStepTemplateResponses];
 
 export type InvokeMultimodalEmbeddingStepTemplateData = {
   /**
