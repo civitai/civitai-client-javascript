@@ -8679,6 +8679,9 @@ export type GoogleImageGenInput =
       model: 'nano-banana-2.1';
     } & NanoBanana21ImageGenInput)
   | ({
+      model: 'nano-banana-3';
+    } & NanoBanana3ImageGenInput)
+  | ({
       model: 'nano-banana-2-lite';
     } & NanoBanana2LiteImageGenInput);
 
@@ -14561,6 +14564,10 @@ export type ModelParseMetadataOutput = {
    * the header could not be parsed, or there is no `__metadata__`.
    */
   metadata?: null | string;
+  /**
+   * The training tags read from Civitai.Orchestration.Grains.Workflows.Steps.ModelParseMetadata.ModelParseMetadataOutput.Metadata's `ss_tag_frequency` or `ss_datasets`; null when there is no metadata.
+   */
+  trainingTags?: TrainingTagSummary;
 };
 
 /**
@@ -15336,6 +15343,55 @@ export type NanoBanana2LiteImageGenInput = {
   quantity?: number;
   images?: Array<string>;
   seed?: null | number;
+};
+
+/**
+ * Gemini Nano Banana 3. SVG output returns a layered SVG with editable text and groups.
+ */
+export type NanoBanana3ImageGenInput = {
+  engine: 'google';
+  outputFormat?: ImageGenOutputFormat;
+  /**
+   * External metadata that will be stored with the image
+   */
+  imageMetadata?: null | string;
+  model: 'nano-banana-3';
+  prompt: string;
+  /**
+   * generate covers creation, edits and layer decomposition; upscale enlarges the one input image and ignores the prompt.
+   */
+  operation?: 'generate' | 'upscale';
+  aspectRatio?:
+    | null
+    | '21:9'
+    | '16:9'
+    | '3:2'
+    | '4:3'
+    | '5:4'
+    | '1:1'
+    | '4:5'
+    | '3:4'
+    | '2:3'
+    | '9:16'
+    | '1:4'
+    | '4:1'
+    | '1:8'
+    | '8:1';
+  resolution?: '1K' | '2K' | '4K' | '8K';
+  /**
+   * Images to produce. A layer decomposition returns its layers in one call, so set this to the layer count.
+   */
+  quantity?: number;
+  background?: 'auto' | 'transparent' | 'opaque';
+  /**
+   * Google defaults to high; minimal is 40-70% faster.
+   */
+  thinkingLevel?: null | 'minimal' | 'medium' | 'high';
+  images?: Array<string>;
+  /**
+   * A binary mask the size of the first image: only white pixels are edited.
+   */
+  mask?: null | string;
 };
 
 export type NanoBananaProImageGenInput = {
@@ -19610,6 +19666,62 @@ export type TrainingStepTemplate = {
    * Input for the TrainingStep step.
    */
   input: TrainingInput;
+};
+
+export type TrainingTagCount = {
+  /**
+   * The normalized tag: lowercased, trimmed and stripped of control and bidi characters.
+   */
+  tag: string;
+  /**
+   * The number of training captions containing the tag, summed across datasets, before repeats.
+   */
+  count: number;
+};
+
+export type TrainingTagDataset = {
+  /**
+   * The last path segment of the dataset directory.
+   */
+  name: string;
+  /**
+   * The directory's image count from `ss_dataset_dirs`; null when the metadata does not record it.
+   */
+  imageCount?: null | number;
+  /**
+   * The number of distinct tags in this dataset.
+   */
+  tagCount: number;
+};
+
+export const TrainingTagStatus = {
+  OK: 'ok',
+  NO_TAG_KEYS: 'no-tag-keys',
+  PLACEHOLDER: 'placeholder',
+  PARSE_FAILED: 'parse-failed',
+} as const;
+
+export type TrainingTagStatus = (typeof TrainingTagStatus)[keyof typeof TrainingTagStatus];
+
+/**
+ * The training tags a safetensors file's kohya metadata records, as counted by the file.
+ */
+export type TrainingTagSummary = {
+  status: TrainingTagStatus;
+  /**
+   * The total image count; null unless every dataset records one.
+   */
+  imageCount?: null | number;
+  datasets: Array<TrainingTagDataset>;
+  /**
+   * The tags by count descending, then by tag in ordinal order.
+   */
+  tags: Array<TrainingTagCount>;
+  distinctTags: number;
+  /**
+   * True when a bound was hit: more than 64 datasets or 50,000 distinct tags, a tag cut at 200 characters, or a clamped count.
+   */
+  truncated: boolean;
 };
 
 /**
@@ -31631,6 +31743,9 @@ export type GoogleImageGenInputWritable =
       model: 'nano-banana-2.1';
     } & NanoBanana21ImageGenInputWritable)
   | ({
+      model: 'nano-banana-3';
+    } & NanoBanana3ImageGenInputWritable)
+  | ({
       model: 'nano-banana-2-lite';
     } & NanoBanana2LiteImageGenInputWritable);
 
@@ -36865,6 +36980,56 @@ export type NanoBanana2LiteImageGenInputWritable = {
   quantity?: number | StepReference;
   images?: Array<string | StepReference> | StepReference;
   seed?: null | number | StepReference;
+};
+
+/**
+ * Gemini Nano Banana 3. SVG output returns a layered SVG with editable text and groups.
+ */
+export type NanoBanana3ImageGenInputWritable = {
+  engine: 'google';
+  outputFormat?: ImageGenOutputFormat | StepReference;
+  /**
+   * External metadata that will be stored with the image
+   */
+  imageMetadata?: null | string | StepReference;
+  model: 'nano-banana-3';
+  prompt: string | StepReference;
+  /**
+   * generate covers creation, edits and layer decomposition; upscale enlarges the one input image and ignores the prompt.
+   */
+  operation?: 'generate' | 'upscale' | StepReference;
+  aspectRatio?:
+    | null
+    | '21:9'
+    | '16:9'
+    | '3:2'
+    | '4:3'
+    | '5:4'
+    | '1:1'
+    | '4:5'
+    | '3:4'
+    | '2:3'
+    | '9:16'
+    | '1:4'
+    | '4:1'
+    | '1:8'
+    | '8:1'
+    | StepReference;
+  resolution?: '1K' | '2K' | '4K' | '8K' | StepReference;
+  /**
+   * Images to produce. A layer decomposition returns its layers in one call, so set this to the layer count.
+   */
+  quantity?: number | StepReference;
+  background?: 'auto' | 'transparent' | 'opaque' | StepReference;
+  /**
+   * Google defaults to high; minimal is 40-70% faster.
+   */
+  thinkingLevel?: null | 'minimal' | 'medium' | 'high' | StepReference;
+  images?: Array<string | StepReference> | StepReference;
+  /**
+   * A binary mask the size of the first image: only white pixels are edited.
+   */
+  mask?: null | string | StepReference;
 };
 
 export type NanoBananaProImageGenInputWritable = {
