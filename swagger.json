@@ -96124,6 +96124,24 @@
               }
             ],
             "description": "An image to set the scene. Can't be combined with reference audio or video."
+          },
+          "suggestedDuration": {
+            "anyOf": [
+              {
+                "maximum": 360,
+                "minimum": 1,
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "The length in seconds to ask Seed Audio for, added to the prompt. Seed Audio treats it as a target, not a limit.\nThe quote is for this length and the charge never exceeds it; without it, the quote is for the six minutes Seed Audio generates at most."
           }
         },
         "additionalProperties": false,

@@ -18910,6 +18910,11 @@ export type SeedAudioGenerateInput = {
    * An image to set the scene. Can't be combined with reference audio or video.
    */
   referenceImage?: null | string;
+  /**
+   * The length in seconds to ask Seed Audio for, added to the prompt. Seed Audio treats it as a target, not a limit.
+   * The quote is for this length and the charge never exceeds it; without it, the quote is for the six minutes Seed Audio generates at most.
+   */
+  suggestedDuration?: null | number;
 };
 
 /**
@@ -40253,6 +40258,11 @@ export type SeedAudioGenerateInputWritable = {
    * An image to set the scene. Can't be combined with reference audio or video.
    */
   referenceImage?: null | string | StepReference;
+  /**
+   * The length in seconds to ask Seed Audio for, added to the prompt. Seed Audio treats it as a target, not a limit.
+   * The quote is for this length and the charge never exceeds it; without it, the quote is for the six minutes Seed Audio generates at most.
+   */
+  suggestedDuration?: null | number | StepReference;
 };
 
 /**
