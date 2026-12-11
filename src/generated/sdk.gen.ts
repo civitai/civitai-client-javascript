@@ -193,6 +193,9 @@ import type {
   InvokeMultimodalEmbeddingStepTemplateData,
   InvokeMultimodalEmbeddingStepTemplateErrors,
   InvokeMultimodalEmbeddingStepTemplateResponses,
+  InvokeMusicTaggingStepTemplateData,
+  InvokeMusicTaggingStepTemplateErrors,
+  InvokeMusicTaggingStepTemplateResponses,
   InvokeOcrStepTemplateData,
   InvokeOcrStepTemplateErrors,
   InvokeOcrStepTemplateResponses,
@@ -1405,6 +1408,25 @@ export const invokeMultimodalEmbeddingStepTemplate = <ThrowOnError extends boole
     ThrowOnError
   >({
     url: '/v2/consumer/recipes/multimodalEmbedding',
+    ...options,
+    headers: {
+      'Content-Type': 'application/json',
+      ...options?.headers,
+    },
+  });
+
+/**
+ * Tags a piece of music with Discogs genres and styles.
+ */
+export const invokeMusicTaggingStepTemplate = <ThrowOnError extends boolean = false>(
+  options?: Options<InvokeMusicTaggingStepTemplateData, ThrowOnError>
+) =>
+  (options?.client ?? client).post<
+    InvokeMusicTaggingStepTemplateResponses,
+    InvokeMusicTaggingStepTemplateErrors,
+    ThrowOnError
+  >({
+    url: '/v2/consumer/recipes/musicTagging',
     ...options,
     headers: {
       'Content-Type': 'application/json',

@@ -334,7 +334,7 @@
             "description": "Internal Server Error"
           }
         },
-        "security": [ ]
+        "security": []
       }
     },
     "/v2/consumer/blobs/blocked/{encryptedToken}": {
@@ -376,7 +376,7 @@
             }
           }
         },
-        "security": [ ]
+        "security": []
       }
     },
     "/v2/consumer/blobs/archive/{encryptedToken}": {
@@ -421,7 +421,7 @@
             }
           }
         },
-        "security": [ ]
+        "security": []
       }
     },
     "/v2/consumer/blobs/{blobId}/refresh": {
@@ -6089,6 +6089,124 @@
         }
       }
     },
+    "/v2/consumer/recipes/musicTagging": {
+      "post": {
+        "tags": [
+          "Recipes"
+        ],
+        "description": "Tags a piece of music with Discogs genres and styles.",
+        "operationId": "InvokeMusicTaggingStepTemplate",
+        "parameters": [
+          {
+            "name": "experimental",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "allowMatureContent",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "whatif",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "ephemeral",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "tier",
+            "in": "query",
+            "description": "How a workflow is paid for.",
+            "schema": {
+              "$ref": "#/components/schemas/WorkflowTier"
+            }
+          },
+          {
+            "name": "tags",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MusicTaggingInput"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MusicTaggingInput"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/MusicTaggingInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MusicTaggingOutput"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v2/consumer/recipes/ocr": {
       "post": {
         "tags": [
@@ -10274,7 +10392,7 @@
             }
           }
         },
-        "security": [ ]
+        "security": []
       }
     },
     "/v2/services/{serviceId}": {
@@ -10346,7 +10464,7 @@
             }
           }
         },
-        "security": [ ]
+        "security": []
       }
     },
     "/v2/consumer/streaming-blobs/{blobKey}": {
@@ -10434,7 +10552,7 @@
             }
           }
         },
-        "security": [ ]
+        "security": []
       },
       "get": {
         "tags": [
@@ -10476,7 +10594,7 @@
             }
           }
         },
-        "security": [ ]
+        "security": []
       }
     },
     "/v2/consumer/workflows": {
@@ -10540,7 +10658,7 @@
                               "triggerWord": "easynegative"
                             }
                           },
-                          "controlNets": [ ],
+                          "controlNets": [],
                           "prompt": "A curious cat",
                           "negativePrompt": "nsfw",
                           "scheduler": "eulerA",
@@ -10569,7 +10687,7 @@
                     ],
                     "tier": "paid",
                     "upgradeMode": "automatic",
-                    "currencies": [ ]
+                    "currencies": []
                   }
                 },
                 "LORA training": {
@@ -10623,7 +10741,7 @@
                     ],
                     "tier": "paid",
                     "upgradeMode": "automatic",
-                    "currencies": [ ]
+                    "currencies": []
                   }
                 },
                 "Comfy job": {
@@ -10736,7 +10854,7 @@
                     ],
                     "tier": "paid",
                     "upgradeMode": "automatic",
-                    "currencies": [ ]
+                    "currencies": []
                   }
                 }
               }
@@ -10763,7 +10881,7 @@
                               "triggerWord": "easynegative"
                             }
                           },
-                          "controlNets": [ ],
+                          "controlNets": [],
                           "prompt": "A curious cat",
                           "negativePrompt": "nsfw",
                           "scheduler": "eulerA",
@@ -10792,7 +10910,7 @@
                     ],
                     "tier": "paid",
                     "upgradeMode": "automatic",
-                    "currencies": [ ]
+                    "currencies": []
                   }
                 },
                 "LORA training": {
@@ -10846,7 +10964,7 @@
                     ],
                     "tier": "paid",
                     "upgradeMode": "automatic",
-                    "currencies": [ ]
+                    "currencies": []
                   }
                 },
                 "Comfy job": {
@@ -10959,7 +11077,7 @@
                     ],
                     "tier": "paid",
                     "upgradeMode": "automatic",
-                    "currencies": [ ]
+                    "currencies": []
                   }
                 }
               }
@@ -10986,7 +11104,7 @@
                               "triggerWord": "easynegative"
                             }
                           },
-                          "controlNets": [ ],
+                          "controlNets": [],
                           "prompt": "A curious cat",
                           "negativePrompt": "nsfw",
                           "scheduler": "eulerA",
@@ -11015,7 +11133,7 @@
                     ],
                     "tier": "paid",
                     "upgradeMode": "automatic",
-                    "currencies": [ ]
+                    "currencies": []
                   }
                 },
                 "LORA training": {
@@ -11069,7 +11187,7 @@
                     ],
                     "tier": "paid",
                     "upgradeMode": "automatic",
-                    "currencies": [ ]
+                    "currencies": []
                   }
                 },
                 "Comfy job": {
@@ -11182,7 +11300,7 @@
                     ],
                     "tier": "paid",
                     "upgradeMode": "automatic",
-                    "currencies": [ ]
+                    "currencies": []
                   }
                 }
               }
@@ -11230,6 +11348,16 @@
               }
             }
           },
+          "402": {
+            "description": "Payment Required",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
           "403": {
             "description": "Forbidden",
             "content": {
@@ -11250,7 +11378,8 @@
               }
             }
           }
-        }
+        },
+        "security": []
       },
       "get": {
         "tags": [
@@ -12088,7 +12217,7 @@
         "properties": {
           "label": {
             "type": "string",
-            "description": "Classification label, taken from the model's own id2label — AIorNot-SigLIP2 emits\n\"AI\"/\"Real\". Casing varies per model, so compare case-insensitively."
+            "description": "Classification label as the scanner reports it, \"AI\" or \"Real\". Casing varies per model,\nso compare case-insensitively."
           },
           "confidence": {
             "type": "number",
@@ -14056,7 +14185,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -14144,7 +14273,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the AceStepAudioStep step.",
@@ -14469,7 +14598,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -14557,7 +14686,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the AgeClassificationStep step.",
@@ -15943,7 +16072,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -16031,7 +16160,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ArchiveExtractionStep step.",
@@ -16409,7 +16538,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -16497,7 +16626,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the AudioCaptioningStep step.",
@@ -16795,7 +16924,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -16883,7 +17012,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the AudioModerationStep step.",
@@ -17008,7 +17137,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -17096,7 +17225,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the AudioPeaksStep step.",
@@ -17537,7 +17666,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -17625,7 +17754,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the BlobArchiveStep step.",
@@ -18426,7 +18555,7 @@
               "string"
             ]
           },
-          "logprobs": { }
+          "logprobs": {}
         },
         "additionalProperties": false
       },
@@ -18468,7 +18597,7 @@
               "string"
             ]
           },
-          "parameters": { },
+          "parameters": {},
           "strict": {
             "type": [
               "null",
@@ -18861,7 +18990,7 @@
                 ],
                 "additionalProperties": {
                   "anyOf": [
-                    { },
+                    {},
                     {
                       "writeOnly": true,
                       "$ref": "#/components/schemas/StepReference"
@@ -18903,7 +19032,7 @@
           },
           "tool_choice": {
             "anyOf": [
-              { },
+              {},
               {
                 "writeOnly": true,
                 "$ref": "#/components/schemas/StepReference"
@@ -18986,7 +19115,7 @@
               "string"
             ]
           },
-          "schema": { },
+          "schema": {},
           "strict": {
             "type": [
               "null",
@@ -19143,7 +19272,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -19232,7 +19361,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ChatCompletionStep step.",
@@ -28000,6 +28129,18 @@
             ],
             "type": "string"
           },
+          "vaeModel": {
+            "anyOf": [
+              {
+                "pattern": "^(?:urn:)?(?:air:)?(?:(?<ecosystem>[a-zA-Z0-9_\\-\\/]+):)?(?:(?<type>[a-zA-Z0-9_\\-\\/]+):)?(?<source>[a-zA-Z0-9_\\-\\/]+):(?<id>[a-zA-Z0-9_\\-\\/\\.]+)(?:@(?<version>[a-zA-Z0-9_\\-\\/.=,%+:]+))?(?:\\.(?<format>[a-zA-Z0-9_\\-]+))?$",
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
           "operation": {
             "enum": [
               "editImage"
@@ -28292,6 +28433,18 @@
             ],
             "type": "string"
           },
+          "vaeModel": {
+            "anyOf": [
+              {
+                "pattern": "^(?:urn:)?(?:air:)?(?:(?<ecosystem>[a-zA-Z0-9_\\-\\/]+):)?(?:(?<type>[a-zA-Z0-9_\\-\\/]+):)?(?<source>[a-zA-Z0-9_\\-\\/]+):(?<id>[a-zA-Z0-9_\\-\\/\\.]+)(?:@(?<version>[a-zA-Z0-9_\\-\\/.=,%+:]+))?(?:\\.(?<format>[a-zA-Z0-9_\\-]+))?$",
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
           "operation": {
             "enum": [
               "createImage"
@@ -28549,6 +28702,18 @@
               "turbo"
             ],
             "type": "string"
+          },
+          "vaeModel": {
+            "anyOf": [
+              {
+                "pattern": "^(?:urn:)?(?:air:)?(?:(?<ecosystem>[a-zA-Z0-9_\\-\\/]+):)?(?:(?<type>[a-zA-Z0-9_\\-\\/]+):)?(?<source>[a-zA-Z0-9_\\-\\/]+):(?<id>[a-zA-Z0-9_\\-\\/\\.]+)(?:@(?<version>[a-zA-Z0-9_\\-\\/.=,%+:]+))?(?:\\.(?<format>[a-zA-Z0-9_\\-]+))?$",
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
           },
           "operation": {
             "enum": [
@@ -37294,7 +37459,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -37383,7 +37548,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ComfyNodepackSnapshotStep step.",
@@ -40947,7 +41112,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -41035,7 +41200,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ComfyStep step.",
@@ -42570,7 +42735,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -42658,7 +42823,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ComposeMediaStep step.",
@@ -42845,7 +43010,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -42933,7 +43098,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ConvertImageStep step.",
@@ -43018,7 +43183,7 @@
           },
           "workflow": {
             "anyOf": [
-              { },
+              {},
               {
                 "writeOnly": true,
                 "$ref": "#/components/schemas/StepReference"
@@ -43213,7 +43378,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -43301,7 +43466,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the CustomComfyStep step.",
@@ -43635,7 +43800,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -43723,7 +43888,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the EchoStep step.",
@@ -52186,6 +52351,448 @@
           }
         }
       },
+      "Flux31ImageToVideoInput": {
+        "required": [
+          "engine",
+          "prompt",
+          "version",
+          "operation",
+          "image"
+        ],
+        "type": "object",
+        "properties": {
+          "engine": {
+            "enum": [
+              "flux"
+            ],
+            "type": "string"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "version": {
+            "enum": [
+              "v3.1"
+            ],
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "imageToVideo"
+            ],
+            "type": "string"
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "maximum": 20,
+                "minimum": 5,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": 5
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "enum": [
+                  "720p",
+                  "1080p",
+                  "1440p",
+                  "2160p"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "720p"
+          },
+          "aspectRatio": {
+            "anyOf": [
+              {
+                "enum": [
+                  "auto",
+                  "21:9",
+                  "2:1",
+                  "16:9",
+                  "4:3",
+                  "1:1",
+                  "3:4",
+                  "9:16",
+                  "9:21"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "auto"
+          },
+          "fast": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "FLUX 3.1 Fast: quicker and cheaper.",
+            "default": false
+          },
+          "image": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "source-image"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "The opening frame."
+          }
+        },
+        "additionalProperties": false
+      },
+      "Flux31ReferenceToVideoInput": {
+        "required": [
+          "engine",
+          "prompt",
+          "version",
+          "operation"
+        ],
+        "type": "object",
+        "properties": {
+          "engine": {
+            "enum": [
+              "flux"
+            ],
+            "type": "string"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "version": {
+            "enum": [
+              "v3.1"
+            ],
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "referenceToVideo"
+            ],
+            "type": "string"
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "maximum": 20,
+                "minimum": 5,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": 5
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "enum": [
+                  "720p",
+                  "1080p",
+                  "1440p",
+                  "2160p"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "720p"
+          },
+          "aspectRatio": {
+            "anyOf": [
+              {
+                "enum": [
+                  "auto",
+                  "21:9",
+                  "2:1",
+                  "16:9",
+                  "4:3",
+                  "1:1",
+                  "3:4",
+                  "9:16",
+                  "9:21"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "auto"
+          },
+          "fast": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "FLUX 3.1 Fast: quicker and cheaper.",
+            "default": false
+          },
+          "images": {
+            "anyOf": [
+              {
+                "maxItems": 8,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "description": "Either A URL, A DataURL or a Base64 string",
+                      "format": "source-image"
+                    },
+                    {
+                      "writeOnly": true,
+                      "$ref": "#/components/schemas/StepReference"
+                    }
+                  ]
+                }
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "referenceVideos": {
+            "anyOf": [
+              {
+                "maxItems": 8,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    {
+                      "writeOnly": true,
+                      "$ref": "#/components/schemas/StepReference"
+                    }
+                  ]
+                }
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "MP4 clips up to 50 MB each."
+          },
+          "referenceAudios": {
+            "anyOf": [
+              {
+                "maxItems": 8,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    {
+                      "writeOnly": true,
+                      "$ref": "#/components/schemas/StepReference"
+                    }
+                  ]
+                }
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "WAV, MP3, M4A, FLAC or OGG clips up to 20 MB and 60 seconds each."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Generate from, or edit, up to eight references in total. Refer to them in the prompt by type and\nposition: \"image 1\", \"video 1\", \"audio 1\". Only the first 20 seconds of each clip are used."
+      },
+      "Flux31TextToVideoInput": {
+        "required": [
+          "engine",
+          "prompt",
+          "version",
+          "operation"
+        ],
+        "type": "object",
+        "properties": {
+          "engine": {
+            "enum": [
+              "flux"
+            ],
+            "type": "string"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "version": {
+            "enum": [
+              "v3.1"
+            ],
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "textToVideo"
+            ],
+            "type": "string"
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "maximum": 20,
+                "minimum": 5,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": 5
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "enum": [
+                  "720p",
+                  "1080p",
+                  "1440p",
+                  "2160p"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "720p"
+          },
+          "aspectRatio": {
+            "anyOf": [
+              {
+                "enum": [
+                  "auto",
+                  "21:9",
+                  "2:1",
+                  "16:9",
+                  "4:3",
+                  "1:1",
+                  "3:4",
+                  "9:16",
+                  "9:21"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "auto"
+          },
+          "fast": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "FLUX 3.1 Fast: quicker and cheaper.",
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "Flux31VideoGenInput": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Flux31TextToVideoInput"
+          },
+          {
+            "$ref": "#/components/schemas/Flux31ImageToVideoInput"
+          },
+          {
+            "$ref": "#/components/schemas/Flux31ReferenceToVideoInput"
+          }
+        ],
+        "description": "FLUX 3.1 video, always with sound. Above 720p the video is generated at 720p and upscaled.",
+        "discriminator": {
+          "propertyName": "operation",
+          "mapping": {
+            "textToVideo": "#/components/schemas/Flux31TextToVideoInput",
+            "imageToVideo": "#/components/schemas/Flux31ImageToVideoInput",
+            "referenceToVideo": "#/components/schemas/Flux31ReferenceToVideoInput"
+          }
+        }
+      },
       "Flux3CreateFalImageGenInput": {
         "required": [
           "engine",
@@ -54341,6 +54948,9 @@
           },
           {
             "$ref": "#/components/schemas/Flux3MaxVideoGenInput"
+          },
+          {
+            "$ref": "#/components/schemas/Flux31VideoGenInput"
           }
         ],
         "description": "Black Forest Labs FLUX-3 video generation via FAL.",
@@ -54348,7 +54958,8 @@
           "propertyName": "version",
           "mapping": {
             "v3.0": "#/components/schemas/Flux3V3VideoGenInput",
-            "v3.0-max": "#/components/schemas/Flux3MaxVideoGenInput"
+            "v3.0-max": "#/components/schemas/Flux3MaxVideoGenInput",
+            "v3.1": "#/components/schemas/Flux31VideoGenInput"
           }
         }
       },
@@ -55024,7 +55635,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -55112,7 +55723,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the GitHubRunnerStep step.",
@@ -61125,7 +61736,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -61213,7 +61824,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ImageBackgroundRemovalStep step.",
@@ -61664,7 +62275,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -61752,7 +62363,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ImageFaceFixStep step.",
@@ -61942,7 +62553,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -62030,7 +62641,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ImageGenStep step.",
@@ -62283,7 +62894,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -62371,7 +62982,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ImageResourceTrainingStep step.",
@@ -62954,7 +63565,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -63042,7 +63653,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ImageScanningStep step.",
@@ -63197,7 +63808,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -63285,7 +63896,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ImageToSvgStep step.",
@@ -63426,7 +64037,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -63518,7 +64129,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "type": [
@@ -63723,7 +64334,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -63810,7 +64421,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ImageUpscalerStep step.",
@@ -67251,7 +67862,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -67340,7 +67951,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the LiveTextToSpeechStep step.",
@@ -67538,7 +68149,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -67626,7 +68237,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the LiveTranscriptionStep step.",
@@ -69298,7 +69909,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -69385,7 +69996,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the LyricsAlignmentStep step.",
@@ -70734,7 +71345,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -70822,7 +71433,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the MediaCaptioningStep step.",
@@ -70974,7 +71585,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -71062,7 +71673,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the MediaHashStep step.",
@@ -71383,7 +71994,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -71471,7 +72082,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the MediaRatingStep step.",
@@ -71623,7 +72234,7 @@
         "properties": {
           "fields": {
             "type": "object",
-            "additionalProperties": { },
+            "additionalProperties": {},
             "description": "The merged values, keyed by the field names of the input. Their shape follows the requested reducers."
           },
           "sourceCount": {
@@ -71767,7 +72378,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -71855,7 +72466,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the MergeStep step.",
@@ -76166,7 +76777,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -76254,7 +76865,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the MiniMaxMusic3Step step.",
@@ -76579,7 +77190,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -76667,7 +77278,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the Model3DPreviewStep step.",
@@ -76835,7 +77446,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -76923,7 +77534,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ModelAnalysisStep step.",
@@ -77070,7 +77681,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -77158,7 +77769,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ModelClamScanStep step.",
@@ -77298,7 +77909,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -77386,7 +77997,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ModelHashStep step.",
@@ -77495,7 +78106,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -77583,7 +78194,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ModelParseMetadataStep step.",
@@ -77770,7 +78381,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -77858,7 +78469,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ModelPickleScanStep step.",
@@ -77989,7 +78600,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -78077,7 +78688,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ModelQuantizationStep step.",
@@ -79041,7 +79652,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -79279,7 +79890,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the MultimodalEmbeddingStep step.",
@@ -79550,6 +80161,256 @@
             "editImage": "#/components/schemas/MuseImageEditFalImageGenInput"
           }
         }
+      },
+      "MusicTaggingGenre": {
+        "required": [
+          "name",
+          "score"
+        ],
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "score": {
+            "type": "number",
+            "description": "From 0 to 1. Scores are independent of each other and do not add up to 1.",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "MusicTaggingInput": {
+        "required": [
+          "mediaUrl"
+        ],
+        "type": "object",
+        "properties": {
+          "mediaUrl": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uri"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "The audio file to tag. URLs are imported into orchestrator blob storage before the job is queued."
+          }
+        },
+        "additionalProperties": false,
+        "x-service": {
+          "category": "audio",
+          "hosting": "internal"
+        }
+      },
+      "MusicTaggingOutput": {
+        "required": [
+          "durationSeconds",
+          "genres",
+          "styles"
+        ],
+        "type": "object",
+        "properties": {
+          "durationSeconds": {
+            "type": "number",
+            "description": "How much of the audio was scored, in seconds. Only the first 10 minutes are read.",
+            "format": "double"
+          },
+          "genres": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MusicTaggingGenre"
+            },
+            "description": "The 15 Discogs genres, each with the score of its best style, highest first."
+          },
+          "styles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MusicTaggingStyle"
+            },
+            "description": "The 10 best of the 519 Discogs styles, highest first."
+          }
+        },
+        "additionalProperties": false
+      },
+      "MusicTaggingStep": {
+        "required": [
+          "$type",
+          "metadata",
+          "name",
+          "priority",
+          "status",
+          "input"
+        ],
+        "type": "object",
+        "properties": {
+          "$type": {
+            "enum": [
+              "musicTagging"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "type": "string",
+            "description": "The name of the workflow step. Used to allow steps to refer to one another."
+          },
+          "priority": {
+            "$ref": "#/components/schemas/Priority"
+          },
+          "timeout": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-span"
+          },
+          "retries": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "status": {
+            "$ref": "#/components/schemas/WorkflowStatus"
+          },
+          "startedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "completedAt": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-time"
+          },
+          "metadata": {
+            "type": "object",
+            "additionalProperties": {}
+          },
+          "estimatedProgressRate": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "Estimated progress of this step, or null when there is no estimate (including once the step reaches a final status).",
+            "format": "double"
+          },
+          "preparation": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "description": "One resource a step is waiting on. A queued resource reports a position and no progress; one that\nis transferring reports the reverse.",
+              "$ref": "#/components/schemas/WorkflowStepPreparationResource"
+            },
+            "description": "Every resource download this step is waiting on, the one holding it back first. Only set while\nthe step is preparing."
+          },
+          "queuePosition": {
+            "description": "The step's queue position, aggregated across its jobs (worst support, fewest preceding jobs,\nearliest estimated start, latest estimated completion). Null once the step starts processing.",
+            "$ref": "#/components/schemas/WorkflowStepQueuePosition"
+          },
+          "warnings": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "description": "A non-fatal notice about a workflow step, e.g. a requested model that is scheduled for retirement.",
+              "$ref": "#/components/schemas/WorkflowStepWarning"
+            },
+            "description": "Non-fatal warnings about this step, such as a requested model that is scheduled for retirement.\nOmitted when there are none."
+          },
+          "input": {
+            "$ref": "#/components/schemas/MusicTaggingInput"
+          },
+          "output": {
+            "$ref": "#/components/schemas/MusicTaggingOutput"
+          }
+        },
+        "additionalProperties": false
+      },
+      "MusicTaggingStepTemplate": {
+        "required": [
+          "$type",
+          "input"
+        ],
+        "type": "object",
+        "properties": {
+          "$type": {
+            "enum": [
+              "musicTagging"
+            ],
+            "type": "string"
+          },
+          "name": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The name of the workflow step. Used to allow steps to refer to one another."
+          },
+          "priority": {
+            "$ref": "#/components/schemas/Priority"
+          },
+          "timeout": {
+            "type": [
+              "null",
+              "string"
+            ],
+            "format": "date-span"
+          },
+          "retries": {
+            "type": [
+              "null",
+              "integer"
+            ],
+            "format": "int32"
+          },
+          "metadata": {
+            "type": [
+              "null",
+              "object"
+            ],
+            "additionalProperties": {}
+          },
+          "input": {
+            "description": "Input for the MusicTaggingStep step.",
+            "$ref": "#/components/schemas/MusicTaggingInput"
+          }
+        },
+        "additionalProperties": false
+      },
+      "MusicTaggingStyle": {
+        "required": [
+          "genre",
+          "name",
+          "score"
+        ],
+        "type": "object",
+        "properties": {
+          "genre": {
+            "type": "string",
+            "description": "The genre the style belongs to."
+          },
+          "name": {
+            "type": "string"
+          },
+          "score": {
+            "type": "number",
+            "description": "From 0 to 1. Scores are independent of each other and do not add up to 1.",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
       },
       "MusubiImageResourceTrainingInput": {
         "required": [
@@ -80763,7 +81624,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -80850,7 +81711,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the OCRStep step.",
@@ -83818,7 +84679,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -83906,7 +84767,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the PolyGenStep step.",
@@ -84025,7 +84886,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -84113,7 +84974,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the PrepareResourceStep step.",
@@ -86687,7 +87548,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -86774,7 +87635,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the PreprocessImageStep step.",
@@ -87859,7 +88720,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -87946,7 +88807,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the PreprocessVideoStep step.",
@@ -87999,7 +88860,7 @@
             ]
           }
         },
-        "additionalProperties": { }
+        "additionalProperties": {}
       },
       "PromptEnhancementInput": {
         "required": [
@@ -88204,7 +89065,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -88292,7 +89153,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the PromptEnhancementStep step.",
@@ -88477,7 +89338,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -88565,7 +89426,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the PromptModerationStep step.",
@@ -92072,7 +92933,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -92160,7 +93021,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the QwenImageBenchStep step.",
@@ -95068,7 +95929,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -95157,7 +96018,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the SeedAudioGenStep step.",
@@ -96005,7 +96866,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -96093,7 +96954,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the ShieldstralModerationStep step.",
@@ -96481,7 +97342,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -96570,7 +97431,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the SoniloAudioGenStep step.",
@@ -96932,7 +97793,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -97020,7 +97881,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the StickerTrackStep step.",
@@ -97444,7 +98305,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -97532,7 +98393,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the TextToImageStep step.",
@@ -97642,7 +98503,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -97730,7 +98591,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the TextToSpeechStep step.",
@@ -97976,7 +98837,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -98064,7 +98925,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the TrainingStep step.",
@@ -98474,7 +99335,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -98562,7 +99423,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the TranscodeStep step.",
@@ -98733,7 +99594,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -98821,7 +99682,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the TranscriptionStep step.",
@@ -100814,7 +101675,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "tags": {
             "type": [
@@ -100853,7 +101714,7 @@
         "properties": {
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           }
         },
         "additionalProperties": false
@@ -101128,7 +101989,7 @@
             }
           }
         },
-        "additionalProperties": { }
+        "additionalProperties": {}
       },
       "ValueTupleOfDoubleAndDouble": {
         "type": "object",
@@ -101525,7 +102386,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -101613,7 +102474,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the VideoBackgroundRemovalStep step.",
@@ -101892,7 +102753,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -101980,7 +102841,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the VideoEnhancementStep step.",
@@ -102165,7 +103026,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -102253,7 +103114,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the VideoFrameExtractionStep step.",
@@ -102466,7 +103327,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -102554,7 +103415,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the VideoGenStep step.",
@@ -102682,7 +103543,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -102770,7 +103631,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the VideoInterpolationStep step.",
@@ -102890,7 +103751,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -102978,7 +103839,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the VideoMetadataStep step.",
@@ -103110,7 +103971,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -103198,7 +104059,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the VideoUpscalerStep step.",
@@ -104048,7 +104909,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -104136,7 +104997,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the WDTaggingStep step.",
@@ -110326,7 +111187,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -110413,7 +111274,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the WasmStep step.",
@@ -110848,7 +111709,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -110935,7 +111796,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the WatermarkDetectionStep step.",
@@ -111145,7 +112006,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -111233,7 +112094,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the WebScrapeStep step.",
@@ -111412,7 +112273,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -111500,7 +112361,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the WebSearchStep step.",
@@ -111583,7 +112444,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "status": {
             "$ref": "#/components/schemas/WorkflowStatus"
@@ -111611,7 +112472,7 @@
           },
           "arguments": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "steps": {
             "type": "array",
@@ -111908,14 +112769,14 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "arguments": {
             "type": [
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "createdAt": {
             "type": "string",
@@ -111977,10 +112838,10 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
-          "input": { },
-          "output": { },
+          "input": {},
+          "output": {},
           "cost": {
             "type": [
               "null",
@@ -112138,6 +112999,9 @@
             "$ref": "#/components/schemas/MultimodalEmbeddingStep"
           },
           {
+            "$ref": "#/components/schemas/MusicTaggingStep"
+          },
+          {
             "$ref": "#/components/schemas/OCRStep"
           },
           {
@@ -112273,6 +113137,7 @@
             "modelPickleScan": "#/components/schemas/ModelPickleScanStep",
             "modelQuantization": "#/components/schemas/ModelQuantizationStep",
             "multimodalEmbedding": "#/components/schemas/MultimodalEmbeddingStep",
+            "musicTagging": "#/components/schemas/MusicTaggingStep",
             "ocr": "#/components/schemas/OCRStep",
             "polyGen": "#/components/schemas/PolyGenStep",
             "prepareResource": "#/components/schemas/PrepareResourceStep",
@@ -112384,10 +113249,10 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
-          "input": { },
-          "output": { },
+          "input": {},
+          "output": {},
           "preparation": {
             "type": [
               "null",
@@ -112677,6 +113542,9 @@
             "$ref": "#/components/schemas/MultimodalEmbeddingStepTemplate"
           },
           {
+            "$ref": "#/components/schemas/MusicTaggingStepTemplate"
+          },
+          {
             "$ref": "#/components/schemas/OCRStepTemplate"
           },
           {
@@ -112812,6 +113680,7 @@
             "modelPickleScan": "#/components/schemas/ModelPickleScanStepTemplate",
             "modelQuantization": "#/components/schemas/ModelQuantizationStepTemplate",
             "multimodalEmbedding": "#/components/schemas/MultimodalEmbeddingStepTemplate",
+            "musicTagging": "#/components/schemas/MusicTaggingStepTemplate",
             "ocr": "#/components/schemas/OCRStepTemplate",
             "polyGen": "#/components/schemas/PolyGenStepTemplate",
             "prepareResource": "#/components/schemas/PrepareResourceStepTemplate",
@@ -112904,7 +113773,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "tags": {
             "maxItems": 20,
@@ -112943,7 +113812,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "nsfwLevel": {
             "description": "An optional limit in what content is safe to return",
@@ -113065,7 +113934,6 @@
           "$type",
           "asset",
           "held",
-          "holdTransaction",
           "network"
         ],
         "type": "object",
@@ -113090,10 +113958,15 @@
           },
           "held": {
             "type": "integer",
+            "description": "What the workflow may charge, in the asset's atomic units: held, or authorized on a rail that can't hold.",
             "format": "int32"
           },
           "holdTransaction": {
-            "type": "string"
+            "type": [
+              "null",
+              "string"
+            ],
+            "description": "The facilitator's hold; none on a rail that can't hold."
           },
           "charged": {
             "type": [
@@ -113114,10 +113987,18 @@
               "string"
             ],
             "description": "Why the facilitator refused the charge; the hold then goes back to the payer when it expires."
+          },
+          "unitsPerBuzz": {
+            "type": [
+              "null",
+              "number"
+            ],
+            "description": "The asset's atomic units per Buzz the workflow was priced at; payments from before rails were priced one per Buzz.",
+            "format": "double"
           }
         },
         "additionalProperties": false,
-        "description": "An x402 payment a workflow is paid with instead of Buzz: held when the workflow is submitted, and charged what the\nworkflow cost, in the asset's atomic units at one per Buzz, once it ends."
+        "description": "An x402 payment a workflow is paid with instead of Buzz: held (or, on a rail that can't hold, verified) when the\nworkflow is submitted, and charged what the workflow cost, in the asset's atomic units, once it ends."
       },
       "XGuardCustomSignalMetadata": {
         "required": [
@@ -113417,7 +114298,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -113505,7 +114386,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the XGuardModerationStep step.",
@@ -114722,7 +115603,7 @@
           },
           "metadata": {
             "type": "object",
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "estimatedProgressRate": {
             "type": [
@@ -114811,7 +115692,7 @@
               "null",
               "object"
             ],
-            "additionalProperties": { }
+            "additionalProperties": {}
           },
           "input": {
             "description": "Input for the YuE2Step step.",
@@ -116354,7 +117235,7 @@
     }
   },
   "security": [
-    { }
+    {}
   ],
   "tags": [
     {

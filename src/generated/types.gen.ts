@@ -9,8 +9,8 @@ export type ClientOptions = {
  */
 export type AiRecognitionResult = {
   /**
-   * Classification label, taken from the model's own id2label — AIorNot-SigLIP2 emits
-   * "AI"/"Real". Casing varies per model, so compare case-insensitively.
+   * Classification label as the scanner reports it, "AI" or "Real". Casing varies per model,
+   * so compare case-insensitively.
    */
   label: string;
   /**
@@ -3605,6 +3605,7 @@ export type ComfyKrea2EditImageInput = {
   imageMetadata?: null | string;
   ecosystem: 'krea2';
   model: 'edit';
+  vaeModel?: string;
   operation: 'editImage';
   prompt: string;
   negativePrompt?: null | string;
@@ -3643,6 +3644,7 @@ export type ComfyKrea2RawCreateImageGenInput = {
   imageMetadata?: null | string;
   ecosystem: 'krea2';
   model: 'raw';
+  vaeModel?: string;
   operation: 'createImage';
   prompt: string;
   negativePrompt?: null | string;
@@ -3673,6 +3675,7 @@ export type ComfyKrea2TurboCreateImageGenInput = {
   imageMetadata?: null | string;
   ecosystem: 'krea2';
   model: 'turbo';
+  vaeModel?: string;
   operation: 'createImage';
   prompt: string;
   negativePrompt?: null | string;
@@ -7939,6 +7942,79 @@ export type Flux2ProImageGenInput =
       operation: 'editImage';
     } & Flux2ProEditImageInput);
 
+export type Flux31ImageToVideoInput = {
+  engine: 'flux';
+  prompt: string;
+  version: 'v3.1';
+  operation: 'imageToVideo';
+  duration?: number;
+  resolution?: '720p' | '1080p' | '1440p' | '2160p';
+  aspectRatio?: 'auto' | '21:9' | '2:1' | '16:9' | '4:3' | '1:1' | '3:4' | '9:16' | '9:21';
+  /**
+   * FLUX 3.1 Fast: quicker and cheaper.
+   */
+  fast?: boolean;
+  /**
+   * The opening frame.
+   */
+  image: string;
+};
+
+/**
+ * Generate from, or edit, up to eight references in total. Refer to them in the prompt by type and
+ * position: "image 1", "video 1", "audio 1". Only the first 20 seconds of each clip are used.
+ */
+export type Flux31ReferenceToVideoInput = {
+  engine: 'flux';
+  prompt: string;
+  version: 'v3.1';
+  operation: 'referenceToVideo';
+  duration?: number;
+  resolution?: '720p' | '1080p' | '1440p' | '2160p';
+  aspectRatio?: 'auto' | '21:9' | '2:1' | '16:9' | '4:3' | '1:1' | '3:4' | '9:16' | '9:21';
+  /**
+   * FLUX 3.1 Fast: quicker and cheaper.
+   */
+  fast?: boolean;
+  images?: Array<string>;
+  /**
+   * MP4 clips up to 50 MB each.
+   */
+  referenceVideos?: Array<string>;
+  /**
+   * WAV, MP3, M4A, FLAC or OGG clips up to 20 MB and 60 seconds each.
+   */
+  referenceAudios?: Array<string>;
+};
+
+export type Flux31TextToVideoInput = {
+  engine: 'flux';
+  prompt: string;
+  version: 'v3.1';
+  operation: 'textToVideo';
+  duration?: number;
+  resolution?: '720p' | '1080p' | '1440p' | '2160p';
+  aspectRatio?: 'auto' | '21:9' | '2:1' | '16:9' | '4:3' | '1:1' | '3:4' | '9:16' | '9:21';
+  /**
+   * FLUX 3.1 Fast: quicker and cheaper.
+   */
+  fast?: boolean;
+};
+
+/**
+ * FLUX 3.1 video, always with sound. Above 720p the video is generated at 720p and upscaled.
+ */
+export type Flux31VideoGenInput =
+  | ({
+      operation: 'textToVideo';
+    } & Flux31TextToVideoInput)
+  | ({
+      operation: 'imageToVideo';
+    } & Flux31ImageToVideoInput)
+  | ({
+      operation: 'referenceToVideo';
+    } & Flux31ReferenceToVideoInput);
+
 export type Flux3CreateFalImageGenInput = {
   engine: 'fal';
   outputFormat?: ImageGenOutputFormat;
@@ -8435,7 +8511,10 @@ export type Flux3VideoGenInput =
     } & Flux3V3VideoGenInput)
   | ({
       version: 'v3.0-max';
-    } & Flux3MaxVideoGenInput);
+    } & Flux3MaxVideoGenInput)
+  | ({
+      version: 'v3.1';
+    } & Flux31VideoGenInput);
 
 export type FluxDevFastImageResourceTrainingInput = {
   engine: 'flux-dev-fast';
@@ -15215,6 +15294,104 @@ export type MuseImageFalImageGenInput =
   | ({
       operation: 'editImage';
     } & MuseImageEditFalImageGenInput);
+
+export type MusicTaggingGenre = {
+  name: string;
+  /**
+   * From 0 to 1. Scores are independent of each other and do not add up to 1.
+   */
+  score: number;
+};
+
+export type MusicTaggingInput = {
+  /**
+   * The audio file to tag. URLs are imported into orchestrator blob storage before the job is queued.
+   */
+  mediaUrl: string;
+};
+
+export type MusicTaggingOutput = {
+  /**
+   * How much of the audio was scored, in seconds. Only the first 10 minutes are read.
+   */
+  durationSeconds: number;
+  /**
+   * The 15 Discogs genres, each with the score of its best style, highest first.
+   */
+  genres: Array<MusicTaggingGenre>;
+  /**
+   * The 10 best of the 519 Discogs styles, highest first.
+   */
+  styles: Array<MusicTaggingStyle>;
+};
+
+export type MusicTaggingStep = {
+  $type: 'musicTagging';
+  /**
+   * The name of the workflow step. Used to allow steps to refer to one another.
+   */
+  name: string;
+  priority: Priority;
+  timeout?: null | string;
+  retries?: null | number;
+  status: WorkflowStatus;
+  startedAt?: null | string;
+  completedAt?: null | string;
+  metadata: {
+    [key: string]: unknown;
+  };
+  /**
+   * Estimated progress of this step, or null when there is no estimate (including once the step reaches a final status).
+   */
+  estimatedProgressRate?: null | number;
+  /**
+   * Every resource download this step is waiting on, the one holding it back first. Only set while
+   * the step is preparing.
+   */
+  preparation?: null | Array<WorkflowStepPreparationResource>;
+  /**
+   * The step's queue position, aggregated across its jobs (worst support, fewest preceding jobs,
+   * earliest estimated start, latest estimated completion). Null once the step starts processing.
+   */
+  queuePosition?: WorkflowStepQueuePosition;
+  /**
+   * Non-fatal warnings about this step, such as a requested model that is scheduled for retirement.
+   * Omitted when there are none.
+   */
+  warnings?: null | Array<WorkflowStepWarning>;
+  input: MusicTaggingInput;
+  output?: MusicTaggingOutput;
+};
+
+export type MusicTaggingStepTemplate = {
+  $type: 'musicTagging';
+  /**
+   * The name of the workflow step. Used to allow steps to refer to one another.
+   */
+  name?: null | string;
+  priority?: Priority;
+  timeout?: null | string;
+  retries?: null | number;
+  metadata?: null | {
+    [key: string]: unknown;
+  };
+  /**
+   * Input for the MusicTaggingStep step.
+   */
+  input: MusicTaggingInput;
+};
+
+export type MusicTaggingStyle = {
+  /**
+   * The genre the style belongs to.
+   */
+  genre: string;
+  name: string;
+  /**
+   * From 0 to 1. Scores are independent of each other and do not add up to 1.
+   */
+  score: number;
+};
 
 export type MusubiImageResourceTrainingInput = {
   engine: 'musubi';
@@ -22778,6 +22955,9 @@ export type WorkflowStep =
       $type: 'multimodalEmbedding';
     } & MultimodalEmbeddingStep)
   | ({
+      $type: 'musicTagging';
+    } & MusicTaggingStep)
+  | ({
       $type: 'ocr';
     } & OcrStep)
   | ({
@@ -23068,6 +23248,9 @@ export type WorkflowStepTemplate =
       $type: 'multimodalEmbedding';
     } & MultimodalEmbeddingStepTemplate)
   | ({
+      $type: 'musicTagging';
+    } & MusicTaggingStepTemplate)
+  | ({
       $type: 'ocr';
     } & OcrStepTemplate)
   | ({
@@ -23293,22 +23476,32 @@ export const WorkflowWaitUntil = { COMPLETION: 'completion', CHANGE: 'change' } 
 export type WorkflowWaitUntil = (typeof WorkflowWaitUntil)[keyof typeof WorkflowWaitUntil];
 
 /**
- * An x402 payment a workflow is paid with instead of Buzz: held when the workflow is submitted, and charged what the
- * workflow cost, in the asset's atomic units at one per Buzz, once it ends.
+ * An x402 payment a workflow is paid with instead of Buzz: held (or, on a rail that can't hold, verified) when the
+ * workflow is submitted, and charged what the workflow cost, in the asset's atomic units, once it ends.
  */
 export type X402Payment = {
   $type: 'x402';
   network: string;
   asset: string;
   payer?: null | string;
+  /**
+   * What the workflow may charge, in the asset's atomic units: held, or authorized on a rail that can't hold.
+   */
   held: number;
-  holdTransaction: string;
+  /**
+   * The facilitator's hold; none on a rail that can't hold.
+   */
+  holdTransaction?: null | string;
   charged?: null | number;
   chargeTransaction?: null | string;
   /**
    * Why the facilitator refused the charge; the hold then goes back to the payer when it expires.
    */
   chargeError?: null | string;
+  /**
+   * The asset's atomic units per Buzz the workflow was priced at; payments from before rails were priced one per Buzz.
+   */
+  unitsPerBuzz?: null | number;
 };
 
 export type XGuardCustomSignalMetadata = {
@@ -27102,6 +27295,7 @@ export type ComfyKrea2EditImageInputWritable = {
   imageMetadata?: null | string | StepReference;
   ecosystem: 'krea2';
   model: 'edit';
+  vaeModel?: string | StepReference;
   operation: 'editImage';
   prompt: string | StepReference;
   negativePrompt?: null | string | StepReference;
@@ -27142,6 +27336,7 @@ export type ComfyKrea2RawCreateImageGenInputWritable = {
   imageMetadata?: null | string | StepReference;
   ecosystem: 'krea2';
   model: 'raw';
+  vaeModel?: string | StepReference;
   operation: 'createImage';
   prompt: string | StepReference;
   negativePrompt?: null | string | StepReference;
@@ -27174,6 +27369,7 @@ export type ComfyKrea2TurboCreateImageGenInputWritable = {
   imageMetadata?: null | string | StepReference;
   ecosystem: 'krea2';
   model: 'turbo';
+  vaeModel?: string | StepReference;
   operation: 'createImage';
   prompt: string | StepReference;
   negativePrompt?: null | string | StepReference;
@@ -31137,6 +31333,109 @@ export type Flux2ProImageGenInputWritable =
       operation: 'editImage';
     } & Flux2ProEditImageInputWritable);
 
+export type Flux31ImageToVideoInputWritable = {
+  engine: 'flux';
+  prompt: string | StepReference;
+  version: 'v3.1';
+  operation: 'imageToVideo';
+  duration?: number | StepReference;
+  resolution?: '720p' | '1080p' | '1440p' | '2160p' | StepReference;
+  aspectRatio?:
+    | 'auto'
+    | '21:9'
+    | '2:1'
+    | '16:9'
+    | '4:3'
+    | '1:1'
+    | '3:4'
+    | '9:16'
+    | '9:21'
+    | StepReference;
+  /**
+   * FLUX 3.1 Fast: quicker and cheaper.
+   */
+  fast?: boolean | StepReference;
+  /**
+   * The opening frame.
+   */
+  image: string | StepReference;
+};
+
+/**
+ * Generate from, or edit, up to eight references in total. Refer to them in the prompt by type and
+ * position: "image 1", "video 1", "audio 1". Only the first 20 seconds of each clip are used.
+ */
+export type Flux31ReferenceToVideoInputWritable = {
+  engine: 'flux';
+  prompt: string | StepReference;
+  version: 'v3.1';
+  operation: 'referenceToVideo';
+  duration?: number | StepReference;
+  resolution?: '720p' | '1080p' | '1440p' | '2160p' | StepReference;
+  aspectRatio?:
+    | 'auto'
+    | '21:9'
+    | '2:1'
+    | '16:9'
+    | '4:3'
+    | '1:1'
+    | '3:4'
+    | '9:16'
+    | '9:21'
+    | StepReference;
+  /**
+   * FLUX 3.1 Fast: quicker and cheaper.
+   */
+  fast?: boolean | StepReference;
+  images?: Array<string | StepReference> | StepReference;
+  /**
+   * MP4 clips up to 50 MB each.
+   */
+  referenceVideos?: Array<string | StepReference> | StepReference;
+  /**
+   * WAV, MP3, M4A, FLAC or OGG clips up to 20 MB and 60 seconds each.
+   */
+  referenceAudios?: Array<string | StepReference> | StepReference;
+};
+
+export type Flux31TextToVideoInputWritable = {
+  engine: 'flux';
+  prompt: string | StepReference;
+  version: 'v3.1';
+  operation: 'textToVideo';
+  duration?: number | StepReference;
+  resolution?: '720p' | '1080p' | '1440p' | '2160p' | StepReference;
+  aspectRatio?:
+    | 'auto'
+    | '21:9'
+    | '2:1'
+    | '16:9'
+    | '4:3'
+    | '1:1'
+    | '3:4'
+    | '9:16'
+    | '9:21'
+    | StepReference;
+  /**
+   * FLUX 3.1 Fast: quicker and cheaper.
+   */
+  fast?: boolean | StepReference;
+};
+
+/**
+ * FLUX 3.1 video, always with sound. Above 720p the video is generated at 720p and upscaled.
+ */
+export type Flux31VideoGenInputWritable =
+  | ({
+      operation: 'textToVideo';
+    } & Flux31TextToVideoInputWritable)
+  | ({
+      operation: 'imageToVideo';
+    } & Flux31ImageToVideoInputWritable)
+  | ({
+      operation: 'referenceToVideo';
+    } & Flux31ReferenceToVideoInputWritable);
+
 export type Flux3CreateFalImageGenInputWritable = {
   engine: 'fal';
   outputFormat?: ImageGenOutputFormat | StepReference;
@@ -31607,7 +31906,10 @@ export type Flux3VideoGenInputWritable =
     } & Flux3V3VideoGenInputWritable)
   | ({
       version: 'v3.0-max';
-    } & Flux3MaxVideoGenInputWritable);
+    } & Flux3MaxVideoGenInputWritable)
+  | ({
+      version: 'v3.1';
+    } & Flux31VideoGenInputWritable);
 
 export type FluxDevFastImageResourceTrainingInputWritable = {
   engine: 'flux-dev-fast';
@@ -36841,6 +37143,69 @@ export type MuseImageFalImageGenInputWritable =
   | ({
       operation: 'editImage';
     } & MuseImageEditFalImageGenInputWritable);
+
+export type MusicTaggingInputWritable = {
+  /**
+   * The audio file to tag. URLs are imported into orchestrator blob storage before the job is queued.
+   */
+  mediaUrl: string | StepReference;
+};
+
+export type MusicTaggingStepWritable = {
+  $type: 'musicTagging';
+  /**
+   * The name of the workflow step. Used to allow steps to refer to one another.
+   */
+  name: string;
+  priority: Priority;
+  timeout?: null | string;
+  retries?: null | number;
+  status: WorkflowStatus;
+  startedAt?: null | string;
+  completedAt?: null | string;
+  metadata: {
+    [key: string]: unknown;
+  };
+  /**
+   * Estimated progress of this step, or null when there is no estimate (including once the step reaches a final status).
+   */
+  estimatedProgressRate?: null | number;
+  /**
+   * Every resource download this step is waiting on, the one holding it back first. Only set while
+   * the step is preparing.
+   */
+  preparation?: null | Array<WorkflowStepPreparationResource>;
+  /**
+   * The step's queue position, aggregated across its jobs (worst support, fewest preceding jobs,
+   * earliest estimated start, latest estimated completion). Null once the step starts processing.
+   */
+  queuePosition?: WorkflowStepQueuePosition;
+  /**
+   * Non-fatal warnings about this step, such as a requested model that is scheduled for retirement.
+   * Omitted when there are none.
+   */
+  warnings?: null | Array<WorkflowStepWarning>;
+  input: MusicTaggingInputWritable;
+  output?: MusicTaggingOutput;
+};
+
+export type MusicTaggingStepTemplateWritable = {
+  $type: 'musicTagging';
+  /**
+   * The name of the workflow step. Used to allow steps to refer to one another.
+   */
+  name?: null | string;
+  priority?: Priority;
+  timeout?: null | string;
+  retries?: null | number;
+  metadata?: null | {
+    [key: string]: unknown;
+  };
+  /**
+   * Input for the MusicTaggingStep step.
+   */
+  input: MusicTaggingInputWritable;
+};
 
 export type MusubiImageResourceTrainingInputWritable = {
   engine: 'musubi';
@@ -42973,6 +43338,9 @@ export type WorkflowStepWritable =
       $type: 'multimodalEmbedding';
     } & MultimodalEmbeddingStepWritable)
   | ({
+      $type: 'musicTagging';
+    } & MusicTaggingStepWritable)
+  | ({
       $type: 'ocr';
     } & OcrStepWritable)
   | ({
@@ -43209,6 +43577,9 @@ export type WorkflowStepTemplateWritable =
   | ({
       $type: 'multimodalEmbedding';
     } & MultimodalEmbeddingStepTemplateWritable)
+  | ({
+      $type: 'musicTagging';
+    } & MusicTaggingStepTemplateWritable)
   | ({
       $type: 'ocr';
     } & OcrStepTemplateWritable)
@@ -46620,6 +46991,51 @@ export type InvokeMultimodalEmbeddingStepTemplateResponses = {
 export type InvokeMultimodalEmbeddingStepTemplateResponse =
   InvokeMultimodalEmbeddingStepTemplateResponses[keyof InvokeMultimodalEmbeddingStepTemplateResponses];
 
+export type InvokeMusicTaggingStepTemplateData = {
+  body?: MusicTaggingInputWritable;
+  path?: never;
+  query?: {
+    experimental?: boolean;
+    allowMatureContent?: boolean;
+    whatif?: boolean;
+    ephemeral?: boolean;
+    /**
+     * How a workflow is paid for.
+     */
+    tier?: WorkflowTier;
+    tags?: Array<string>;
+  };
+  url: '/v2/consumer/recipes/musicTagging';
+};
+
+export type InvokeMusicTaggingStepTemplateErrors = {
+  /**
+   * Bad Request
+   */
+  400: ProblemDetails;
+  /**
+   * Unauthorized
+   */
+  401: ProblemDetails;
+  /**
+   * Forbidden
+   */
+  403: ProblemDetails;
+};
+
+export type InvokeMusicTaggingStepTemplateError =
+  InvokeMusicTaggingStepTemplateErrors[keyof InvokeMusicTaggingStepTemplateErrors];
+
+export type InvokeMusicTaggingStepTemplateResponses = {
+  /**
+   * OK
+   */
+  200: MusicTaggingOutput;
+};
+
+export type InvokeMusicTaggingStepTemplateResponse =
+  InvokeMusicTaggingStepTemplateResponses[keyof InvokeMusicTaggingStepTemplateResponses];
+
 export type InvokeOcrStepTemplateData = {
   body?: OcrInputWritable;
   path?: never;
@@ -48478,6 +48894,10 @@ export type SubmitWorkflowErrors = {
    * Unauthorized
    */
   401: ProblemDetails;
+  /**
+   * Payment Required
+   */
+  402: ProblemDetails;
   /**
    * Forbidden
    */

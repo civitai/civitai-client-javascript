@@ -50,6 +50,7 @@ export const services = {
   ModelPickleScanInput: ['model', 'internal', 'modelPickleScan'],
   ModelQuantizationInput: ['model', 'internal', 'modelQuantization'],
   MultimodalEmbeddingStepInput: ['text', 'internal', 'multimodalEmbedding'],
+  MusicTaggingInput: ['audio', 'internal', 'musicTagging'],
   OCRInput: ['text', 'internal', 'ocr'],
   PrepareResourceInput: ['utility', 'internal', 'prepareResource'],
   PromptEnhancementInput: ['text', 'perRequest', 'promptEnhancement'],
