@@ -3078,9 +3078,9 @@ export type ComfyFlux2KleinCreateImageInput = {
     [key: string]: number;
   };
   /**
-   * Klein model variant. Both 9b and 9b-kv always use the 9B KV checkpoint and reference-image caching. 4B and Base variants use their original checkpoints.
+   * Klein model variant. 9B runs only through the flux2 engine, on FAL.
    */
-  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base' | '9b-kv';
+  modelVersion?: '4b' | '4b-base';
 };
 
 export type ComfyFlux2KleinEditImageInput = {
@@ -3106,12 +3106,9 @@ export type ComfyFlux2KleinEditImageInput = {
     [key: string]: number;
   };
   /**
-   * Klein model variant. Both 9b and 9b-kv always use the 9B KV checkpoint and reference-image caching. 4B and Base variants use their original checkpoints.
+   * Klein model variant. 9B runs only through the flux2 engine, on FAL.
    */
-  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base' | '9b-kv';
-  /**
-   * Up to seven reference images, or four for the 9b and 9b-kv variants.
-   */
+  modelVersion?: '4b' | '4b-base';
   images?: Array<string>;
 };
 
@@ -3149,9 +3146,9 @@ export type ComfyFlux2KleinVariantImageGenInput = {
     [key: string]: number;
   };
   /**
-   * Klein model variant. Both 9b and 9b-kv always use the 9B KV checkpoint and reference-image caching. 4B and Base variants use their original checkpoints.
+   * Klein model variant. 9B runs only through the flux2 engine, on FAL.
    */
-  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base' | '9b-kv';
+  modelVersion?: '4b' | '4b-base';
   /**
    * Either A URL, A DataURL or a Base64 string
    */
@@ -6537,7 +6534,10 @@ export type FalImageGenInput =
     } & Ideogram46FalImageGenInput)
   | ({
       model: 'flux3';
-    } & Flux3FalImageGenInput);
+    } & Flux3FalImageGenInput)
+  | ({
+      model: 'flux3Klein';
+    } & Flux3KleinFalImageGenInput);
 
 export type FalPolyGenInput =
   | ({
@@ -7723,7 +7723,10 @@ export type Flux2KleinCreateImageInput = {
   loras?: {
     [key: string]: number;
   };
-  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base' | '9b-kv';
+  /**
+   * 4B runs on our own workers. 9B runs on FAL: its license bars our own hardware.
+   */
+  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base';
 };
 
 export type Flux2KleinEditImageInput = {
@@ -7749,9 +7752,12 @@ export type Flux2KleinEditImageInput = {
   loras?: {
     [key: string]: number;
   };
-  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base' | '9b-kv';
   /**
-   * Up to seven reference images, or four for the 9b-kv variant.
+   * 4B runs on our own workers. 9B runs on FAL: its license bars our own hardware.
+   */
+  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base';
+  /**
+   * Up to seven reference images, or four for the 9B variants.
    */
   images?: Array<string>;
 };
@@ -7786,7 +7792,10 @@ export type Flux2KleinSdCppCreateImageInput = {
   loras?: {
     [key: string]: number;
   };
-  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base';
+  /**
+   * Klein model variant. 9B runs only through the flux2 engine, on FAL.
+   */
+  modelVersion?: '4b' | '4b-base';
 };
 
 export type Flux2KleinSdCppEditImageInput = {
@@ -7811,7 +7820,10 @@ export type Flux2KleinSdCppEditImageInput = {
   loras?: {
     [key: string]: number;
   };
-  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base';
+  /**
+   * Klein model variant. 9B runs only through the flux2 engine, on FAL.
+   */
+  modelVersion?: '4b' | '4b-base';
   images?: Array<string>;
 };
 
@@ -7848,7 +7860,10 @@ export type Flux2KleinSdCppVariantImageGenInput = {
   loras?: {
     [key: string]: number;
   };
-  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base';
+  /**
+   * Klein model variant. 9B runs only through the flux2 engine, on FAL.
+   */
+  modelVersion?: '4b' | '4b-base';
   /**
    * Either A URL, A DataURL or a Base64 string
    */
@@ -8249,6 +8264,90 @@ export type Flux3KleinAiToolkitTrainingInput = {
    */
   readonly maxBatchSize: number;
 };
+
+export type Flux3KleinCreateFalImageGenInput = {
+  engine: 'fal';
+  outputFormat?: ImageGenOutputFormat;
+  /**
+   * External metadata that will be stored with the image
+   */
+  imageMetadata?: null | string;
+  model: 'flux3Klein';
+  operation: 'createImage';
+  prompt: string;
+  /**
+   * Base only.
+   */
+  negativePrompt?: null | string;
+  width?: number;
+  height?: number;
+  seed?: null | number;
+  quantity?: number;
+  modelVersion?: 'distilled' | 'base';
+  /**
+   * Base only.
+   */
+  steps?: number;
+  /**
+   * Base only.
+   */
+  cfgScale?: number;
+  /**
+   * Up to three FLUX.3 Klein LoRAs.
+   */
+  loras?: {
+    [key: string]: number;
+  };
+  enhancePrompt?: boolean;
+};
+
+export type Flux3KleinEditFalImageGenInput = {
+  engine: 'fal';
+  outputFormat?: ImageGenOutputFormat;
+  /**
+   * External metadata that will be stored with the image
+   */
+  imageMetadata?: null | string;
+  model: 'flux3Klein';
+  operation: 'editImage';
+  prompt: string;
+  /**
+   * Base only.
+   */
+  negativePrompt?: null | string;
+  width?: number;
+  height?: number;
+  seed?: null | number;
+  quantity?: number;
+  modelVersion?: 'distilled' | 'base';
+  /**
+   * Base only.
+   */
+  steps?: number;
+  /**
+   * Base only.
+   */
+  cfgScale?: number;
+  /**
+   * Up to three FLUX.3 Klein LoRAs.
+   */
+  loras?: {
+    [key: string]: number;
+  };
+  enhancePrompt?: boolean;
+  images: Array<string>;
+};
+
+/**
+ * FLUX.3 Klein on FAL. Its license bars running it on our own hardware.
+ */
+export type Flux3KleinFalImageGenInput =
+  | ({
+      operation: 'createImage';
+    } & Flux3KleinCreateFalImageGenInput)
+  | ({
+      operation: 'editImage';
+    } & Flux3KleinEditFalImageGenInput);
 
 export type Flux3MaxImageToVideoInput = {
   engine: 'flux';
@@ -19765,6 +19864,10 @@ export type TrainingOutput = {
    * training carry a model with `available: false` and no samples yet.
    */
   epochs: Array<TrainingOutputEpochResult>;
+  /**
+   * Why the training failed, when the worker gave a reason that is safe to show.
+   */
+  errors?: null | Array<string>;
 };
 
 export type TrainingOutputEpochResult = {
@@ -26747,9 +26850,9 @@ export type ComfyFlux2KleinCreateImageInputWritable = {
       }
     | StepReference;
   /**
-   * Klein model variant. Both 9b and 9b-kv always use the 9B KV checkpoint and reference-image caching. 4B and Base variants use their original checkpoints.
+   * Klein model variant. 9B runs only through the flux2 engine, on FAL.
    */
-  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base' | '9b-kv' | StepReference;
+  modelVersion?: '4b' | '4b-base' | StepReference;
 };
 
 export type ComfyFlux2KleinEditImageInputWritable = {
@@ -26777,12 +26880,9 @@ export type ComfyFlux2KleinEditImageInputWritable = {
       }
     | StepReference;
   /**
-   * Klein model variant. Both 9b and 9b-kv always use the 9B KV checkpoint and reference-image caching. 4B and Base variants use their original checkpoints.
+   * Klein model variant. 9B runs only through the flux2 engine, on FAL.
    */
-  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base' | '9b-kv' | StepReference;
-  /**
-   * Up to seven reference images, or four for the 9b and 9b-kv variants.
-   */
+  modelVersion?: '4b' | '4b-base' | StepReference;
   images?: Array<string | StepReference> | StepReference;
 };
 
@@ -26822,9 +26922,9 @@ export type ComfyFlux2KleinVariantImageGenInputWritable = {
       }
     | StepReference;
   /**
-   * Klein model variant. Both 9b and 9b-kv always use the 9B KV checkpoint and reference-image caching. 4B and Base variants use their original checkpoints.
+   * Klein model variant. 9B runs only through the flux2 engine, on FAL.
    */
-  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base' | '9b-kv' | StepReference;
+  modelVersion?: '4b' | '4b-base' | StepReference;
   /**
    * Either A URL, A DataURL or a Base64 string
    */
@@ -29961,7 +30061,10 @@ export type FalImageGenInputWritable =
     } & Ideogram46FalImageGenInputWritable)
   | ({
       model: 'flux3';
-    } & Flux3FalImageGenInputWritable);
+    } & Flux3FalImageGenInputWritable)
+  | ({
+      model: 'flux3Klein';
+    } & Flux3KleinFalImageGenInputWritable);
 
 export type FalPolyGenInputWritable =
   | ({
@@ -31111,7 +31214,10 @@ export type Flux2KleinCreateImageInputWritable = {
         [key: string]: number | StepReference;
       }
     | StepReference;
-  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base' | '9b-kv' | StepReference;
+  /**
+   * 4B runs on our own workers. 9B runs on FAL: its license bars our own hardware.
+   */
+  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base' | StepReference;
 };
 
 export type Flux2KleinEditImageInputWritable = {
@@ -31139,9 +31245,12 @@ export type Flux2KleinEditImageInputWritable = {
         [key: string]: number | StepReference;
       }
     | StepReference;
-  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base' | '9b-kv' | StepReference;
   /**
-   * Up to seven reference images, or four for the 9b-kv variant.
+   * 4B runs on our own workers. 9B runs on FAL: its license bars our own hardware.
+   */
+  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base' | StepReference;
+  /**
+   * Up to seven reference images, or four for the 9B variants.
    */
   images?: Array<string | StepReference> | StepReference;
 };
@@ -31178,7 +31287,10 @@ export type Flux2KleinSdCppCreateImageInputWritable = {
         [key: string]: number | StepReference;
       }
     | StepReference;
-  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base' | StepReference;
+  /**
+   * Klein model variant. 9B runs only through the flux2 engine, on FAL.
+   */
+  modelVersion?: '4b' | '4b-base' | StepReference;
 };
 
 export type Flux2KleinSdCppEditImageInputWritable = {
@@ -31205,7 +31317,10 @@ export type Flux2KleinSdCppEditImageInputWritable = {
         [key: string]: number | StepReference;
       }
     | StepReference;
-  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base' | StepReference;
+  /**
+   * Klein model variant. 9B runs only through the flux2 engine, on FAL.
+   */
+  modelVersion?: '4b' | '4b-base' | StepReference;
   images?: Array<string | StepReference> | StepReference;
 };
 
@@ -31244,7 +31359,10 @@ export type Flux2KleinSdCppVariantImageGenInputWritable = {
         [key: string]: number | StepReference;
       }
     | StepReference;
-  modelVersion?: '4b' | '4b-base' | '9b' | '9b-base' | StepReference;
+  /**
+   * Klein model variant. 9B runs only through the flux2 engine, on FAL.
+   */
+  modelVersion?: '4b' | '4b-base' | StepReference;
   /**
    * Either A URL, A DataURL or a Base64 string
    */
@@ -31649,6 +31767,94 @@ export type Flux3KleinAiToolkitTrainingInputWritable = {
    */
   trace: TrainingTraceMode | StepReference;
 };
+
+export type Flux3KleinCreateFalImageGenInputWritable = {
+  engine: 'fal';
+  outputFormat?: ImageGenOutputFormat | StepReference;
+  /**
+   * External metadata that will be stored with the image
+   */
+  imageMetadata?: null | string | StepReference;
+  model: 'flux3Klein';
+  operation: 'createImage';
+  prompt: string | StepReference;
+  /**
+   * Base only.
+   */
+  negativePrompt?: null | string | StepReference;
+  width?: number | StepReference;
+  height?: number | StepReference;
+  seed?: null | number | StepReference;
+  quantity?: number | StepReference;
+  modelVersion?: 'distilled' | 'base' | StepReference;
+  /**
+   * Base only.
+   */
+  steps?: number | StepReference;
+  /**
+   * Base only.
+   */
+  cfgScale?: number | StepReference;
+  /**
+   * Up to three FLUX.3 Klein LoRAs.
+   */
+  loras?:
+    | {
+        [key: string]: number | StepReference;
+      }
+    | StepReference;
+  enhancePrompt?: boolean | StepReference;
+};
+
+export type Flux3KleinEditFalImageGenInputWritable = {
+  engine: 'fal';
+  outputFormat?: ImageGenOutputFormat | StepReference;
+  /**
+   * External metadata that will be stored with the image
+   */
+  imageMetadata?: null | string | StepReference;
+  model: 'flux3Klein';
+  operation: 'editImage';
+  prompt: string | StepReference;
+  /**
+   * Base only.
+   */
+  negativePrompt?: null | string | StepReference;
+  width?: number | StepReference;
+  height?: number | StepReference;
+  seed?: null | number | StepReference;
+  quantity?: number | StepReference;
+  modelVersion?: 'distilled' | 'base' | StepReference;
+  /**
+   * Base only.
+   */
+  steps?: number | StepReference;
+  /**
+   * Base only.
+   */
+  cfgScale?: number | StepReference;
+  /**
+   * Up to three FLUX.3 Klein LoRAs.
+   */
+  loras?:
+    | {
+        [key: string]: number | StepReference;
+      }
+    | StepReference;
+  enhancePrompt?: boolean | StepReference;
+  images: Array<string | StepReference> | StepReference;
+};
+
+/**
+ * FLUX.3 Klein on FAL. Its license bars running it on our own hardware.
+ */
+export type Flux3KleinFalImageGenInputWritable =
+  | ({
+      operation: 'createImage';
+    } & Flux3KleinCreateFalImageGenInputWritable)
+  | ({
+      operation: 'editImage';
+    } & Flux3KleinEditFalImageGenInputWritable);
 
 export type Flux3MaxImageToVideoInputWritable = {
   engine: 'flux';

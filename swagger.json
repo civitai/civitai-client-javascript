@@ -24723,10 +24723,7 @@
               {
                 "enum": [
                   "4b",
-                  "4b-base",
-                  "9b",
-                  "9b-base",
-                  "9b-kv"
+                  "4b-base"
                 ],
                 "type": "string"
               },
@@ -24735,7 +24732,7 @@
                 "$ref": "#/components/schemas/StepReference"
               }
             ],
-            "description": "Klein model variant. Both 9b and 9b-kv always use the 9B KV checkpoint and reference-image caching. 4B and Base variants use their original checkpoints.",
+            "description": "Klein model variant. 9B runs only through the flux2 engine, on FAL.",
             "default": "4b"
           }
         },
@@ -24964,10 +24961,7 @@
               {
                 "enum": [
                   "4b",
-                  "4b-base",
-                  "9b",
-                  "9b-base",
-                  "9b-kv"
+                  "4b-base"
                 ],
                 "type": "string"
               },
@@ -24976,7 +24970,7 @@
                 "$ref": "#/components/schemas/StepReference"
               }
             ],
-            "description": "Klein model variant. Both 9b and 9b-kv always use the 9B KV checkpoint and reference-image caching. 4B and Base variants use their original checkpoints.",
+            "description": "Klein model variant. 9B runs only through the flux2 engine, on FAL.",
             "default": "4b"
           },
           "images": {
@@ -25002,8 +24996,7 @@
                 "writeOnly": true,
                 "$ref": "#/components/schemas/StepReference"
               }
-            ],
-            "description": "Up to seven reference images, or four for the 9b and 9b-kv variants."
+            ]
           }
         },
         "additionalProperties": false
@@ -25253,10 +25246,7 @@
               {
                 "enum": [
                   "4b",
-                  "4b-base",
-                  "9b",
-                  "9b-base",
-                  "9b-kv"
+                  "4b-base"
                 ],
                 "type": "string"
               },
@@ -25265,7 +25255,7 @@
                 "$ref": "#/components/schemas/StepReference"
               }
             ],
-            "description": "Klein model variant. Both 9b and 9b-kv always use the 9B KV checkpoint and reference-image caching. 4B and Base variants use their original checkpoints.",
+            "description": "Klein model variant. 9B runs only through the flux2 engine, on FAL.",
             "default": "4b"
           },
           "image": {
@@ -44540,6 +44530,9 @@
           },
           {
             "$ref": "#/components/schemas/Flux3FalImageGenInput"
+          },
+          {
+            "$ref": "#/components/schemas/Flux3KleinFalImageGenInput"
           }
         ],
         "discriminator": {
@@ -44552,7 +44545,8 @@
             "museImage": "#/components/schemas/MuseImageFalImageGenInput",
             "ideogram45": "#/components/schemas/Ideogram45FalImageGenInput",
             "ideogram46": "#/components/schemas/Ideogram46FalImageGenInput",
-            "flux3": "#/components/schemas/Flux3FalImageGenInput"
+            "flux3": "#/components/schemas/Flux3FalImageGenInput",
+            "flux3Klein": "#/components/schemas/Flux3KleinFalImageGenInput"
           }
         }
       },
@@ -50614,8 +50608,7 @@
                   "4b",
                   "4b-base",
                   "9b",
-                  "9b-base",
-                  "9b-kv"
+                  "9b-base"
                 ],
                 "type": "string"
               },
@@ -50624,6 +50617,7 @@
                 "$ref": "#/components/schemas/StepReference"
               }
             ],
+            "description": "4B runs on our own workers. 9B runs on FAL: its license bars our own hardware.",
             "default": "4b"
           }
         },
@@ -50863,8 +50857,7 @@
                   "4b",
                   "4b-base",
                   "9b",
-                  "9b-base",
-                  "9b-kv"
+                  "9b-base"
                 ],
                 "type": "string"
               },
@@ -50873,6 +50866,7 @@
                 "$ref": "#/components/schemas/StepReference"
               }
             ],
+            "description": "4B runs on our own workers. 9B runs on FAL: its license bars our own hardware.",
             "default": "4b"
           },
           "images": {
@@ -50899,7 +50893,7 @@
                 "$ref": "#/components/schemas/StepReference"
               }
             ],
-            "description": "Up to seven reference images, or four for the 9b-kv variant."
+            "description": "Up to seven reference images, or four for the 9B variants."
           }
         },
         "additionalProperties": false
@@ -51144,9 +51138,7 @@
               {
                 "enum": [
                   "4b",
-                  "4b-base",
-                  "9b",
-                  "9b-base"
+                  "4b-base"
                 ],
                 "type": "string"
               },
@@ -51155,6 +51147,7 @@
                 "$ref": "#/components/schemas/StepReference"
               }
             ],
+            "description": "Klein model variant. 9B runs only through the flux2 engine, on FAL.",
             "default": "4b"
           }
         },
@@ -51383,9 +51376,7 @@
               {
                 "enum": [
                   "4b",
-                  "4b-base",
-                  "9b",
-                  "9b-base"
+                  "4b-base"
                 ],
                 "type": "string"
               },
@@ -51394,6 +51385,7 @@
                 "$ref": "#/components/schemas/StepReference"
               }
             ],
+            "description": "Klein model variant. 9B runs only through the flux2 engine, on FAL.",
             "default": "4b"
           },
           "images": {
@@ -51669,9 +51661,7 @@
               {
                 "enum": [
                   "4b",
-                  "4b-base",
-                  "9b",
-                  "9b-base"
+                  "4b-base"
                 ],
                 "type": "string"
               },
@@ -51680,6 +51670,7 @@
                 "$ref": "#/components/schemas/StepReference"
               }
             ],
+            "description": "Klein model variant. 9B runs only through the flux2 engine, on FAL.",
             "default": "4b"
           },
           "image": {
@@ -53647,6 +53638,513 @@
           }
         },
         "additionalProperties": false
+      },
+      "Flux3KleinCreateFalImageGenInput": {
+        "required": [
+          "engine",
+          "model",
+          "operation",
+          "prompt"
+        ],
+        "type": "object",
+        "properties": {
+          "engine": {
+            "enum": [
+              "fal"
+            ],
+            "type": "string"
+          },
+          "outputFormat": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageGenOutputFormat"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "jpeg"
+          },
+          "imageMetadata": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "External metadata that will be stored with the image"
+          },
+          "model": {
+            "enum": [
+              "flux3Klein"
+            ],
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "createImage"
+            ],
+            "type": "string"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "maxLength": 10000,
+                "minLength": 0,
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "negativePrompt": {
+            "anyOf": [
+              {
+                "maxLength": 10000,
+                "minLength": 0,
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Base only."
+          },
+          "width": {
+            "anyOf": [
+              {
+                "maximum": 2048,
+                "minimum": 256,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": 1024
+          },
+          "height": {
+            "anyOf": [
+              {
+                "maximum": 2048,
+                "minimum": 256,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": 1024
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "format": "int64"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "maximum": 4,
+                "minimum": 1,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": 1
+          },
+          "modelVersion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "distilled",
+                  "base"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "distilled"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "maximum": 50,
+                "minimum": 4,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Base only.",
+            "default": 50
+          },
+          "cfgScale": {
+            "anyOf": [
+              {
+                "maximum": 20,
+                "minimum": 0,
+                "type": "number",
+                "format": "double"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Base only.",
+            "default": 3.5
+          },
+          "loras": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "format": "double"
+                    },
+                    {
+                      "writeOnly": true,
+                      "$ref": "#/components/schemas/StepReference"
+                    }
+                  ]
+                }
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Up to three FLUX.3 Klein LoRAs."
+          },
+          "enhancePrompt": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": false
+          }
+        },
+        "additionalProperties": false
+      },
+      "Flux3KleinEditFalImageGenInput": {
+        "required": [
+          "engine",
+          "model",
+          "operation",
+          "prompt",
+          "images"
+        ],
+        "type": "object",
+        "properties": {
+          "engine": {
+            "enum": [
+              "fal"
+            ],
+            "type": "string"
+          },
+          "outputFormat": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageGenOutputFormat"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "jpeg"
+          },
+          "imageMetadata": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "External metadata that will be stored with the image"
+          },
+          "model": {
+            "enum": [
+              "flux3Klein"
+            ],
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "editImage"
+            ],
+            "type": "string"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "maxLength": 10000,
+                "minLength": 0,
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "negativePrompt": {
+            "anyOf": [
+              {
+                "maxLength": 10000,
+                "minLength": 0,
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Base only."
+          },
+          "width": {
+            "anyOf": [
+              {
+                "maximum": 2048,
+                "minimum": 256,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": 1024
+          },
+          "height": {
+            "anyOf": [
+              {
+                "maximum": 2048,
+                "minimum": 256,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": 1024
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "format": "int64"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "maximum": 4,
+                "minimum": 1,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": 1
+          },
+          "modelVersion": {
+            "anyOf": [
+              {
+                "enum": [
+                  "distilled",
+                  "base"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "distilled"
+          },
+          "steps": {
+            "anyOf": [
+              {
+                "maximum": 50,
+                "minimum": 4,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Base only.",
+            "default": 50
+          },
+          "cfgScale": {
+            "anyOf": [
+              {
+                "maximum": 20,
+                "minimum": 0,
+                "type": "number",
+                "format": "double"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Base only.",
+            "default": 3.5
+          },
+          "loras": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number",
+                      "format": "double"
+                    },
+                    {
+                      "writeOnly": true,
+                      "$ref": "#/components/schemas/StepReference"
+                    }
+                  ]
+                }
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Up to three FLUX.3 Klein LoRAs."
+          },
+          "enhancePrompt": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": false
+          },
+          "images": {
+            "anyOf": [
+              {
+                "maxItems": 10,
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "description": "Either A URL, A DataURL or a Base64 string",
+                      "format": "source-image"
+                    },
+                    {
+                      "writeOnly": true,
+                      "$ref": "#/components/schemas/StepReference"
+                    }
+                  ]
+                }
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "Flux3KleinFalImageGenInput": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Flux3KleinCreateFalImageGenInput"
+          },
+          {
+            "$ref": "#/components/schemas/Flux3KleinEditFalImageGenInput"
+          }
+        ],
+        "description": "FLUX.3 Klein on FAL. Its license bars running it on our own hardware.",
+        "discriminator": {
+          "propertyName": "operation",
+          "mapping": {
+            "createImage": "#/components/schemas/Flux3KleinCreateFalImageGenInput",
+            "editImage": "#/components/schemas/Flux3KleinEditFalImageGenInput"
+          }
+        }
       },
       "Flux3MaxImageToVideoInput": {
         "required": [
@@ -98759,6 +99257,16 @@
               "$ref": "#/components/schemas/TrainingOutputEpochResult"
             },
             "description": "Every epoch of the run in epoch order, from the start of the step. Epochs that are still pending or\ntraining carry a model with `available: false` and no samples yet."
+          },
+          "errors": {
+            "type": [
+              "null",
+              "array"
+            ],
+            "items": {
+              "type": "string"
+            },
+            "description": "Why the training failed, when the worker gave a reason that is safe to show."
           }
         },
         "additionalProperties": false
