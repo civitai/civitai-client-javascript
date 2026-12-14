@@ -2,6 +2,7 @@
   "name": "@civitai/orchestration-client",
   "version": "0.3.5",
   "description": "Civitai's javascript client for generating ai content",
+  "license": "MIT",
   "packageManager": "pnpm@10.34.4",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
@@ -14,6 +15,8 @@
   "files": [
     "dist",
     "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES",
     "dist/index.d.ts",
     "dist/index.js",
     "package.json"
