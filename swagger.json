@@ -16789,7 +16789,7 @@
                 "$ref": "#/components/schemas/StepReference"
               }
             ],
-            "description": "auto classifies each segment on CPU and sends speech to ASR when the language is supported, everything else to ACE-Step."
+            "description": "auto transcribes speech and singing with Parakeet, aceStep with the ACE-Step transcriber and asr with Cohere Transcribe."
           },
           "language": {
             "anyOf": [
@@ -44523,6 +44523,9 @@
             "$ref": "#/components/schemas/MuseImageFalImageGenInput"
           },
           {
+            "$ref": "#/components/schemas/MuseImage2FalImageGenInput"
+          },
+          {
             "$ref": "#/components/schemas/Ideogram45FalImageGenInput"
           },
           {
@@ -44543,6 +44546,7 @@
             "maiImage": "#/components/schemas/MaiImageFalImageGenInput",
             "maiImage27": "#/components/schemas/MaiImage27FalImageGenInput",
             "museImage": "#/components/schemas/MuseImageFalImageGenInput",
+            "museImage2": "#/components/schemas/MuseImage2FalImageGenInput",
             "ideogram45": "#/components/schemas/Ideogram45FalImageGenInput",
             "ideogram46": "#/components/schemas/Ideogram46FalImageGenInput",
             "flux3": "#/components/schemas/Flux3FalImageGenInput",
@@ -57741,7 +57745,7 @@
             "description": "Extra videos when Quantity > 1, produced by engines that batch multiple videos in one job (e.g. LTX 2.3);\nCivitai.Orchestration.Grains.Workflows.Steps.VideoGen.VideoGenOutput.Video is always the primary slot. Null/empty for single-output engines."
           },
           "draftCache": {
-            "description": "Encrypted draft cache produced by a FLUX-3 draft generation. Pass its url as the draftCache\ninput of a later draftEnhance step to re-render the draft at full quality.",
+            "description": "Draft cache produced by a FLUX-3 or Kling 4.5 draft. Pass its url as the draftCache input of a\nlater draftEnhance (FLUX-3) or draftToVideo (Kling 4.5) step to render the draft at full quality.",
             "$ref": "#/components/schemas/Blob"
           },
           "progress": {
@@ -65554,6 +65558,156 @@
                 "$ref": "#/components/schemas/StepReference"
               }
             ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "KlingV45PreviewVideoGenInput": {
+        "required": [
+          "engine",
+          "prompt"
+        ],
+        "type": "object",
+        "properties": {
+          "engine": {
+            "enum": [
+              "kling-v4.5-preview"
+            ],
+            "type": "string"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "operation": {
+            "anyOf": [
+              {
+                "enum": [
+                  "textToVideo",
+                  "imageToVideo",
+                  "draftToVideo"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "textToVideo"
+          },
+          "resolution": {
+            "anyOf": [
+              {
+                "enum": [
+                  "480p",
+                  "1080p"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "480p is a draft: pass its output draftCache to draftToVideo within 14 days for the 1080p version.",
+            "default": "1080p"
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "maximum": 45,
+                "minimum": 3,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "For draftToVideo, the duration of the draft.",
+            "default": 5
+          },
+          "aspectRatio": {
+            "anyOf": [
+              {
+                "enum": [
+                  null,
+                  "auto",
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "21:9"
+                ],
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Text to video only. Defaults to 16:9; auto reads it from the prompt."
+          },
+          "sourceImage": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "format": "source-image"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "First frame for imageToVideo."
+          },
+          "endImage": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "format": "source-image"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Optional last frame for imageToVideo."
+          },
+          "draftCache": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "format": "uri"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "The draftCache url from a 480p step's output, for draftToVideo."
           }
         },
         "additionalProperties": false
@@ -80398,6 +80552,306 @@
         "additionalProperties": false,
         "description": "Multimodal Embedding"
       },
+      "MuseImage2CreateFalImageGenInput": {
+        "required": [
+          "engine",
+          "model",
+          "operation",
+          "prompt"
+        ],
+        "type": "object",
+        "properties": {
+          "engine": {
+            "enum": [
+              "fal"
+            ],
+            "type": "string"
+          },
+          "outputFormat": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageGenOutputFormat"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "jpeg"
+          },
+          "imageMetadata": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "External metadata that will be stored with the image"
+          },
+          "model": {
+            "enum": [
+              "museImage2"
+            ],
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "createImage"
+            ],
+            "type": "string"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "aspectRatio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Any \"width:height\" ratio from 1:4 to 4:1, rendered at about 2.4 megapixels. \"auto\" lets the model choose.",
+            "default": "auto"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Exact output size, overriding aspectRatio: multiples of 16, 262,144 to 4,608,000 pixels, 1:4 to 4:1. Set width and height together."
+          },
+          "height": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "maximum": 10,
+                "minimum": 1,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": 1
+          }
+        },
+        "additionalProperties": false
+      },
+      "MuseImage2EditFalImageGenInput": {
+        "required": [
+          "engine",
+          "model",
+          "operation",
+          "prompt",
+          "images"
+        ],
+        "type": "object",
+        "properties": {
+          "engine": {
+            "enum": [
+              "fal"
+            ],
+            "type": "string"
+          },
+          "outputFormat": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ImageGenOutputFormat"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "jpeg"
+          },
+          "imageMetadata": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "External metadata that will be stored with the image"
+          },
+          "model": {
+            "enum": [
+              "museImage2"
+            ],
+            "type": "string"
+          },
+          "operation": {
+            "enum": [
+              "editImage"
+            ],
+            "type": "string"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "minLength": 1,
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "aspectRatio": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Any \"width:height\" ratio from 1:4 to 4:1, rendered at about 2.4 megapixels. \"auto\" lets the model choose.",
+            "default": "auto"
+          },
+          "width": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Exact output size, overriding aspectRatio: multiples of 16, 262,144 to 4,608,000 pixels, 1:4 to 4:1. Set width and height together."
+          },
+          "height": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "integer"
+                ],
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "quantity": {
+            "anyOf": [
+              {
+                "maximum": 10,
+                "minimum": 1,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": 1
+          },
+          "images": {
+            "anyOf": [
+              {
+                "maxItems": 10,
+                "minItems": 1,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "description": "Either A URL, A DataURL or a Base64 string",
+                      "format": "source-image"
+                    },
+                    {
+                      "writeOnly": true,
+                      "$ref": "#/components/schemas/StepReference"
+                    }
+                  ]
+                }
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          }
+        },
+        "additionalProperties": false
+      },
+      "MuseImage2FalImageGenInput": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/MuseImage2CreateFalImageGenInput"
+          },
+          {
+            "$ref": "#/components/schemas/MuseImage2EditFalImageGenInput"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "operation",
+          "mapping": {
+            "createImage": "#/components/schemas/MuseImage2CreateFalImageGenInput",
+            "editImage": "#/components/schemas/MuseImage2EditFalImageGenInput"
+          }
+        }
+      },
       "MuseImageCreateFalImageGenInput": {
         "required": [
           "engine",
@@ -80659,6 +81113,201 @@
             "editImage": "#/components/schemas/MuseImageEditFalImageGenInput"
           }
         }
+      },
+      "MuseV2VideoGenInput": {
+        "required": [
+          "engine",
+          "prompt"
+        ],
+        "type": "object",
+        "properties": {
+          "engine": {
+            "enum": [
+              "muse-v2"
+            ],
+            "type": "string"
+          },
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ]
+          },
+          "operation": {
+            "anyOf": [
+              {
+                "enum": [
+                  "textToVideo",
+                  "imageToVideo",
+                  "referenceToVideo",
+                  "extendVideo",
+                  "videoToVideo"
+                ],
+                "type": "string"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "default": "textToVideo"
+          },
+          "duration": {
+            "anyOf": [
+              {
+                "maximum": 30,
+                "minimum": 4,
+                "type": "integer",
+                "format": "int32"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Seconds of new video. extendVideo returns only the new clip.",
+            "default": 5
+          },
+          "aspectRatio": {
+            "anyOf": [
+              {
+                "enum": [
+                  null,
+                  "16:9",
+                  "9:16",
+                  "1:1",
+                  "4:3",
+                  "3:4",
+                  "21:9"
+                ],
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Defaults to 16:9 for textToVideo and referenceToVideo, otherwise to the ratio closest to the source."
+          },
+          "sourceImage": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "format": "source-image"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "First frame for imageToVideo."
+          },
+          "sourceVideo": {
+            "anyOf": [
+              {
+                "type": [
+                  "null",
+                  "string"
+                ],
+                "format": "uri"
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "The clip extendVideo continues, at least 4 seconds. Only its last 30 seconds are used and billed."
+          },
+          "images": {
+            "anyOf": [
+              {
+                "maxItems": 20,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "description": "Either A URL, A DataURL or a Base64 string",
+                      "format": "source-image"
+                    },
+                    {
+                      "writeOnly": true,
+                      "$ref": "#/components/schemas/StepReference"
+                    }
+                  ]
+                }
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Reference images for referenceToVideo, extendVideo and videoToVideo."
+          },
+          "videos": {
+            "anyOf": [
+              {
+                "maxItems": 5,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    {
+                      "writeOnly": true,
+                      "$ref": "#/components/schemas/StepReference"
+                    }
+                  ]
+                }
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Videos to edit or reference in videoToVideo, at least 4 seconds each and 30 seconds in total."
+          },
+          "audios": {
+            "anyOf": [
+              {
+                "maxItems": 5,
+                "type": "array",
+                "items": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "format": "uri"
+                    },
+                    {
+                      "writeOnly": true,
+                      "$ref": "#/components/schemas/StepReference"
+                    }
+                  ]
+                }
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "Voice or music clips for referenceToVideo, extendVideo and videoToVideo. Only the first 30 seconds of each are used."
+          }
+        },
+        "additionalProperties": false,
+        "description": "Muse Video 2: 720p with sound. The prompt names inputs as @Image1, @Video1 and @Audio1, in the order sent."
       },
       "MusicTaggingGenre": {
         "required": [
@@ -103698,6 +104347,12 @@
             "$ref": "#/components/schemas/KlingV4VideoGenInput"
           },
           {
+            "$ref": "#/components/schemas/KlingV45PreviewVideoGenInput"
+          },
+          {
+            "$ref": "#/components/schemas/MuseV2VideoGenInput"
+          },
+          {
             "$ref": "#/components/schemas/GrokVideoGenInput"
           },
           {
@@ -103743,6 +104398,8 @@
             "gemini-omni": "#/components/schemas/GeminiOmniVideoGenInput",
             "kling-v3": "#/components/schemas/KlingV3VideoGenInput",
             "kling-v4": "#/components/schemas/KlingV4VideoGenInput",
+            "kling-v4.5-preview": "#/components/schemas/KlingV45PreviewVideoGenInput",
+            "muse-v2": "#/components/schemas/MuseV2VideoGenInput",
             "grok": "#/components/schemas/GrokVideoGenInput",
             "seedance": "#/components/schemas/SeedanceVideoGenInput",
             "happyHorse": "#/components/schemas/HappyHorseVideoGenInput",
@@ -103790,7 +104447,7 @@
             "description": "Extra videos when Quantity > 1, produced by engines that batch multiple videos in one job (e.g. LTX 2.3);\nCivitai.Orchestration.Grains.Workflows.Steps.VideoGen.VideoGenOutput.Video is always the primary slot. Null/empty for single-output engines."
           },
           "draftCache": {
-            "description": "Encrypted draft cache produced by a FLUX-3 draft generation. Pass its url as the draftCache\ninput of a later draftEnhance step to re-render the draft at full quality.",
+            "description": "Draft cache produced by a FLUX-3 or Kling 4.5 draft. Pass its url as the draftCache input of a\nlater draftEnhance (FLUX-3) or draftToVideo (Kling 4.5) step to render the draft at full quality.",
             "$ref": "#/components/schemas/Blob"
           }
         },

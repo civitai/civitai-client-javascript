@@ -1445,7 +1445,7 @@ export type AudioComposeMediaOutput = {
 export type AudioModerationInput = {
   mediaUrl: string;
   /**
-   * auto classifies each segment on CPU and sends speech to ASR when the language is supported, everything else to ACE-Step.
+   * auto transcribes speech and singing with Parakeet, aceStep with the ACE-Step transcriber and asr with Cohere Transcribe.
    */
   transcriber: 'auto' | 'aceStep' | 'asr';
   language?: null | string;
@@ -6527,6 +6527,9 @@ export type FalImageGenInput =
       model: 'museImage';
     } & MuseImageFalImageGenInput)
   | ({
+      model: 'museImage2';
+    } & MuseImage2FalImageGenInput)
+  | ({
       model: 'ideogram45';
     } & Ideogram45FalImageGenInput)
   | ({
@@ -9183,8 +9186,8 @@ export type HaiperVideoGenOutput = {
    */
   additionalVideos?: null | Array<VideoBlob>;
   /**
-   * Encrypted draft cache produced by a FLUX-3 draft generation. Pass its url as the draftCache
-   * input of a later draftEnhance step to re-render the draft at full quality.
+   * Draft cache produced by a FLUX-3 or Kling 4.5 draft. Pass its url as the draftCache input of a
+   * later draftEnhance (FLUX-3) or draftToVideo (Kling 4.5) step to render the draft at full quality.
    */
   draftCache?: Blob;
   progress?: null | number;
@@ -11240,6 +11243,36 @@ export type KlingV3VideoGenInput = {
   voiceIds?: null | Array<string>;
   keepSourceAudio?: boolean;
   multiPrompt?: null | Array<KlingV3MultiPrompt>;
+};
+
+export type KlingV45PreviewVideoGenInput = {
+  engine: 'kling-v4.5-preview';
+  prompt: string;
+  operation?: 'textToVideo' | 'imageToVideo' | 'draftToVideo';
+  /**
+   * 480p is a draft: pass its output draftCache to draftToVideo within 14 days for the 1080p version.
+   */
+  resolution?: '480p' | '1080p';
+  /**
+   * For draftToVideo, the duration of the draft.
+   */
+  duration?: number;
+  /**
+   * Text to video only. Defaults to 16:9; auto reads it from the prompt.
+   */
+  aspectRatio?: null | 'auto' | '16:9' | '9:16' | '1:1' | '4:3' | '3:4' | '21:9';
+  /**
+   * First frame for imageToVideo.
+   */
+  sourceImage?: null | string;
+  /**
+   * Optional last frame for imageToVideo.
+   */
+  endImage?: null | string;
+  /**
+   * The draftCache url from a 480p step's output, for draftToVideo.
+   */
+  draftCache?: null | string;
 };
 
 export type KlingV4ElementInput = {
@@ -15357,6 +15390,59 @@ export type MultimodalEmbeddingStepTemplate = {
   input: MultimodalEmbeddingStepInput;
 };
 
+export type MuseImage2CreateFalImageGenInput = {
+  engine: 'fal';
+  outputFormat?: ImageGenOutputFormat;
+  /**
+   * External metadata that will be stored with the image
+   */
+  imageMetadata?: null | string;
+  model: 'museImage2';
+  operation: 'createImage';
+  prompt: string;
+  /**
+   * Any "width:height" ratio from 1:4 to 4:1, rendered at about 2.4 megapixels. "auto" lets the model choose.
+   */
+  aspectRatio?: string;
+  /**
+   * Exact output size, overriding aspectRatio: multiples of 16, 262,144 to 4,608,000 pixels, 1:4 to 4:1. Set width and height together.
+   */
+  width?: null | number;
+  height?: null | number;
+  quantity?: number;
+};
+
+export type MuseImage2EditFalImageGenInput = {
+  engine: 'fal';
+  outputFormat?: ImageGenOutputFormat;
+  /**
+   * External metadata that will be stored with the image
+   */
+  imageMetadata?: null | string;
+  model: 'museImage2';
+  operation: 'editImage';
+  prompt: string;
+  /**
+   * Any "width:height" ratio from 1:4 to 4:1, rendered at about 2.4 megapixels. "auto" lets the model choose.
+   */
+  aspectRatio?: string;
+  /**
+   * Exact output size, overriding aspectRatio: multiples of 16, 262,144 to 4,608,000 pixels, 1:4 to 4:1. Set width and height together.
+   */
+  width?: null | number;
+  height?: null | number;
+  quantity?: number;
+  images: Array<string>;
+};
+
+export type MuseImage2FalImageGenInput =
+  | ({
+      operation: 'createImage';
+    } & MuseImage2CreateFalImageGenInput)
+  | ({
+      operation: 'editImage';
+    } & MuseImage2EditFalImageGenInput);
+
 export type MuseImageCreateFalImageGenInput = {
   engine: 'fal';
   outputFormat?: ImageGenOutputFormat;
@@ -15393,6 +15479,43 @@ export type MuseImageFalImageGenInput =
   | ({
       operation: 'editImage';
     } & MuseImageEditFalImageGenInput);
+
+/**
+ * Muse Video 2: 720p with sound. The prompt names inputs as @Image1, @Video1 and @Audio1, in the order sent.
+ */
+export type MuseV2VideoGenInput = {
+  engine: 'muse-v2';
+  prompt: string;
+  operation?: 'textToVideo' | 'imageToVideo' | 'referenceToVideo' | 'extendVideo' | 'videoToVideo';
+  /**
+   * Seconds of new video. extendVideo returns only the new clip.
+   */
+  duration?: number;
+  /**
+   * Defaults to 16:9 for textToVideo and referenceToVideo, otherwise to the ratio closest to the source.
+   */
+  aspectRatio?: null | '16:9' | '9:16' | '1:1' | '4:3' | '3:4' | '21:9';
+  /**
+   * First frame for imageToVideo.
+   */
+  sourceImage?: null | string;
+  /**
+   * The clip extendVideo continues, at least 4 seconds. Only its last 30 seconds are used and billed.
+   */
+  sourceVideo?: null | string;
+  /**
+   * Reference images for referenceToVideo, extendVideo and videoToVideo.
+   */
+  images?: Array<string>;
+  /**
+   * Videos to edit or reference in videoToVideo, at least 4 seconds each and 30 seconds in total.
+   */
+  videos?: Array<string>;
+  /**
+   * Voice or music clips for referenceToVideo, extendVideo and videoToVideo. Only the first 30 seconds of each are used.
+   */
+  audios?: Array<string>;
+};
 
 export type MusicTaggingGenre = {
   name: string;
@@ -20937,6 +21060,12 @@ export type VideoGenInput =
       engine: 'kling-v4';
     } & KlingV4VideoGenInput)
   | ({
+      engine: 'kling-v4.5-preview';
+    } & KlingV45PreviewVideoGenInput)
+  | ({
+      engine: 'muse-v2';
+    } & MuseV2VideoGenInput)
+  | ({
       engine: 'grok';
     } & GrokVideoGenInput)
   | ({
@@ -20977,8 +21106,8 @@ export type VideoGenOutput = {
    */
   additionalVideos?: null | Array<VideoBlob>;
   /**
-   * Encrypted draft cache produced by a FLUX-3 draft generation. Pass its url as the draftCache
-   * input of a later draftEnhance step to re-render the draft at full quality.
+   * Draft cache produced by a FLUX-3 or Kling 4.5 draft. Pass its url as the draftCache input of a
+   * later draftEnhance (FLUX-3) or draftToVideo (Kling 4.5) step to render the draft at full quality.
    */
   draftCache?: Blob;
 };
@@ -25573,7 +25702,7 @@ export type AudioCaptioningStepTemplateWritable = {
 export type AudioModerationInputWritable = {
   mediaUrl: string | StepReference;
   /**
-   * auto classifies each segment on CPU and sends speech to ASR when the language is supported, everything else to ACE-Step.
+   * auto transcribes speech and singing with Parakeet, aceStep with the ACE-Step transcriber and asr with Cohere Transcribe.
    */
   transcriber: 'auto' | 'aceStep' | 'asr' | StepReference;
   language?: null | string | StepReference;
@@ -30054,6 +30183,9 @@ export type FalImageGenInputWritable =
       model: 'museImage';
     } & MuseImageFalImageGenInputWritable)
   | ({
+      model: 'museImage2';
+    } & MuseImage2FalImageGenInputWritable)
+  | ({
       model: 'ideogram45';
     } & Ideogram45FalImageGenInputWritable)
   | ({
@@ -33966,6 +34098,36 @@ export type KlingV3VideoGenInputWritable = {
   multiPrompt?: null | Array<KlingV3MultiPrompt | StepReference> | StepReference;
 };
 
+export type KlingV45PreviewVideoGenInputWritable = {
+  engine: 'kling-v4.5-preview';
+  prompt: string | StepReference;
+  operation?: 'textToVideo' | 'imageToVideo' | 'draftToVideo' | StepReference;
+  /**
+   * 480p is a draft: pass its output draftCache to draftToVideo within 14 days for the 1080p version.
+   */
+  resolution?: '480p' | '1080p' | StepReference;
+  /**
+   * For draftToVideo, the duration of the draft.
+   */
+  duration?: number | StepReference;
+  /**
+   * Text to video only. Defaults to 16:9; auto reads it from the prompt.
+   */
+  aspectRatio?: null | 'auto' | '16:9' | '9:16' | '1:1' | '4:3' | '3:4' | '21:9' | StepReference;
+  /**
+   * First frame for imageToVideo.
+   */
+  sourceImage?: null | string | StepReference;
+  /**
+   * Optional last frame for imageToVideo.
+   */
+  endImage?: null | string | StepReference;
+  /**
+   * The draftCache url from a 480p step's output, for draftToVideo.
+   */
+  draftCache?: null | string | StepReference;
+};
+
 export type KlingV4VideoGenInputWritable = {
   engine: 'kling-v4';
   prompt: string | StepReference;
@@ -37296,6 +37458,59 @@ export type MultimodalEmbeddingStepTemplateWritable = {
   input: MultimodalEmbeddingStepInputWritable;
 };
 
+export type MuseImage2CreateFalImageGenInputWritable = {
+  engine: 'fal';
+  outputFormat?: ImageGenOutputFormat | StepReference;
+  /**
+   * External metadata that will be stored with the image
+   */
+  imageMetadata?: null | string | StepReference;
+  model: 'museImage2';
+  operation: 'createImage';
+  prompt: string | StepReference;
+  /**
+   * Any "width:height" ratio from 1:4 to 4:1, rendered at about 2.4 megapixels. "auto" lets the model choose.
+   */
+  aspectRatio?: string | StepReference;
+  /**
+   * Exact output size, overriding aspectRatio: multiples of 16, 262,144 to 4,608,000 pixels, 1:4 to 4:1. Set width and height together.
+   */
+  width?: null | number | StepReference;
+  height?: null | number | StepReference;
+  quantity?: number | StepReference;
+};
+
+export type MuseImage2EditFalImageGenInputWritable = {
+  engine: 'fal';
+  outputFormat?: ImageGenOutputFormat | StepReference;
+  /**
+   * External metadata that will be stored with the image
+   */
+  imageMetadata?: null | string | StepReference;
+  model: 'museImage2';
+  operation: 'editImage';
+  prompt: string | StepReference;
+  /**
+   * Any "width:height" ratio from 1:4 to 4:1, rendered at about 2.4 megapixels. "auto" lets the model choose.
+   */
+  aspectRatio?: string | StepReference;
+  /**
+   * Exact output size, overriding aspectRatio: multiples of 16, 262,144 to 4,608,000 pixels, 1:4 to 4:1. Set width and height together.
+   */
+  width?: null | number | StepReference;
+  height?: null | number | StepReference;
+  quantity?: number | StepReference;
+  images: Array<string | StepReference> | StepReference;
+};
+
+export type MuseImage2FalImageGenInputWritable =
+  | ({
+      operation: 'createImage';
+    } & MuseImage2CreateFalImageGenInputWritable)
+  | ({
+      operation: 'editImage';
+    } & MuseImage2EditFalImageGenInputWritable);
+
 export type MuseImageCreateFalImageGenInputWritable = {
   engine: 'fal';
   outputFormat?: ImageGenOutputFormat | StepReference;
@@ -37354,6 +37569,49 @@ export type MuseImageFalImageGenInputWritable =
   | ({
       operation: 'editImage';
     } & MuseImageEditFalImageGenInputWritable);
+
+/**
+ * Muse Video 2: 720p with sound. The prompt names inputs as @Image1, @Video1 and @Audio1, in the order sent.
+ */
+export type MuseV2VideoGenInputWritable = {
+  engine: 'muse-v2';
+  prompt: string | StepReference;
+  operation?:
+    | 'textToVideo'
+    | 'imageToVideo'
+    | 'referenceToVideo'
+    | 'extendVideo'
+    | 'videoToVideo'
+    | StepReference;
+  /**
+   * Seconds of new video. extendVideo returns only the new clip.
+   */
+  duration?: number | StepReference;
+  /**
+   * Defaults to 16:9 for textToVideo and referenceToVideo, otherwise to the ratio closest to the source.
+   */
+  aspectRatio?: null | '16:9' | '9:16' | '1:1' | '4:3' | '3:4' | '21:9' | StepReference;
+  /**
+   * First frame for imageToVideo.
+   */
+  sourceImage?: null | string | StepReference;
+  /**
+   * The clip extendVideo continues, at least 4 seconds. Only its last 30 seconds are used and billed.
+   */
+  sourceVideo?: null | string | StepReference;
+  /**
+   * Reference images for referenceToVideo, extendVideo and videoToVideo.
+   */
+  images?: Array<string | StepReference> | StepReference;
+  /**
+   * Videos to edit or reference in videoToVideo, at least 4 seconds each and 30 seconds in total.
+   */
+  videos?: Array<string | StepReference> | StepReference;
+  /**
+   * Voice or music clips for referenceToVideo, extendVideo and videoToVideo. Only the first 30 seconds of each are used.
+   */
+  audios?: Array<string | StepReference> | StepReference;
+};
 
 export type MusicTaggingInputWritable = {
   /**
@@ -41776,6 +42034,12 @@ export type VideoGenInputWritable =
   | ({
       engine: 'kling-v4';
     } & KlingV4VideoGenInputWritable)
+  | ({
+      engine: 'kling-v4.5-preview';
+    } & KlingV45PreviewVideoGenInputWritable)
+  | ({
+      engine: 'muse-v2';
+    } & MuseV2VideoGenInputWritable)
   | ({
       engine: 'grok';
     } & GrokVideoGenInputWritable)
