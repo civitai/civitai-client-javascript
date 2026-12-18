@@ -9352,10 +9352,6 @@ export type HappyWanImageToVideoInput = {
   resolution?: '480p' | '720p' | '1080p';
   duration?: number;
   seed?: null | number;
-  /**
-   * Prompt rewriting. Disabling saves latency but may reduce generation quality.
-   */
-  enhancePrompt?: boolean;
   generateAudio?: boolean;
   /**
    * Run on happywan-prime: lower latency, higher price.
@@ -9382,10 +9378,6 @@ export type HappyWanReferenceToVideoInput = {
   resolution?: '480p' | '720p' | '1080p';
   duration?: number;
   seed?: null | number;
-  /**
-   * Prompt rewriting. Disabling saves latency but may reduce generation quality.
-   */
-  enhancePrompt?: boolean;
   generateAudio?: boolean;
   /**
    * Run on happywan-prime: lower latency, higher price.
@@ -9410,10 +9402,6 @@ export type HappyWanTextToVideoInput = {
   resolution?: '480p' | '720p' | '1080p';
   duration?: number;
   seed?: null | number;
-  /**
-   * Prompt rewriting. Disabling saves latency but may reduce generation quality.
-   */
-  enhancePrompt?: boolean;
   generateAudio?: boolean;
   /**
    * Run on happywan-prime: lower latency, higher price.
@@ -15892,6 +15880,74 @@ export type OmniSvgImageToSvgInput = {
   prompt?: null | string;
 };
 
+/**
+ * An accent for English speech.
+ */
+export const OmniVoiceAccent = {
+  AMERICAN: 'american',
+  AUSTRALIAN: 'australian',
+  BRITISH: 'british',
+  CANADIAN: 'canadian',
+  CHINESE: 'chinese',
+  INDIAN: 'indian',
+  JAPANESE: 'japanese',
+  KOREAN: 'korean',
+  PORTUGUESE: 'portuguese',
+  RUSSIAN: 'russian',
+} as const;
+
+/**
+ * An accent for English speech.
+ */
+export type OmniVoiceAccent = (typeof OmniVoiceAccent)[keyof typeof OmniVoiceAccent];
+
+export const OmniVoiceAge = {
+  CHILD: 'child',
+  TEENAGER: 'teenager',
+  YOUNG_ADULT: 'youngAdult',
+  MIDDLE_AGED: 'middleAged',
+  ELDERLY: 'elderly',
+} as const;
+
+export type OmniVoiceAge = (typeof OmniVoiceAge)[keyof typeof OmniVoiceAge];
+
+/**
+ * A regional dialect for Chinese speech.
+ */
+export const OmniVoiceDialect = {
+  GANSU: 'gansu',
+  GUILIN: 'guilin',
+  GUIZHOU: 'guizhou',
+  HENAN: 'henan',
+  JINAN: 'jinan',
+  NINGXIA: 'ningxia',
+  NORTHEASTERN: 'northeastern',
+  QINGDAO: 'qingdao',
+  SHAANXI: 'shaanxi',
+  SHIJIAZHUANG: 'shijiazhuang',
+  SICHUAN: 'sichuan',
+  YUNNAN: 'yunnan',
+} as const;
+
+/**
+ * A regional dialect for Chinese speech.
+ */
+export type OmniVoiceDialect = (typeof OmniVoiceDialect)[keyof typeof OmniVoiceDialect];
+
+export const OmniVoiceGender = { MALE: 'male', FEMALE: 'female' } as const;
+
+export type OmniVoiceGender = (typeof OmniVoiceGender)[keyof typeof OmniVoiceGender];
+
+export const OmniVoicePitch = {
+  VERY_LOW: 'veryLow',
+  LOW: 'low',
+  MODERATE: 'moderate',
+  HIGH: 'high',
+  VERY_HIGH: 'veryHigh',
+} as const;
+
+export type OmniVoicePitch = (typeof OmniVoicePitch)[keyof typeof OmniVoicePitch];
+
 export type OmniVoiceTextToSpeechInput = {
   engine: 'vllm-omni';
   text: string;
@@ -15909,9 +15965,27 @@ export type OmniVoiceTextToSpeechInput = {
    */
   refText?: null | string;
   /**
-   * Optional voice/style instruction.
+   * The voice OmniVoice designs when no reference audio is given, or how it adjusts a cloned voice. Every attribute is optional.
    */
-  instruct?: null | string;
+  voice?: OmniVoiceVoice;
+};
+
+/**
+ * The voice OmniVoice designs when no reference audio is given, or how it adjusts a cloned voice. Every attribute is optional.
+ */
+export type OmniVoiceVoice = {
+  gender?: OmniVoiceGender;
+  age?: OmniVoiceAge;
+  pitch?: OmniVoicePitch;
+  whisper?: null | boolean;
+  /**
+   * An accent for English speech. Can't be combined with dialect.
+   */
+  accent?: OmniVoiceAccent;
+  /**
+   * A dialect for Chinese speech. Can't be combined with accent.
+   */
+  dialect?: OmniVoiceDialect;
 };
 
 export type OpenAiGpt15CreateImageInput = {
@@ -19161,6 +19235,7 @@ export const SeedanceModel = {
   V2_MINI: 'v2-mini',
   V2_5: 'v2.5',
   V2_5_FLASH: 'v2.5-flash',
+  V2_6: 'v2.6',
 } as const;
 
 export type SeedanceModel = (typeof SeedanceModel)[keyof typeof SeedanceModel];
@@ -19200,10 +19275,14 @@ export type SeedanceVideoGenInput = {
     | 30;
   generateAudio?: boolean;
   seed?: null | number;
-  resolution: '480p' | '720p' | '1080p';
+  resolution: '480p' | '720p' | '1080p' | '4k';
   images?: Array<string>;
   referenceVideos?: Array<string>;
   referenceAudios?: Array<string>;
+  /**
+   * v2.6 only. Unset, BytePlus infers the task from the prompt. `edit` keeps the length of the video it edits and ignores Civitai.Orchestration.Grains.Workflows.Steps.VideoGen.SeedanceVideoGenInput.Duration.
+   */
+  referenceTaskType?: null | 'reference' | 'edit' | 'extend';
 };
 
 export type SeedreamImageGenInput = {
@@ -32858,10 +32937,6 @@ export type HappyWanImageToVideoInputWritable = {
   resolution?: '480p' | '720p' | '1080p' | StepReference;
   duration?: number | StepReference;
   seed?: null | number | StepReference;
-  /**
-   * Prompt rewriting. Disabling saves latency but may reduce generation quality.
-   */
-  enhancePrompt?: boolean | StepReference;
   generateAudio?: boolean | StepReference;
   /**
    * Run on happywan-prime: lower latency, higher price.
@@ -32888,10 +32963,6 @@ export type HappyWanReferenceToVideoInputWritable = {
   resolution?: '480p' | '720p' | '1080p' | StepReference;
   duration?: number | StepReference;
   seed?: null | number | StepReference;
-  /**
-   * Prompt rewriting. Disabling saves latency but may reduce generation quality.
-   */
-  enhancePrompt?: boolean | StepReference;
   generateAudio?: boolean | StepReference;
   /**
    * Run on happywan-prime: lower latency, higher price.
@@ -32915,10 +32986,6 @@ export type HappyWanTextToVideoInputWritable = {
   resolution?: '480p' | '720p' | '1080p' | StepReference;
   duration?: number | StepReference;
   seed?: null | number | StepReference;
-  /**
-   * Prompt rewriting. Disabling saves latency but may reduce generation quality.
-   */
-  enhancePrompt?: boolean | StepReference;
   generateAudio?: boolean | StepReference;
   /**
    * Run on happywan-prime: lower latency, higher price.
@@ -37989,9 +38056,9 @@ export type OmniVoiceTextToSpeechInputWritable = {
    */
   refText?: null | string | StepReference;
   /**
-   * Optional voice/style instruction.
+   * The voice OmniVoice designs when no reference audio is given, or how it adjusts a cloned voice. Every attribute is optional.
    */
-  instruct?: null | string | StepReference;
+  voice?: OmniVoiceVoice | StepReference;
 };
 
 export type OpenAiGpt15CreateImageInputWritable = {
@@ -40781,10 +40848,14 @@ export type SeedanceVideoGenInputWritable = {
     | StepReference;
   generateAudio?: boolean | StepReference;
   seed?: null | number | StepReference;
-  resolution: '480p' | '720p' | '1080p' | StepReference;
+  resolution: '480p' | '720p' | '1080p' | '4k' | StepReference;
   images?: Array<string | StepReference> | StepReference;
   referenceVideos?: Array<string | StepReference> | StepReference;
   referenceAudios?: Array<string | StepReference> | StepReference;
+  /**
+   * v2.6 only. Unset, BytePlus infers the task from the prompt. `edit` keeps the length of the video it edits and ignores Civitai.Orchestration.Grains.Workflows.Steps.VideoGen.SeedanceVideoGenInput.Duration.
+   */
+  referenceTaskType?: null | 'reference' | 'edit' | 'extend' | StepReference;
 };
 
 export type SeedreamImageGenInputWritable = {

@@ -1,6 +1,6 @@
 {
   "name": "@civitai/orchestration-client",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "description": "Civitai's javascript client for generating ai content",
   "license": "MIT",
   "packageManager": "pnpm@10.34.4",

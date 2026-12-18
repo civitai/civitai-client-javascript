@@ -58743,19 +58743,6 @@
               }
             ]
           },
-          "enhancePrompt": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "writeOnly": true,
-                "$ref": "#/components/schemas/StepReference"
-              }
-            ],
-            "description": "Prompt rewriting. Disabling saves latency but may reduce generation quality.",
-            "default": true
-          },
           "generateAudio": {
             "anyOf": [
               {
@@ -58895,19 +58882,6 @@
                 "$ref": "#/components/schemas/StepReference"
               }
             ]
-          },
-          "enhancePrompt": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "writeOnly": true,
-                "$ref": "#/components/schemas/StepReference"
-              }
-            ],
-            "description": "Prompt rewriting. Disabling saves latency but may reduce generation quality.",
-            "default": true
           },
           "generateAudio": {
             "anyOf": [
@@ -59133,19 +59107,6 @@
                 "$ref": "#/components/schemas/StepReference"
               }
             ]
-          },
-          "enhancePrompt": {
-            "anyOf": [
-              {
-                "type": "boolean"
-              },
-              {
-                "writeOnly": true,
-                "$ref": "#/components/schemas/StepReference"
-              }
-            ],
-            "description": "Prompt rewriting. Disabling saves latency but may reduce generation quality.",
-            "default": true
           },
           "generateAudio": {
             "anyOf": [
@@ -83027,6 +82988,67 @@
         },
         "additionalProperties": false
       },
+      "OmniVoiceAccent": {
+        "enum": [
+          "american",
+          "australian",
+          "british",
+          "canadian",
+          "chinese",
+          "indian",
+          "japanese",
+          "korean",
+          "portuguese",
+          "russian"
+        ],
+        "type": "string",
+        "description": "An accent for English speech."
+      },
+      "OmniVoiceAge": {
+        "enum": [
+          "child",
+          "teenager",
+          "youngAdult",
+          "middleAged",
+          "elderly"
+        ],
+        "type": "string"
+      },
+      "OmniVoiceDialect": {
+        "enum": [
+          "gansu",
+          "guilin",
+          "guizhou",
+          "henan",
+          "jinan",
+          "ningxia",
+          "northeastern",
+          "qingdao",
+          "shaanxi",
+          "shijiazhuang",
+          "sichuan",
+          "yunnan"
+        ],
+        "type": "string",
+        "description": "A regional dialect for Chinese speech."
+      },
+      "OmniVoiceGender": {
+        "enum": [
+          "male",
+          "female"
+        ],
+        "type": "string"
+      },
+      "OmniVoicePitch": {
+        "enum": [
+          "veryLow",
+          "low",
+          "moderate",
+          "high",
+          "veryHigh"
+        ],
+        "type": "string"
+      },
       "OmniVoiceTextToSpeechInput": {
         "required": [
           "engine",
@@ -83104,23 +83126,50 @@
             ],
             "description": "Transcript of the reference audio."
           },
-          "instruct": {
+          "voice": {
             "anyOf": [
               {
-                "type": [
-                  "null",
-                  "string"
-                ]
+                "$ref": "#/components/schemas/OmniVoiceVoice"
               },
               {
                 "writeOnly": true,
                 "$ref": "#/components/schemas/StepReference"
               }
             ],
-            "description": "Optional voice/style instruction."
+            "description": "The voice OmniVoice designs when no reference audio is given, or how it adjusts a cloned voice. Every attribute is optional."
           }
         },
         "additionalProperties": false
+      },
+      "OmniVoiceVoice": {
+        "type": "object",
+        "properties": {
+          "gender": {
+            "$ref": "#/components/schemas/OmniVoiceGender"
+          },
+          "age": {
+            "$ref": "#/components/schemas/OmniVoiceAge"
+          },
+          "pitch": {
+            "$ref": "#/components/schemas/OmniVoicePitch"
+          },
+          "whisper": {
+            "type": [
+              "null",
+              "boolean"
+            ]
+          },
+          "accent": {
+            "description": "An accent for English speech. Can't be combined with dialect.",
+            "$ref": "#/components/schemas/OmniVoiceAccent"
+          },
+          "dialect": {
+            "description": "A dialect for Chinese speech. Can't be combined with accent.",
+            "$ref": "#/components/schemas/OmniVoiceDialect"
+          }
+        },
+        "additionalProperties": false,
+        "description": "The voice OmniVoice designs when no reference audio is given, or how it adjusts a cloned voice. Every attribute is optional."
       },
       "OpenAIGpt15CreateImageInput": {
         "required": [
@@ -97359,7 +97408,8 @@
           "v2-fast",
           "v2-mini",
           "v2.5",
-          "v2.5-flash"
+          "v2.5-flash",
+          "v2.6"
         ],
         "type": "string"
       },
@@ -97496,7 +97546,8 @@
                 "enum": [
                   "480p",
                   "720p",
-                  "1080p"
+                  "1080p",
+                  "4k"
                 ],
                 "type": "string"
               },
@@ -97575,6 +97626,27 @@
                 "$ref": "#/components/schemas/StepReference"
               }
             ]
+          },
+          "referenceTaskType": {
+            "anyOf": [
+              {
+                "enum": [
+                  null,
+                  "reference",
+                  "edit",
+                  "extend"
+                ],
+                "type": [
+                  "null",
+                  "string"
+                ]
+              },
+              {
+                "writeOnly": true,
+                "$ref": "#/components/schemas/StepReference"
+              }
+            ],
+            "description": "v2.6 only. Unset, BytePlus infers the task from the prompt. `edit` keeps the length of the video it edits and ignores Civitai.Orchestration.Grains.Workflows.Steps.VideoGen.SeedanceVideoGenInput.Duration."
           }
         },
         "additionalProperties": false
